@@ -1,0 +1,34 @@
+<meta name="description" content="Sailor (ETH Zürich master's thesis, published at SOSP '25): an elastic, fault-tolerant runtime for LLM training on spot instances. In-memory checkpoints and in-place reconfiguration bring training back 52 s after a preemption, with 2.87× higher goodput than state-of-the-art fault tolerance.">
+<link rel="canonical" href="https://ixsanpe.github.io/projects/sailor-llm.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sailor: automating LLM training in the Cloud">
+<meta property="og:description" content="Elastic, fault-tolerant LLM training on spot instances: back to training 52 s after a preemption, 2.87× higher goodput. Published at SOSP '25.">
+<meta property="og:url" content="https://ixsanpe.github.io/projects/sailor-llm.html">
+<meta property="og:image" content="https://ixsanpe.github.io/assets/sailor-elastic-recovery-poster.jpg">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sailor: automating LLM training in the Cloud",
+    "description": "ETH Zürich master's thesis on elastic, fault-tolerant LLM training on spot (preemptible) instances. Checkpoints are kept in CPU memory and a controller reconfigures surviving nodes in place, so training resumes 52 seconds after a preemption for a 1.5B-parameter model, with 2.87x higher goodput than state-of-the-art fault-tolerance methods.",
+    "url": "https://ixsanpe.github.io/projects/sailor-llm.html",
+    "image": "https://ixsanpe.github.io/assets/sailor-elastic-recovery-poster.jpg",
+    "author": { "@type": "Person", "name": "Ixeia Sánchez Périz", "url": "https://ixsanpe.github.io/" },
+    "keywords": ["distributed training", "LLM training", "fault tolerance", "elastic training", "spot instances", "preemptible VMs", "DeepSpeed", "PyTorch", "GKE", "Kubernetes"],
+    "citation": {
+        "@type": "ScholarlyArticle",
+        "name": "Sailor (SOSP '25)",
+        "url": "https://dl.acm.org/doi/10.1145/3731569.3764839",
+        "sameAs": "https://doi.org/10.1145/3731569.3764839"
+    },
+    "codeRepository": "https://github.com/eth-easl/sailor",
+    "video": {
+        "@type": "VideoObject",
+        "name": "How Sailor recovers when a spot node disappears",
+        "description": "A spot node is preempted; surviving processes catch the error, the controller sends a new topology, nodes recover their checkpoint shards from an on-demand node's memory, stale state is cleared and training resumes.",
+        "contentUrl": "https://ixsanpe.github.io/assets/sailor-elastic-recovery.mp4",
+        "thumbnailUrl": "https://ixsanpe.github.io/assets/sailor-elastic-recovery-poster.jpg",
+        "duration": "PT56S"
+    }
+}
+</script>

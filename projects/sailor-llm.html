@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Generated from content/projects/sailor-llm.md by tools/build.py. Edit that file, not this one. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -264,7 +265,7 @@
     </nav>
 
     <div class="container">
-        <div class="project-header">
+        <header class="project-header">
             <div class="post-date">ETH Zürich · Master's thesis · 2024 · Published at SOSP '25</div>
             <h1>Sailor: automating LLM training in the Cloud</h1>
             <div class="tech-tags">
@@ -274,23 +275,20 @@
                 <span class="tech-tag">Docker</span>
                 <span class="tech-tag">Spot instances</span>
             </div>
-        </div>
+        </header>
 
         <div class="project-content">
             <h2>The problem</h2>
-            <p>
-                Training large language models in the Cloud is expensive. The cheapest GPUs are spot (preemptible) instances, often 60–90% cheaper than on-demand ones, but the provider can reclaim them at any moment. Most training systems handle that badly: losing one node crashes the whole job, and recovery means restarting from a checkpoint in remote storage.
-            </p>
+
+            <p>Training large language models in the Cloud is expensive. The cheapest GPUs are spot (preemptible) instances, often 60–90% cheaper than on-demand ones, but the provider can reclaim them at any moment. Most training systems handle that badly: losing one node crashes the whole job, and recovery means restarting from a checkpoint in remote storage.</p>
 
             <h2>What Sailor does</h2>
-            <p>
-                Sailor automates ML training in the Cloud. Its core is an <strong>elastic, fault-tolerant runtime</strong> that keeps training going as nodes come and go: a master controller keeps track of every cluster, and when the set of nodes changes it pushes a new topology to each one.
-            </p>
+
+            <p>Sailor automates ML training in the Cloud. Its core is an <strong>elastic, fault-tolerant runtime</strong> that keeps training going as nodes come and go: a master controller keeps track of every cluster, and when the set of nodes changes it pushes a new topology to each one.</p>
 
             <h2>My role</h2>
-            <p>
-                For my master's thesis I designed and built Sailor's elastic, fault-tolerant runtime: everything on this page, from in-memory checkpoints to recovering from a preemption. I also worked on Sailor's resource planner, which chooses a cost-effective cluster setup for a training job; this page focuses on the runtime.
-            </p>
+
+            <p>For my master's thesis I designed and built Sailor's elastic, fault-tolerant runtime: everything on this page, from in-memory checkpoints to recovering from a preemption. I also worked on Sailor's resource planner, which chooses a cost-effective cluster setup for a training job; this page focuses on the runtime.</p>
 
             <figure class="figure">
                 <svg class="arch" viewBox="0 0 1200 740" role="img" aria-labelledby="arch-title" xmlns="http://www.w3.org/2000/svg">
@@ -401,9 +399,8 @@
             </figure>
 
             <h2>Recovering from a preemption</h2>
-            <p>
-                Checkpoints live in CPU memory instead of on disk or remote storage, with a full copy on a reliable on-demand node. When a spot node is preempted, a controller reconfigures the surviving nodes in place instead of restarting the job. The video walks through one recovery.
-            </p>
+
+            <p>Checkpoints live in CPU memory instead of on disk or remote storage, with a full copy on a reliable on-demand node. When a spot node is preempted, a controller reconfigures the surviving nodes in place instead of restarting the job. The video walks through one recovery.</p>
 
             <figure class="figure">
                 <video controls playsinline preload="metadata" poster="../assets/sailor-elastic-recovery-poster.jpg">
@@ -420,11 +417,11 @@
                 <li><strong>Clean up.</strong> Stale connections and error state from the old setup are cleared.</li>
                 <li><strong>Restart training.</strong> Training resumes on the remaining nodes from the recovered state.</li>
             </ol>
-            <p>
-                For a 1.5B-parameter model on 8 nodes in one GCP region, training is running again <strong>52 seconds</strong> after a preemption: 10 s to re-initialise the distributed group, 26 s to restart DeepSpeed and 16 s to recover the snapshot.
-            </p>
+
+            <p>For a 1.5B-parameter model on 8 nodes in one GCP region, training is running again <strong>52 seconds</strong> after a preemption: 10 s to re-initialise the distributed group, 26 s to restart DeepSpeed and 16 s to recover the snapshot.</p>
 
             <h2>Results</h2>
+
             <ul>
                 <li><strong>2.87× higher goodput</strong> on preemptible VMs than state-of-the-art fault-tolerance methods</li>
                 <li><strong>Back to training in under a minute</strong> after a preemption (52 s for a 1.5B-parameter model)</li>
@@ -432,65 +429,53 @@
 
             <div class="highlight-box">
                 <h3>Why it matters</h3>
-                <p>
-                    Spot instances are only a bargain if training survives losing them. Making recovery fast and automatic turns that discount into real savings, so the same budget trains larger models.
-                </p>
+
+                <p>Spot instances are only a bargain if training survives losing them. Making recovery fast and automatic turns that discount into real savings, so the same budget trains larger models.</p>
             </div>
 
             <h2>Paper and code</h2>
-            <p>
-                Sailor was published at SOSP '25. The work is continued by the Efficient Architectures and Systems Lab (EASL) at ETH Zürich, and the code is open source.
-            </p>
+
+            <p>Sailor was published at SOSP '25. The work is continued by the Efficient Architectures and Systems Lab (EASL) at ETH Zürich, and the code is open source.</p>
+
             <div class="link-buttons">
                 <a href="https://dl.acm.org/doi/10.1145/3731569.3764839" target="_blank" rel="noopener">Read the paper ↗</a>
-                <a href="https://github.com/eth-easl/sailor" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    View on GitHub
-                </a>
+                <a href="https://github.com/eth-easl/sailor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    View on GitHub</a>
             </div>
         </div>
     </div>
 
     <footer>
-        <p>&copy; <span id="currentYear">2026</span> Ixeia Sánchez Périz. All rights reserved.</p>
-        <p><a href="../index.html">← Back to Portfolio</a></p>
+        <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
+        <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
     </footer>
 
     <script>
-        // Set current year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // Dark mode toggle functionality
+        // Dark mode toggle
         const darkModeToggle = document.getElementById('darkModeToggle');
         const sunIcon = document.querySelector('.sun-icon');
         const moonIcon = document.querySelector('.moon-icon');
         const html = document.documentElement;
 
-        // Check for saved theme preference or default to light mode
-        const currentTheme = localStorage.getItem('theme') || 'dark';
+        let currentTheme = 'dark';
+        try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
         html.setAttribute('data-theme', currentTheme);
         updateIcons(currentTheme);
 
         darkModeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateIcons(newTheme);
+            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            updateIcons(next);
         });
 
         function updateIcons(theme) {
-            if (theme === 'dark') {
-                sunIcon.style.display = 'none';
-                moonIcon.style.display = 'block';
-            } else {
-                sunIcon.style.display = 'block';
-                moonIcon.style.display = 'none';
-            }
+            sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
+            moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
+
     </script>
 </body>
 </html>

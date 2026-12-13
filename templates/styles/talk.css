@@ -1,0 +1,169 @@
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+}
+
+.talk-header {
+    margin-bottom: 3rem;
+}
+
+footer {
+    margin-top: 4rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+}
+
+.talk-image {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.talk-content {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.talk-content p {
+    margin-bottom: 1.5rem;
+}
+
+.talk-content h2 {
+    font-size: 1.75rem;
+    margin: 2.5rem 0 1rem;
+    color: var(--text-dark);
+}
+
+.talk-content ul {
+    margin: 1.5rem 0 1.5rem 2rem;
+    list-style: none;
+}
+
+.talk-content ul li {
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.talk-content ul li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.talk-content strong {
+    color: var(--text-dark);
+}
+
+.diagram-container {
+    margin: 2.5rem 0;
+    text-align: center;
+}
+
+.diagram-container img {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.diagram-caption {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-top: 0.75rem;
+    font-style: italic;
+}
+
+.diagram-source {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+}
+
+.diagram-source a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.diagram-source a:hover {
+    text-decoration: underline;
+    color: var(--link-hover);
+}
+
+[data-theme="dark"] .diagram-source a {
+    color: var(--link);
+}
+
+[data-theme="dark"] .diagram-source a:hover {
+    color: var(--link-hover);
+}
+
+.talk-content a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.talk-content a:hover {
+    text-decoration: underline;
+    color: var(--link-hover);
+}
+
+[data-theme="dark"] .talk-content a {
+    color: var(--link);
+}
+
+[data-theme="dark"] .talk-content a:hover {
+    color: var(--link-hover);
+}
+
+.closing-note {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: var(--bg-light);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+    font-style: italic;
+}
+
+
+.zoomable {
+    cursor: zoom-in;
+}
+
+@media (max-width: 768px) {
+    nav {
+        position: sticky;
+    }
+
+    .container {
+        padding-top: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .talk-content {
+        font-size: 1rem;
+    }
+
+    .diagram-container img {
+        height: 200px;
+    }
+}
+
+.quote-block { position: relative; padding: 2rem 0; }
+.quote-block::before,
+.quote-block::after { font-size: 4rem; color: var(--primary-color); opacity: 0.3; position: absolute; }
+.quote-block::before { content: "\201C"; top: -1rem; left: -1.5rem; }
+.quote-block::after { content: "\201D"; bottom: -5rem; right: 0; }

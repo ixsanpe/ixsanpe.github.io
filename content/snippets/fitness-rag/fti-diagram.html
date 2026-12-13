@@ -1,0 +1,116 @@
+<figure class="figure">
+    <div class="figure-scroll">
+    <svg viewBox="0 0 880 560" role="img" aria-labelledby="sysTitle sysDesc">
+        <title id="sysTitle">Fitness RAG system architecture</title>
+        <desc id="sysDesc">Three lanes: feature pipeline, training pipeline and inference pipeline. Underneath them sit three stores: a feature store of JSONL and embeddings, an MLflow model registry, and a Milvus Lite vector database. A shared config bar spans the bottom.</desc>
+        <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill: var(--line)"/>
+            </marker>
+        </defs>
+
+        <!-- lanes -->
+        <rect class="d-lane" x="20" y="40" width="270" height="295" rx="22"/>
+        <rect class="d-lane" x="305" y="40" width="270" height="295" rx="22"/>
+        <rect class="d-lane" x="590" y="40" width="270" height="295" rx="22"/>
+
+        <text class="d-eyebrow" x="40" y="68">01 · FEATURE</text>
+        <text class="d-title" x="40" y="89">Raw data → features</text>
+        <text class="d-mono" x="40" y="107">src/feature_pipeline/</text>
+
+        <text class="d-eyebrow" x="325" y="68">02 · TRAINING</text>
+        <text class="d-title" x="325" y="89">Features → model weights</text>
+        <text class="d-mono" x="325" y="107">src/training_pipeline/</text>
+
+        <text class="d-eyebrow" x="610" y="68">03 · INFERENCE</text>
+        <text class="d-title" x="610" y="89">Query → grounded answer</text>
+        <text class="d-mono" x="610" y="107">src/inference_pipeline/</text>
+
+        <!-- feature nodes -->
+        <rect class="d-node" x="40" y="125" width="230" height="48" rx="12"/>
+        <text class="d-title" x="54" y="145">Load &amp; clean exercises</text>
+        <text class="d-sub" x="54" y="162">exercises.json → dataset.jsonl</text>
+
+        <rect class="d-node" x="40" y="195" width="230" height="48" rx="12"/>
+        <text class="d-title" x="54" y="215">Embed text + images</text>
+        <text class="d-sub" x="54" y="232">Sentence-Transformers · CLIP</text>
+
+        <rect class="d-node" x="40" y="265" width="230" height="48" rx="12"/>
+        <text class="d-title" x="54" y="285">Save embeddings</text>
+        <text class="d-sub" x="54" y="302">one .npy file per model</text>
+
+        <!-- training nodes -->
+        <rect class="d-node" x="325" y="125" width="230" height="48" rx="12"/>
+        <text class="d-title" x="339" y="145">Bootstrap eval set</text>
+        <text class="d-sub" x="339" y="162">69 queries + training pairs</text>
+
+        <rect class="d-node" x="325" y="195" width="230" height="48" rx="12"/>
+        <text class="d-title" x="339" y="215">Contrastive fine-tune</text>
+        <text class="d-sub" x="339" y="232">MultipleNegativesRankingLoss</text>
+
+        <rect class="d-node" x="325" y="265" width="230" height="48" rx="12"/>
+        <text class="d-title" x="339" y="285">Log every run</text>
+        <text class="d-sub" x="339" y="302">params + retrieval metrics</text>
+
+        <!-- inference nodes -->
+        <rect class="d-node" x="610" y="125" width="230" height="48" rx="12"/>
+        <text class="d-title" x="624" y="145">Embed the user query</text>
+        <text class="d-sub" x="624" y="162">same model as the corpus</text>
+
+        <rect class="d-node" x="610" y="195" width="230" height="48" rx="12"/>
+        <text class="d-title" x="624" y="215">Hybrid search</text>
+        <text class="d-sub" x="624" y="232">BM25 + dense, fused with RRF</text>
+
+        <rect class="d-node" x="610" y="265" width="230" height="48" rx="12"/>
+        <text class="d-title" x="624" y="285">Grounded answer</text>
+        <text class="d-sub" x="624" y="302">Ollama · qwen2.5:7b · Gradio UI</text>
+
+        <!-- in-lane arrows -->
+        <path class="d-arrow" d="M155 173 L155 193" marker-end="url(#ah)"/>
+        <path class="d-arrow" d="M155 243 L155 263" marker-end="url(#ah)"/>
+        <path class="d-arrow" d="M440 173 L440 193" marker-end="url(#ah)"/>
+        <path class="d-arrow" d="M440 243 L440 263" marker-end="url(#ah)"/>
+        <path class="d-arrow" d="M725 173 L725 193" marker-end="url(#ah)"/>
+        <path class="d-arrow" d="M725 243 L725 263" marker-end="url(#ah)"/>
+
+        <!-- stores -->
+        <rect class="d-store" x="40" y="385" width="230" height="52" rx="26"/>
+        <text class="d-title" x="155" y="407" text-anchor="middle">Feature store</text>
+        <text class="d-sub" x="155" y="424" text-anchor="middle">JSONL + embeddings</text>
+
+        <rect class="d-store" x="325" y="385" width="230" height="52" rx="26"/>
+        <text class="d-title" x="440" y="407" text-anchor="middle">Model registry</text>
+        <text class="d-sub" x="440" y="424" text-anchor="middle">MLflow · local SQLite</text>
+
+        <rect class="d-store" x="610" y="385" width="230" height="52" rx="26"/>
+        <text class="d-title" x="725" y="407" text-anchor="middle">Vector DB</text>
+        <text class="d-sub" x="725" y="424" text-anchor="middle">Milvus Lite · one local file</text>
+
+        <!-- cross-pipeline arrows -->
+        <path class="d-arrow" d="M155 313 L155 383" marker-end="url(#ah)"/>
+        <path class="d-arrow" d="M440 313 L440 383" marker-end="url(#ah)"/>
+        <path class="d-arrow dash" d="M250 386 C 300 340, 288 160, 322 150" marker-end="url(#ah)"/>
+        <path class="d-arrow dash" d="M556 400 C 598 392, 576 165, 607 150" marker-end="url(#ah)"/>
+        <path class="d-arrow dash" d="M800 386 C 878 366, 878 228, 843 220" marker-end="url(#ah)"/>
+        <path class="d-arrow dash" d="M155 437 L155 464 L725 464 L725 440" marker-end="url(#ah)"/>
+        <text class="d-small" x="440" y="458" text-anchor="middle">create_db.py loads the vectors into the index</text>
+        <text class="d-small" x="244" y="377" text-anchor="end">metadata</text>
+        <text class="d-small" x="590" y="372">weights</text>
+
+        <!-- configs bar -->
+        <rect class="d-config" x="20" y="488" width="840" height="52" rx="26"/>
+        <text class="d-mono" x="48" y="519">configs/*.yaml</text>
+        <text class="d-sub" x="160" y="519">one file per pipeline run, validated by Pydantic schemas in src/config/ · deps via uv</text>
+
+        <!-- pins -->
+        <g class="pin" data-tip="1" tabindex="0" role="button" aria-label="Tip 1"><circle cx="836" cy="490" r="12"/><text x="836" y="490">1</text></g>
+        <g class="pin" data-tip="2" tabindex="0" role="button" aria-label="Tip 2"><circle cx="268" cy="127" r="12"/><text x="268" y="127">2</text></g>
+        <g class="pin" data-tip="3" tabindex="0" role="button" aria-label="Tip 3"><circle cx="268" cy="197" r="12"/><text x="268" y="197">3</text></g>
+        <g class="pin" data-tip="4" tabindex="0" role="button" aria-label="Tip 4"><circle cx="553" cy="127" r="12"/><text x="553" y="127">4</text></g>
+        <g class="pin" data-tip="5" tabindex="0" role="button" aria-label="Tip 5"><circle cx="553" cy="387" r="12"/><text x="553" y="387">5</text></g>
+        <g class="pin" data-tip="6" tabindex="0" role="button" aria-label="Tip 6"><circle cx="838" cy="127" r="12"/><text x="838" y="127">6</text></g>
+        <g class="pin" data-tip="7" tabindex="0" role="button" aria-label="Tip 7"><circle cx="838" cy="197" r="12"/><text x="838" y="197">7</text></g>
+        <g class="pin" data-tip="8" tabindex="0" role="button" aria-label="Tip 8"><circle cx="838" cy="267" r="12"/><text x="838" y="267">8</text></g>
+    </svg>
+    </div>
+</figure>

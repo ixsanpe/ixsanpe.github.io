@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Generated from content/talks/uzh-career-night-2024.md by tools/build.py. Edit that file, not this one. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -91,18 +92,18 @@
             margin-top: 0.75rem;
             font-style: italic;
         }
-        
+
         .diagram-source {
             font-size: 0.8rem;
             color: var(--text-light);
             margin-top: 0.5rem;
         }
-        
+
         .diagram-source a {
             color: var(--link);
             text-decoration: none;
         }
-        
+
         .diagram-source a:hover {
             text-decoration: underline;
             color: var(--link-hover);
@@ -144,43 +145,6 @@
             font-style: italic;
         }
 
-        /* Lightbox for image zoom */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            cursor: zoom-out;
-        }
-
-        .lightbox img {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            max-width: 90%;
-            max-height: 90%;
-            object-fit: contain;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 40px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 10000;
-        }
-
-        .lightbox-close:hover {
-            color: #ccc;
-        }
 
         .zoomable {
             cursor: zoom-in;
@@ -207,15 +171,15 @@
                 height: 200px;
             }
         }
+
+        .quote-block { position: relative; padding: 2rem 0; }
+        .quote-block::before,
+        .quote-block::after { font-size: 4rem; color: var(--primary-color); opacity: 0.3; position: absolute; }
+        .quote-block::before { content: "\201C"; top: -1rem; left: -1.5rem; }
+        .quote-block::after { content: "\201D"; bottom: -5rem; right: 0; }
     </style>
 </head>
 <body class="subpage">
-    <!-- Lightbox -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-close">&times;</span>
-        <img id="lightbox-img" src="" alt="Zoomed image">
-    </div>
-
     <nav>
         <div class="container">
             <a href="../index.html" class="logo">Ixeia Sánchez Périz</a>
@@ -240,88 +204,74 @@
     </nav>
 
     <div class="container">
-        <div class="talk-header">
+        <header class="talk-header">
             <div class="post-date">UZH Career Night • November 2024</div>
             <h1>Career Tips for Fresh Graduates</h1>
             <img src="../assets/2024113_UZH_talk.jpg" alt="UZH Career Night Talk" class="talk-image">
-        </div>
+        </header>
 
         <div class="talk-content">
-            <p>On November 2024, I was invited to the <a href="https://uzhcareer.ch/en/lnoc/" target="_blank" rel="noopener noreferrer">Long Night of Careers</a> at University of Zurich to share my experience as a fresh graduate on how to find a job and tips about navigating the transition from university to professional life.</p>
+            <p>On November 2024, I was invited to the <a href="https://uzhcareer.ch/en/lnoc/" target="_blank" rel="noopener">Long Night of Careers</a> at University of Zurich to share my experience as a fresh graduate on how to find a job and tips about navigating the transition from university to professional life.</p>
 
-            <div style="position: relative; padding: 2rem 0;">
-                <span style="font-size: 4rem; color: var(--primary-color); opacity: 0.3; position: absolute; top: -1rem; left: -1.5rem;">&ldquo;</span>
-            <p>Just a few years back, in September 2021, I moved to Zurich to start my MSc in Data Science, and by April 2024, I graduated and soon after, in June, I started my full-time role as a Cloud Data Engineer at SWISS International Airlines in Zurich.</p>
+            <div class="quote-block">
+                <p>Just a few years back, in September 2021, I moved to Zurich to start my MSc in Data Science, and by April 2024, I graduated and soon after, in June, I started my full-time role as a Cloud Data Engineer at SWISS International Airlines in Zurich.</p>
 
-            <p>From the outside, that might sound like a smooth, linear path, but as you might expect, it was far from it. When I was preparing for this talk, I thought: <em>If I were sitting in this room three years ago, what would I have wanted to hear?</em> And from that reflection, I came up with five tips to help you think about your next steps.</p>
+                <p>From the outside, that might sound like a smooth, linear path, but as you might expect, it was far from it. When I was preparing for this talk, I thought: <em>If I were sitting in this room three years ago, what would I have wanted to hear?</em> And from that reflection, I came up with five tips to help you think about your next steps.</p>
 
-            <div class="diagram-container">
-                <img src="../assets/life-paths-diagram.png" alt="Life Paths Diagram - Past and Future Opportunities">
-                <p class="diagram-source">Source: <a href="https://waitbutwhy.com/" target="_blank" rel="noopener noreferrer">Wait But Why</a></p>
-            </div>
+                <div class="diagram-container">
+                    <img src="../assets/life-paths-diagram.png" alt="Life Paths Diagram - Past and Future Opportunities">
 
-            <h2>Starting Your Career: Five Things I Wish I'd Known</h2>
+                    <p class="diagram-source">Source: <a href="https://waitbutwhy.com/" target="_blank" rel="noopener">Wait But Why</a></p>
+                </div>
 
-            <ul>
-                <li>
-                    <strong>Find What You're Interested In:</strong> The first tip might sound simple but is so powerful: find out what you're genuinely interested in. This includes exploring both the field you're drawn to and the kind of work that excites you. Are you captivated by deep problem-solving, or do you thrive in hands-on roles where you design and create solutions? Do you like collaborating in team discussions, or prefer diving into solo research? Take courses that intrigue you, explore different areas, and stay curious. What captures your attention? What triggers your concentration?
-                </li>
-                <li>
-                    <strong>Plan Ahead and Build the Skills You'll Need:</strong> It's useful to plan for the path you want to follow and gather the right tools along the way. If academia or research is your goal, prioritize publishing and connecting with people in your area of interest. For those eyeing industry roles, leverage resources like LinkedIn, ask for opinions from those in the field, or attend different events. If you feel you need to practice for tech interviews, save some time for that. Don't be afraid to take the extra time if it means gaining valuable experience: in my case, I took 5 semester instead of 4 semesters to finish my MSc because I wanted to do an internship.
-                </li>
-                <li>
-                    <strong>Understand the Job Market and its Trends:</strong> In fields like data science and AI, everything is constantly evolving. Take Generative AI, for instance, just a couple of years ago, it wasn't in the spotlight the way it is now. New roles are emerging, like prompt engineering, alongside growing needs in data governance, storage, and fine-tuning. Keep an eye on trends and adapt your skills to meet future demands.
-                </li>
-                <li>
-                    <strong>Learn from Mistakes:</strong> Mistakes will happen, but each one is a learning opportunity. After an interview, whether you get the job or not, ask for feedback. Reflect on what went well and what could have been improved. Feedback can sometimes be hard to hear (when you manage to receive it 😅), but it's incredibly valuable for growth. I take notes from previous interviews to check what I could do better, and I always ask for feedback if I get a rejection.
-                </li>
-                <li>
-                    <strong>Prioritize Yourself and Your Wellbeing:</strong> Finally, remember to take care of yourself. This journey isn't just about achieving career goals; it's about your personal growth and wellbeing too. It's easy to get caught up in grades or external achievements, but try to set realistic goals and allow yourself to enjoy the process. There's no need to compare yourself to others. Instead, compare today's version of yourself to yesterday's. Aim for steady progress, and be proud of every small step.
-                </li>
-            </ul>
+                <h2>Starting Your Career: Five Things I Wish I'd Known</h2>
 
-            <div class="closing-note">
-                <p><strong>Overall, your attitude plays a huge role. This is a long distance race.</strong> There is always a bit of "luck", but if you work hard in your career, I am sure you will be a bit luckier.</p>
-            </div>
-                <span style="font-size: 4rem; color: var(--primary-color); opacity: 0.3; position: absolute; bottom: -5rem; right: 0;">&rdquo;</span>
+                <ul>
+                    <li><strong>Find What You're Interested In:</strong> The first tip might sound simple but is so powerful: find out what you're genuinely interested in. This includes exploring both the field you're drawn to and the kind of work that excites you. Are you captivated by deep problem-solving, or do you thrive in hands-on roles where you design and create solutions? Do you like collaborating in team discussions, or prefer diving into solo research? Take courses that intrigue you, explore different areas, and stay curious. What captures your attention? What triggers your concentration?</li>
+                    <li><strong>Plan Ahead and Build the Skills You'll Need:</strong> It's useful to plan for the path you want to follow and gather the right tools along the way. If academia or research is your goal, prioritize publishing and connecting with people in your area of interest. For those eyeing industry roles, leverage resources like LinkedIn, ask for opinions from those in the field, or attend different events. If you feel you need to practice for tech interviews, save some time for that. Don't be afraid to take the extra time if it means gaining valuable experience: in my case, I took 5 semester instead of 4 semesters to finish my MSc because I wanted to do an internship.</li>
+                    <li><strong>Understand the Job Market and its Trends:</strong> In fields like data science and AI, everything is constantly evolving. Take Generative AI, for instance, just a couple of years ago, it wasn't in the spotlight the way it is now. New roles are emerging, like prompt engineering, alongside growing needs in data governance, storage, and fine-tuning. Keep an eye on trends and adapt your skills to meet future demands.</li>
+                    <li><strong>Learn from Mistakes:</strong> Mistakes will happen, but each one is a learning opportunity. After an interview, whether you get the job or not, ask for feedback. Reflect on what went well and what could have been improved. Feedback can sometimes be hard to hear (when you manage to receive it 😅), but it's incredibly valuable for growth. I take notes from previous interviews to check what I could do better, and I always ask for feedback if I get a rejection.</li>
+                    <li><strong>Prioritize Yourself and Your Wellbeing:</strong> Finally, remember to take care of yourself. This journey isn't just about achieving career goals; it's about your personal growth and wellbeing too. It's easy to get caught up in grades or external achievements, but try to set realistic goals and allow yourself to enjoy the process. There's no need to compare yourself to others. Instead, compare today's version of yourself to yesterday's. Aim for steady progress, and be proud of every small step.</li>
+                </ul>
+
+                <div class="closing-note">
+                    <p><strong>Overall, your attitude plays a huge role. This is a long distance race.</strong> There is always a bit of "luck", but if you work hard in your career, I am sure you will be a bit luckier.</p>
+                </div>
             </div>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2025 Ixeia Sánchez Périz. All rights reserved.</p>
-        <p><a href="../index.html">Back to Home</a></p>
+        <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
+        <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
     </footer>
 
     <script>
-        // Dark mode toggle functionality
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Dark mode toggle
         const darkModeToggle = document.getElementById('darkModeToggle');
         const sunIcon = document.querySelector('.sun-icon');
         const moonIcon = document.querySelector('.moon-icon');
         const html = document.documentElement;
 
-        const currentTheme = localStorage.getItem('theme') || 'dark';
+        let currentTheme = 'dark';
+        try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
         html.setAttribute('data-theme', currentTheme);
         updateIcons(currentTheme);
 
         darkModeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateIcons(newTheme);
+            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            updateIcons(next);
         });
 
         function updateIcons(theme) {
-            if (theme === 'dark') {
-                sunIcon.style.display = 'none';
-                moonIcon.style.display = 'block';
-            } else {
-                sunIcon.style.display = 'block';
-                moonIcon.style.display = 'none';
-            }
+            sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
+            moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
+
     </script>
 </body>
 </html>

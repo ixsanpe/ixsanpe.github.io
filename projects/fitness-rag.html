@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Generated from content/projects/fitness-rag.md by tools/build.py. Edit that file, not this one. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -609,6 +610,8 @@
         @media (prefers-reduced-motion: reduce) {
             .pin circle, .cta a { transition: none; }
         }
+
+        .sample-section { margin-top: 3.5rem; }
     </style>
 </head>
 <body class="subpage">
@@ -639,9 +642,7 @@
         <header class="project-header">
             <div class="post-date">Personal project · 2025–2026</div>
             <h1>Fitness RAG: what building a small retrieval system <span class="accent">taught me</span></h1>
-            <p class="lede">
-                A RAG system over 873 gym exercises: ask for "a good bodyweight leg exercise" and get an answer that only uses exercises that exist. I kept it small on purpose, to learn how the parts of an ML system fit together.
-            </p>
+            <p class="lede">A RAG system over 873 gym exercises: ask for "a good bodyweight leg exercise" and get an answer that only uses exercises that exist. I kept it small on purpose, to learn how the parts of an ML system fit together.</p>
             <div class="tech-tags">
                 <span class="tech-tag">Sentence-Transformers</span>
                 <span class="tech-tag">CLIP</span>
@@ -650,7 +651,6 @@
                 <span class="tech-tag">MLflow</span>
                 <span class="tech-tag">Ollama</span>
             </div>
-
             <div class="glance">
                 <div><b>873</b><span>exercises, with images and metadata</span></div>
                 <div><b>69</b><span>labelled eval queries</span></div>
@@ -660,6 +660,7 @@
 
             <div class="journal">
                 <h4>From my project journal</h4>
+
                 <ul>
                     <li>Don't overthink it. Start simpler.</li>
                     <li>Be product-oriented, not tool-oriented.</li>
@@ -670,10 +671,11 @@
         </header>
 
         <div class="project-content">
-
-            <section class="section sample-section" style="margin-top: 3.5rem;">
+            <section class="section sample-section">
                 <div class="section-eyebrow">The data</div>
+
                 <h2>One exercise, as the model sees it</h2>
+
                 <p>Each of the 873 exercises has two photos and a small record. The feature pipeline flattens the record into one string, and that string is what gets embedded.</p>
 
                 <details class="sample-toggle">
@@ -700,15 +702,16 @@
                     </div>
                     <p class="caption">From the public-domain <a href="https://github.com/wrkout/exercises.json" target="_blank" rel="noopener">exercises.json</a> dataset.</p>
                 </details>
+
                 <p class="learned">The metadata (muscles, equipment, level) is what made a labelled eval set possible without hand-labelling anything.</p>
             </section>
 
             <section class="section">
                 <div class="section-eyebrow">01 · The system</div>
+
                 <h2>Feature, Training, Inference</h2>
-                <p>
-                    Three pipelines that only talk through what they store (the <a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines" target="_blank" rel="noopener">FTI pattern</a>). Hover or tap the numbers for tips.
-                </p>
+
+                <p>Three pipelines that only talk through what they store (the <a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines" target="_blank" rel="noopener">FTI pattern</a>). Hover or tap the numbers for tips.</p>
 
                 <figure class="figure">
                     <div class="figure-scroll">
@@ -843,28 +846,31 @@
 
             <section class="section">
                 <div class="section-eyebrow">02 · Training vs. inference</div>
+
                 <h2>Same model, two different jobs</h2>
+
                 <div class="table-wrap">
-                <table class="compare">
-                    <thead>
-                        <tr><th></th><th>Training</th><th>Inference</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><th>Runs</th><td>Offline, when the model changes</td><td>On every query</td></tr>
-                        <tr><th>Cares about</th><td>Throughput, reproducibility</td><td>Latency, consistent answers</td></tr>
-                        <tr><th>Fails by</th><td>Overfitting to the eval set</td><td>Using a different model than the index</td></tr>
-                    </tbody>
-                </table>
+                    <table class="compare">
+                        <thead>
+                            <tr><th></th><th>Training</th><th>Inference</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th>Runs</th><td>Offline, when the model changes</td><td>On every query</td></tr>
+                            <tr><th>Cares about</th><td>Throughput, reproducibility</td><td>Latency, consistent answers</td></tr>
+                            <tr><th>Fails by</th><td>Overfitting to the eval set</td><td>Using a different model than the index</td></tr>
+                        </tbody>
+                    </table>
                 </div>
+
                 <p class="learned">The only thing they share is a model version, and that's exactly what has to match.</p>
             </section>
 
             <section class="section">
                 <div class="section-eyebrow">03 · Embeddings</div>
+
                 <h2>Text vs. images</h2>
-                <p>
-                    The dataset has images, so I started with CLIP. But CLIP is trained to match an image with its caption, not text with text.
-                </p>
+
+                <p>The dataset has images, so I started with CLIP. But CLIP is trained to match an image with its caption, not text with text.</p>
 
                 <figure class="figure">
                     <div class="figure-scroll">
@@ -918,18 +924,20 @@
                     <div class="bar-row hi"><span>Sentence embedder</span><div class="bar-track"><div class="bar-fill" style="width: 35.6%"></div></div><span class="bar-value">0.356</span></div>
                     <div class="bar-row neg"><span>CLIP (text side)</span><div class="bar-track"><div class="bar-fill" style="width: 3.3%"></div></div><span class="bar-value">0.033</span></div>
                 </div>
+
                 <p class="caption">Recall@10 on text queries: about 10× apart.</p>
 
                 <p class="learned">Pick the embedder for the query, not the data. My users type text, so a text model wins.</p>
+
                 <p class="learned">Normalize the vectors and cosine, dot product and Euclidean distance give the same ranking.</p>
             </section>
 
             <section class="section">
                 <div class="section-eyebrow">04 · Retrieval</div>
+
                 <h2>Keyword search still matters</h2>
-                <p>
-                    Dense search barely beat BM25: short queries like "hamstrings" or "kettlebell" are keyword search's home turf. Combining both with <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">Reciprocal Rank Fusion</a> beat either one.
-                </p>
+
+                <p>Dense search barely beat BM25: short queries like "hamstrings" or "kettlebell" are keyword search's home turf. Combining both with <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">Reciprocal Rank Fusion</a> beat either one.</p>
 
                 <div class="rrf" aria-label="Reciprocal rank fusion example">
                     <div class="col">
@@ -946,51 +954,56 @@
                         <ol><li>Walking lunge <small>0.0325</small></li><li>Bodyweight squat <small>0.0323</small></li><li>Glute bridge <small>0.0161</small></li><li>Step-up <small>0.0159</small></li></ol>
                     </div>
                 </div>
-                
+
                 <p class="formula"><code>score(doc) = Σ 1 / (60 + rank)</code> · illustrative example</p>
 
                 <div class="table-wrap">
-                <table class="compare">
-                    <thead>
-                        <tr><th>System</th><th class="num">Recall@10</th><th class="num">nDCG@10</th><th class="num">MRR</th><th class="num">MAP@10</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>BM25</td><td class="num">0.348</td><td class="num">0.614</td><td class="num">0.528</td><td class="num">0.274</td></tr>
-                        <tr><td>Dense (Sentence-Transformers)</td><td class="num">0.356</td><td class="num">0.665</td><td class="num">0.620</td><td class="num">0.317</td></tr>
-                        <tr><td>Dense (CLIP text)</td><td class="num">0.033</td><td class="num">0.080</td><td class="num">0.051</td><td class="num">0.016</td></tr>
-                        <tr class="best"><td>Hybrid RRF (BM25 + Sentence)</td><td class="num">0.408</td><td class="num">0.707</td><td class="num">0.670</td><td class="num">0.354</td></tr>
-                        <tr><td>Hybrid RRF (BM25 + CLIP)</td><td class="num">0.241</td><td class="num">0.547</td><td class="num">0.508</td><td class="num">0.153</td></tr>
-                    </tbody>
-                </table>
+                    <table class="compare">
+                        <thead>
+                            <tr><th>System</th><th class="num">Recall@10</th><th class="num">nDCG@10</th><th class="num">MRR</th><th class="num">MAP@10</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>BM25</td><td class="num">0.348</td><td class="num">0.614</td><td class="num">0.528</td><td class="num">0.274</td></tr>
+                            <tr><td>Dense (Sentence-Transformers)</td><td class="num">0.356</td><td class="num">0.665</td><td class="num">0.620</td><td class="num">0.317</td></tr>
+                            <tr><td>Dense (CLIP text)</td><td class="num">0.033</td><td class="num">0.080</td><td class="num">0.051</td><td class="num">0.016</td></tr>
+                            <tr class="best"><td>Hybrid RRF (BM25 + Sentence)</td><td class="num">0.408</td><td class="num">0.707</td><td class="num">0.670</td><td class="num">0.354</td></tr>
+                            <tr><td>Hybrid RRF (BM25 + CLIP)</td><td class="num">0.241</td><td class="num">0.547</td><td class="num">0.508</td><td class="num">0.153</td></tr>
+                        </tbody>
+                    </table>
                 </div>
 
                 <p class="learned">Fuse ranks, not scores (BM25 and cosine use different scales), and fuse from a top-20 pool before cutting to 10.</p>
 
                 <h3>Fine-tuning</h3>
+
                 <div class="bars" aria-label="Recall at 10 before and after fine-tuning">
                     <div class="bar-row"><span>Off-the-shelf</span><div class="bar-track"><div class="bar-fill" style="width: 35.6%"></div></div><span class="bar-value">0.356</span></div>
                     <div class="bar-row hi"><span>Fine-tuned</span><div class="bar-track"><div class="bar-fill" style="width: 81.3%"></div></div><span class="bar-value">0.813</span></div>
                 </div>
+
                 <p class="learned">A big jump on a templated eval set mostly means the model learned this dataset's phrasing. Real queries need real users.</p>
             </section>
 
             <section class="section">
                 <div class="section-eyebrow">05 · Experiment tracking</div>
+
                 <h2>Tracking experiments with MLflow</h2>
+
                 <ul>
                     <li>Setup goes in <code>log_param</code>, results in <code>log_metric</code>, so runs line up in one sortable table.</li>
                     <li>Log retrieval metrics, not just loss. Loss going down says nothing about search quality.</li>
                     <li>Each run is one <code>with mlflow.start_run():</code> block, and a local SQLite file is enough to start.</li>
                 </ul>
+
                 <p class="learned">A tracking server only matters once other people need to see the runs.</p>
             </section>
 
             <section class="section">
                 <div class="section-eyebrow">06 · The vector database</div>
+
                 <h2>Milvus Lite, and an index sweep that found nothing</h2>
-                <p>
-                    Milvus Lite is the full Milvus engine in one local file, with the same API as a cluster. I also prototyped Lance, a versioned file format with no server at all.
-                </p>
+
+                <p>Milvus Lite is the full Milvus engine in one local file, with the same API as a cluster. I also prototyped Lance, a versioned file format with no server at all.</p>
 
                 <figure class="figure">
                     <div class="figure-scroll">
@@ -1023,7 +1036,9 @@
 
             <section class="section">
                 <div class="section-eyebrow">07 · At scale</div>
+
                 <h2>What would break with a million exercises</h2>
+
                 <p>Nothing here is hard at 873 rows, so I sketched the scaled version using the <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a>.</p>
 
                 <figure class="figure">
@@ -1099,7 +1114,9 @@
 
             <section class="section">
                 <div class="section-eyebrow">08 · Next</div>
+
                 <h2>Where it goes from here</h2>
+
                 <ul>
                     <li>A cross-encoder reranker over the hybrid top-k.</li>
                     <li>Search as a tool the LLM calls, the first step to agentic retrieval.</li>
@@ -1107,6 +1124,7 @@
                 </ul>
 
                 <h3>Resources</h3>
+
                 <ul class="resources">
                     <li><a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines" target="_blank" rel="noopener">FTI pipelines</a> (Hopsworks)</li>
                     <li><a href="https://medium.com/decodingai/an-end-to-end-framework-for-production-ready-llm-systems-by-building-your-llm-twin-2cc6bb01141f" target="_blank" rel="noopener">LLM Twin framework</a> (Decoding AI)</li>
@@ -1135,8 +1153,8 @@
     </div>
 
     <footer>
-        <p>&copy; <span id="currentYear">2026</span> Ixeia Sánchez Périz. All rights reserved.</p>
-        <p><a href="../index.html">← Back to Portfolio</a></p>
+        <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
+        <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
     </footer>
 
     <script>
@@ -1164,6 +1182,7 @@
             sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
             moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
+
 
         // Diagram pins <-> tip cards
         function linkPins(attr, listId) {

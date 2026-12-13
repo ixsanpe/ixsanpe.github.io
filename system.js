@@ -7,13 +7,13 @@
     if (!root) return;
 
     // ---------------------------------------------------------------- content
-    const ARROW = '<span aria-hidden="true">→</span>';
+    // ---- generated from content/portfolio.md by tools/build.py: edit that file, not this block ----
     const PARTS = {
         overview: {
             eyebrow: 'Overview',
             title: 'How my work fits together',
             body: `<p>I enjoy working across the whole AI stack, from data to infrastructure to the products people use. So instead of a list, I show my projects as one AI system. Every node is a project I've worked on. Click one to read more.</p>
-                   <p>Underneath is me: the talks I've given, and what I'm learning through my ongoing projects.</p>`
+    <p>Underneath is me: the talks I've given, and what I'm learning through my ongoing projects.</p>`
         },
         data: {
             eyebrow: 'Data',
@@ -26,15 +26,15 @@
             status: 'Side project',
             body: `<p>The engine of the fitness project: hybrid retrieval (BM25 + dense), a fine-tuned embedder and a local LLM for the answers, plus the MLOps around it: a labelled eval harness to measure every change.</p>`,
             tags: ['RAG', 'Hybrid search', 'Embeddings', 'Evals', 'MLOps'],
-            links: [['projects/fitness-rag.html', `Case study ${ARROW}`]]
+            links: [['projects/fitness-rag.html', 'Case study <span aria-hidden="true">→</span>']]
         },
         sailor: {
             eyebrow: 'Systems · Research project',
             title: 'Sailor: LLM training at scale',
-            status: "SOSP '25",
+            status: 'SOSP \'25',
             body: `<p>Research at ETH Zürich on making large-scale model training easier in the cloud. Sailor picks the right resources for a training job and keeps it running when machines come and go, so long trainings don't have to start over.</p>`,
             tags: ['PyTorch', 'Distributed training', 'Cloud'],
-            links: [['projects/sailor-llm.html', `Case study ${ARROW}`], ['https://github.com/eth-easl/sailor', 'Code ↗', true]]
+            links: [['projects/sailor-llm.html', 'Case study <span aria-hidden="true">→</span>'], ['https://github.com/eth-easl/sailor', 'Code ↗', true]]
         },
         ray: {
             eyebrow: 'Infra · Scale',
@@ -49,13 +49,22 @@
             status: 'Side project',
             body: `<p>Ask in natural language and get exercises grounded in a real exercise dataset. It uses hybrid BM25 + dense retrieval with RRF, contrastive fine-tuning of the embedder (Recall@10 0.36 → 0.81) and a local LLM for the answers, all measured with a labelled eval harness.</p>`,
             tags: ['RAG', 'Hybrid search', 'Embeddings', 'Ollama'],
-            links: [['projects/fitness-rag.html', `Case study ${ARROW}`], ['https://github.com/ixsanpe/fitness-ai-assistant', 'Code ↗', true]]
+            links: [['projects/fitness-rag.html', 'Case study <span aria-hidden="true">→</span>'], ['https://github.com/ixsanpe/fitness-ai-assistant', 'Code ↗', true]]
+        },
+        robot: {
+            eyebrow: 'Solutions',
+            title: 'A world model for my robot vacuum',
+            status: 'Ongoing build',
+            live: true,
+            body: `<p>A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen DINOv2 encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot.</p>`,
+            tags: ['World models', 'PyTorch', 'DINOv2', 'Robotics'],
+            links: [['projects/robot-world-model.html', 'Case study <span aria-hidden="true">→</span>'], ['https://github.com/ixsanpe/systems-lab/tree/main/04-world-models', 'Code ↗', true]]
         },
         talks: {
             eyebrow: 'Me · Guide others',
             title: 'Talks',
-            body: `<div class="item"><strong>Career Tips for Fresh Graduates</strong><p>UZH Career Night · Nov 2024</p><p><a class="read-more" href="talks/uzh-career-night-2024.html">Slides &amp; notes ${ARROW}</a></p></div>
-                   <div class="item"><strong>Commencement Speech, Class of 2025</strong><p>UPV Valencia · May 2025 (in Spanish)</p><p><a class="read-more" href="https://www.youtube.com/watch?v=Q9edBOO_sYo" target="_blank" rel="noopener">Watch the video ↗</a></p></div>`
+            body: `<div class="item"><strong>Career Tips for Fresh Graduates</strong><p>UZH Career Night · Nov 2024</p><p><a class="read-more" href="talks/uzh-career-night-2024.html">Slides &amp; notes <span aria-hidden="true">→</span></a></p></div>
+    <div class="item"><strong>Commencement Speech, Class of 2025</strong><p>UPV Valencia · May 2025 (in Spanish)</p><p><a class="read-more" href="https://www.youtube.com/watch?v=Q9edBOO_sYo" target="_blank" rel="noopener">Watch the video ↗</a></p></div>`
         },
         learning: {
             eyebrow: 'Me · Learning',
@@ -77,19 +86,11 @@
             status: 'Ongoing build',
             live: true,
             body: `<p>My AI development setup: the agents, tools and workflows I use to write, test and ship code with AI.</p>`
-        },
-        robot: {
-            eyebrow: 'Solutions',
-            title: 'A world model for my robot vacuum',
-            status: 'Ongoing build',
-            live: true,
-            body: `<p>A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen DINOv2 encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot.</p>`,
-            tags: ['World models', 'PyTorch', 'DINOv2', 'Robotics'],
-            links: [['projects/robot-world-model.html', `Case study ${ARROW}`], ['https://github.com/ixsanpe/systems-lab/tree/main/04-world-models', 'Code ↗', true]]
         }
     };
-    // order of the index under the graph (Ixeia's node stays in the graph only)
+    // order of the index under the graph
     const PARTS_ORDER = ['overview', 'data', 'rag', 'sailor', 'ray', 'fitness', 'robot', 'talks', 'brain', 'harness'];
+    // ---- end of generated block ----
 
     // ---------------------------------------------------------------- graph
     const NS = 'http://www.w3.org/2000/svg';

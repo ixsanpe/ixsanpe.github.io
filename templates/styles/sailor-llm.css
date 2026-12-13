@@ -1,0 +1,196 @@
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+}
+
+.project-header {
+    margin-bottom: 3rem;
+}
+
+footer {
+    margin-top: 4rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+}
+
+.tech-tag {
+    padding: 0.4rem 1rem;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 0.875rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.project-content {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.project-content p {
+    margin-bottom: 1.5rem;
+}
+
+.project-content h2 {
+    font-size: 1.75rem;
+    margin: 2.5rem 0 1rem;
+    color: var(--text-dark);
+}
+
+.project-content h3 {
+    font-size: 1.35rem;
+    margin: 2rem 0 1rem;
+    color: var(--text-dark);
+}
+
+.project-content ul {
+    margin: 1.5rem 0 1.5rem 2rem;
+    list-style: none;
+}
+
+.project-content ul li {
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.project-content ul li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.project-content strong {
+    color: var(--text-dark);
+}
+
+.highlight-box {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: var(--bg-light);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+}
+
+.highlight-box h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.project-content a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.project-content a:hover {
+    text-decoration: underline;
+    color: var(--link-hover);
+}
+
+[data-theme="dark"] .project-content a {
+    color: var(--link);
+}
+
+[data-theme="dark"] .project-content a:hover {
+    color: var(--link-hover);
+}
+
+.figure {
+    margin: 2rem 0 2.5rem;
+}
+
+.figure video,
+.figure .arch {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-white);
+}
+
+.figure .arch {
+    font-family: var(--font-body);
+}
+
+.figure figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--text-light);
+    text-align: center;
+    font-style: italic;
+}
+
+.project-content ol {
+    margin: 1.5rem 0 1.5rem 1.5rem;
+}
+
+.project-content ol li {
+    margin-bottom: 0.75rem;
+    padding-left: 0.25rem;
+}
+
+.link-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.project-content .link-buttons a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--primary-color);
+    color: var(--bg-white);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+}
+
+.project-content .link-buttons a:hover {
+    text-decoration: none;
+    background: var(--secondary-color);
+    color: var(--bg-white);
+}
+
+[data-theme="dark"] .project-content .link-buttons a:hover {
+    background: var(--link-hover);
+}
+
+@media (max-width: 768px) {
+    nav {
+        position: sticky;
+    }
+
+    .container {
+        padding-top: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .project-content {
+        font-size: 1rem;
+    }
+}

@@ -132,4 +132,4 @@ assistant / second brain · guide others: talks).
 - Pure CSS 3D (`preserve-3d`), isometric camera (`rotateX 57° · rotateZ 40°`), clay palette classes `.c-sage/.c-sand/.c-cream/.c-wine/.c-forest`.
 - Click a block or legend chip → camera glides to it, others desaturate, panel shows details. "Start the tour" steps through parts in data-flow order.
 - Camera follows the mouse slightly and sways when idle; data packets flow along pipes.
-- Content lives in `PARTS`, geometry in `MODULES` / `BASES` / `PIPES` / `PACKETS` at the top of `system.js`. To add a project: add a `PARTS` entry, a `MODULES` entry (position + boxes) and its id in `TOUR`.
+- Content lives in `content/portfolio.md`, which `tools/build.py` writes into the `PARTS` block; geometry is in `MODULES` / `BASES` / `PIPES` / `PACKETS` at the top of `system.js`. To add a project: add a section in `content/portfolio.md`, a `MODULES` entry (position + boxes) and its id in `TOUR`.

@@ -1,0 +1,107 @@
+<figure class="figure">
+    <svg class="arch" viewBox="0 0 1200 740" role="img" aria-labelledby="arch-title" xmlns="http://www.w3.org/2000/svg">
+    <title id="arch-title">Sailor architecture: a master controller in us-west1 sends topology updates to the cluster controllers of two GKE clusters (us-west1 and eu-west1) and receives heartbeats from them. Each cluster controller passes topology updates to its worker pods, and the worker pods in both clusters exchange gradients, activations and parameters through DeepSpeed. The master controller also talks to a GCP client.</title>
+    <defs>
+        <pattern id="arch-dots" width="24" height="24" patternUnits="userSpaceOnUse"><rect x="11" y="11" width="2" height="2" fill="#1F2D24" opacity="0.07"/></pattern>
+        <filter id="arch-shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2D24" flood-opacity="0.10"/></filter>
+        <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F2D24"/></marker>
+        <marker id="arch-arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5D7560"/></marker>
+        <marker id="arch-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#56635A"/></marker>
+    </defs>
+    <rect width="1200" height="740" fill="#F1ECE4"/>
+    <rect width="1200" height="740" fill="url(#arch-dots)"/>
+
+    <!-- master controller -->
+    <g filter="url(#arch-shadow)"><rect x="430" y="40" width="340" height="130" rx="16" fill="#5D7560"/></g>
+    <path d="M430 126 v-70 a16 16 0 0 1 16 -16 h308 a16 16 0 0 1 16 16 v70 z" fill="#2F4637"/>
+    <text x="600" y="84" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">Master controller</text>
+    <text x="600" y="110" font-size="17" fill="#D3DCCF" text-anchor="middle">us-west1</text>
+    <text x="600" y="155" font-size="17" fill="#FFFFFF" text-anchor="middle">gRPC endpoint</text>
+
+    <!-- GCP client -->
+    <line x1="776" y1="105" x2="944" y2="105" stroke="#56635A" stroke-width="2.5" stroke-dasharray="9 7" marker-end="url(#arch-arrow-muted)"/>
+    <g filter="url(#arch-shadow)"><rect x="950" y="62" width="200" height="86" rx="14" fill="#FCFAF6"/></g>
+    <rect x="950" y="62" width="200" height="86" rx="14" fill="none" stroke="#DDD5C8" stroke-width="2"/>
+    <text x="1050" y="112" font-size="21" font-weight="700" fill="#1F2D24" text-anchor="middle">GCP client</text>
+
+    <!-- master <-> clusters -->
+    <line x1="455" y1="178" x2="292" y2="288" stroke="#1F2D24" stroke-width="3" marker-end="url(#arch-arrow)"/>
+    <line x1="330" y1="292" x2="493" y2="182" stroke="#5D7560" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arch-arrow-sage)"/>
+    <text x="340" y="222" font-size="17" font-weight="700" fill="#1F2D24" text-anchor="end">Topology updates</text>
+    <text x="436" y="262" font-size="17" font-weight="700" fill="#5D7560">Heartbeat</text>
+    <line x1="745" y1="178" x2="908" y2="288" stroke="#1F2D24" stroke-width="3" marker-end="url(#arch-arrow)"/>
+    <line x1="870" y1="292" x2="707" y2="182" stroke="#5D7560" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arch-arrow-sage)"/>
+    <text x="860" y="222" font-size="17" font-weight="700" fill="#1F2D24">Topology updates</text>
+    <text x="764" y="262" font-size="17" font-weight="700" fill="#5D7560" text-anchor="end">Heartbeat</text>
+
+    <g filter="url(#arch-shadow)">
+        <rect x="40" y="300" width="440" height="405" rx="20" fill="#FCFAF6"/>
+    </g>
+    <path d="M40 356 v-36 a20 20 0 0 1 20 -20 h400 a20 20 0 0 1 20 20 v36 z" fill="#D3DCCF"/>
+    <rect x="40" y="300" width="440" height="405" rx="20" fill="none" stroke="#2F4637" stroke-width="2.5"/>
+    <circle cx="66" cy="328" r="7" fill="#2F4637"/>
+    <text x="82" y="336" font-size="22" font-weight="700" fill="#1F2D24">GKE cluster <tspan font-weight="400" fill="#56635A">· us-west1</tspan></text>
+    <rect x="70" y="382" width="380" height="76" rx="12" fill="#2F4637"/>
+    <text x="260" y="416" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">Cluster controller</text>
+    <text x="260" y="440" font-size="16" fill="#D3DCCF" text-anchor="middle">K8s service</text>
+    <line x1="260" y1="460" x2="260" y2="512" stroke="#1F2D24" stroke-width="3" marker-end="url(#arch-arrow)"/>
+    <text x="276" y="492" font-size="17" fill="#56635A">Topology updates</text>
+    <rect x="70" y="522" width="380" height="160" rx="12" fill="#FCFAF6" stroke="#B07258" stroke-width="2.5"/>
+    <text x="90" y="556" font-size="20" font-weight="700" fill="#1F2D24">Worker pods</text>
+    <text x="430" y="556" font-size="16" fill="#56635A" text-anchor="end">replica set</text>
+        <rect x="118" y="574" width="64" height="40" rx="8" fill="#EAD9CC" stroke="#B07258" stroke-width="2"/>
+        <text x="150" y="600" font-size="15" font-weight="700" fill="#B07258" text-anchor="middle">pod</text>
+        <line x1="150" y1="614" x2="150" y2="626" stroke="#B9B2A6" stroke-width="2"/>
+        <path d="M126 632 v24 a24 7 0 0 0 48 0 v-24" fill="#E6DFD3" stroke="#B9B2A6" stroke-width="2"/>
+        <ellipse cx="150" cy="632" rx="24" ry="7" fill="#FCFAF6" stroke="#B9B2A6" stroke-width="2"/>
+        <rect x="228" y="574" width="64" height="40" rx="8" fill="#EAD9CC" stroke="#B07258" stroke-width="2"/>
+        <text x="260" y="600" font-size="15" font-weight="700" fill="#B07258" text-anchor="middle">pod</text>
+        <line x1="260" y1="614" x2="260" y2="626" stroke="#B9B2A6" stroke-width="2"/>
+        <path d="M236 632 v24 a24 7 0 0 0 48 0 v-24" fill="#E6DFD3" stroke="#B9B2A6" stroke-width="2"/>
+        <ellipse cx="260" cy="632" rx="24" ry="7" fill="#FCFAF6" stroke="#B9B2A6" stroke-width="2"/>
+        <rect x="338" y="574" width="64" height="40" rx="8" fill="#EAD9CC" stroke="#B07258" stroke-width="2"/>
+        <text x="370" y="600" font-size="15" font-weight="700" fill="#B07258" text-anchor="middle">pod</text>
+        <line x1="370" y1="614" x2="370" y2="626" stroke="#B9B2A6" stroke-width="2"/>
+        <path d="M346 632 v24 a24 7 0 0 0 48 0 v-24" fill="#E6DFD3" stroke="#B9B2A6" stroke-width="2"/>
+        <ellipse cx="370" cy="632" rx="24" ry="7" fill="#FCFAF6" stroke="#B9B2A6" stroke-width="2"/>
+
+    <g filter="url(#arch-shadow)">
+        <rect x="720" y="300" width="440" height="405" rx="20" fill="#FCFAF6"/>
+    </g>
+    <path d="M720 356 v-36 a20 20 0 0 1 20 -20 h400 a20 20 0 0 1 20 20 v36 z" fill="#D3DCCF"/>
+    <rect x="720" y="300" width="440" height="405" rx="20" fill="none" stroke="#2F4637" stroke-width="2.5"/>
+    <circle cx="746" cy="328" r="7" fill="#2F4637"/>
+    <text x="762" y="336" font-size="22" font-weight="700" fill="#1F2D24">GKE cluster <tspan font-weight="400" fill="#56635A">· eu-west1</tspan></text>
+    <rect x="750" y="382" width="380" height="76" rx="12" fill="#2F4637"/>
+    <text x="940" y="416" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">Cluster controller</text>
+    <text x="940" y="440" font-size="16" fill="#D3DCCF" text-anchor="middle">K8s service</text>
+    <line x1="940" y1="460" x2="940" y2="512" stroke="#1F2D24" stroke-width="3" marker-end="url(#arch-arrow)"/>
+    <text x="956" y="492" font-size="17" fill="#56635A">Topology updates</text>
+    <rect x="750" y="522" width="380" height="160" rx="12" fill="#FCFAF6" stroke="#B07258" stroke-width="2.5"/>
+    <text x="770" y="556" font-size="20" font-weight="700" fill="#1F2D24">Worker pods</text>
+    <text x="1110" y="556" font-size="16" fill="#56635A" text-anchor="end">replica set</text>
+        <rect x="798" y="574" width="64" height="40" rx="8" fill="#EAD9CC" stroke="#B07258" stroke-width="2"/>
+        <text x="830" y="600" font-size="15" font-weight="700" fill="#B07258" text-anchor="middle">pod</text>
+        <line x1="830" y1="614" x2="830" y2="626" stroke="#B9B2A6" stroke-width="2"/>
+        <path d="M806 632 v24 a24 7 0 0 0 48 0 v-24" fill="#E6DFD3" stroke="#B9B2A6" stroke-width="2"/>
+        <ellipse cx="830" cy="632" rx="24" ry="7" fill="#FCFAF6" stroke="#B9B2A6" stroke-width="2"/>
+        <rect x="908" y="574" width="64" height="40" rx="8" fill="#EAD9CC" stroke="#B07258" stroke-width="2"/>
+        <text x="940" y="600" font-size="15" font-weight="700" fill="#B07258" text-anchor="middle">pod</text>
+        <line x1="940" y1="614" x2="940" y2="626" stroke="#B9B2A6" stroke-width="2"/>
+        <path d="M916 632 v24 a24 7 0 0 0 48 0 v-24" fill="#E6DFD3" stroke="#B9B2A6" stroke-width="2"/>
+        <ellipse cx="940" cy="632" rx="24" ry="7" fill="#FCFAF6" stroke="#B9B2A6" stroke-width="2"/>
+        <rect x="1018" y="574" width="64" height="40" rx="8" fill="#EAD9CC" stroke="#B07258" stroke-width="2"/>
+        <text x="1050" y="600" font-size="15" font-weight="700" fill="#B07258" text-anchor="middle">pod</text>
+        <line x1="1050" y1="614" x2="1050" y2="626" stroke="#B9B2A6" stroke-width="2"/>
+        <path d="M1026 632 v24 a24 7 0 0 0 48 0 v-24" fill="#E6DFD3" stroke="#B9B2A6" stroke-width="2"/>
+        <ellipse cx="1050" cy="632" rx="24" ry="7" fill="#FCFAF6" stroke="#B9B2A6" stroke-width="2"/>
+
+    <!-- DeepSpeed traffic -->
+    <line x1="458" y1="606" x2="742" y2="606" stroke="#1F2D24" stroke-width="3" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+    <text x="600" y="566" font-size="16" fill="#56635A" text-anchor="middle">Gradients, activations,</text>
+    <text x="600" y="588" font-size="16" fill="#56635A" text-anchor="middle">parameters</text>
+    <rect x="546" y="620" width="108" height="30" rx="15" fill="#1F2D24"/>
+    <text x="600" y="641" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">DeepSpeed</text>
+</svg>
+    <figcaption>One master controller coordinates training across GKE clusters in different regions</figcaption>
+</figure>

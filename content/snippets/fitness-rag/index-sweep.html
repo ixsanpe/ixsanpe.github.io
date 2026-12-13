@@ -1,0 +1,25 @@
+<figure class="figure">
+    <div class="figure-scroll">
+    <svg viewBox="0 0 820 150" role="img" aria-labelledby="sweepTitle sweepDesc">
+        <title id="sweepTitle">Index sweep: p95 latency per index configuration</title>
+        <desc id="sweepDesc">Seven index configurations all had p95 latency between 0.33 and 0.44 milliseconds, and all returned the same top 10 as exact search.</desc>
+        <line x1="60" y1="75" x2="760" y2="75" style="stroke: var(--border); stroke-width: 1.5"/>
+        <g class="d-small" text-anchor="middle">
+            <line x1="60" y1="70" x2="60" y2="80" style="stroke: var(--text-subtle)"/><text x="60" y="140">0.30 ms</text>
+            <line x1="293" y1="70" x2="293" y2="80" style="stroke: var(--text-subtle)"/><text x="293" y="140">0.35 ms</text>
+            <line x1="527" y1="70" x2="527" y2="80" style="stroke: var(--text-subtle)"/><text x="527" y="140">0.40 ms</text>
+            <line x1="760" y1="70" x2="760" y2="80" style="stroke: var(--text-subtle)"/><text x="760" y="140">0.45 ms</text>
+        </g>
+        <g text-anchor="middle">
+            <circle class="d-dot alt" cx="181" cy="75" r="6"/><text class="d-sub" x="181" y="50">HNSW starved</text>
+            <circle class="d-dot alt" cx="326" cy="75" r="6"/><text class="d-sub" x="326" y="108">HNSW M=32</text>
+            <circle class="d-dot alt" cx="387" cy="75" r="6"/><text class="d-sub" x="387" y="50">IVF nlist=16</text>
+            <circle class="d-dot alt" cx="443" cy="75" r="6"/><text class="d-sub" x="443" y="108">IVF starved</text>
+            <circle class="d-dot" cx="508" cy="75" r="7"/><text class="d-sub" x="508" y="50" style="fill: var(--text)">FLAT (exact)</text>
+            <circle class="d-dot alt" cx="681" cy="75" r="6"/><text class="d-sub" x="681" y="108">IVF nlist=64</text>
+            <circle class="d-dot alt" cx="695" cy="75" r="6"/><text class="d-sub" x="695" y="50">HNSW M=16</text>
+        </g>
+        <text class="d-eyebrow" x="60" y="18">P95 LATENCY · RECALL VS. FLAT = 1.000 FOR ALL SEVEN</text>
+    </svg>
+    </div>
+</figure>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Generated from content/home.md and content/portfolio.md by tools/build.py. Edit those, not this file. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -912,6 +913,7 @@
                 <span class="blob"></span>
                 <h3>Hi, I'm Ixeia</h3>
                 <p>I'm a Senior Software Engineer in Data &amp; AI Systems at SWISS International Air Lines, where I work on AI: agentic systems, ML models and TB-scale data pipelines, across text, tabular, audio and video data.</p>
+
                 <p>Before that I did research at ETH Zürich on LLM systems at scale, and gained start-up experience in consulting and medtech.</p>
             </article>
         </div>
@@ -1019,51 +1021,67 @@
 
             <!-- Plain-HTML version of the portfolio. Shown when JavaScript is off and read by
                  crawlers / LLM agents; hidden once system.js draws the interactive view.
-                 Keep in sync with PARTS in system.js. -->
+                 Generated from content/portfolio.md, like PARTS in system.js. -->
             <div class="sys-static">
                 <article>
                     <p class="eyebrow">Overview</p>
                     <h3>How my work fits together</h3>
-                    <p>I work across the whole AI stack, from data to infrastructure to the products people use, so my projects are drawn as one AI system: unstructured data feeds the systems (RAG + MLOps, and Sailor for LLM training), which run on infrastructure (Ray, GPUs and cloud) and power solutions (Fitness RAG and a world model for my robot vacuum). Underneath is me: I build the systems, give talks, and keep learning through ongoing projects.</p>
+                    <p>I enjoy working across the whole AI stack, from data to infrastructure to the products people use. So instead of a list, I show my projects as one AI system. Every node is a project I've worked on. Click one to read more.</p>
+                    <p>Underneath is me: the talks I've given, and what I'm learning through my ongoing projects.</p>
                 </article>
                 <article>
-                    <p class="eyebrow">Research · SOSP '25</p>
+                    <p class="eyebrow">Data</p>
+                    <h3>Unstructured data processing</h3>
+                    <p>Where every AI system starts: turning raw, unstructured text into clean, structured data that retrieval and models can use. Parsing, chunking and data quality come before any embedding.</p>
+                </article>
+                <article>
+                    <p class="eyebrow">Systems · Side project</p>
+                    <h3>RAG + MLOps</h3>
+                    <p>The engine of the fitness project: hybrid retrieval (BM25 + dense), a fine-tuned embedder and a local LLM for the answers, plus the MLOps around it: a labelled eval harness to measure every change.</p>
+                    <p class="tags">RAG · Hybrid search · Embeddings · Evals · MLOps</p>
+                    <p class="card-links"><a class="read-more" href="projects/fitness-rag.html">Case study <span aria-hidden="true">→</span></a></p>
+                </article>
+                <article>
+                    <p class="eyebrow">Systems · Research project · SOSP '25</p>
                     <h3>Sailor: LLM training at scale</h3>
-                    <p>ETH Zürich master's thesis: I designed and built Sailor's elastic, fault-tolerant runtime, which keeps training going on spot instances with in-CPU checkpoints (back to training 52 s after a preemption, 2.87× higher goodput than state of the art). I also worked on its resource planner.</p>
-                    <p class="tags">PyTorch · DeepSpeed · GKE · Distributed training</p>
-                    <p class="card-links"><a class="read-more" href="projects/sailor-llm.html">Case study →</a> <a class="read-more" href="https://dl.acm.org/doi/10.1145/3731569.3764839">Paper (SOSP '25) ↗</a> <a class="read-more" href="https://github.com/eth-easl/sailor">Code ↗</a></p>
+                    <p>Research at ETH Zürich on making large-scale model training easier in the cloud. Sailor picks the right resources for a training job and keeps it running when machines come and go, so long trainings don't have to start over.</p>
+                    <p class="tags">PyTorch · Distributed training · Cloud</p>
+                    <p class="card-links"><a class="read-more" href="projects/sailor-llm.html">Case study <span aria-hidden="true">→</span></a> <a class="read-more" href="https://github.com/eth-easl/sailor">Code ↗</a></p>
                 </article>
                 <article>
-                    <p class="eyebrow">Side project · 2025–2026</p>
+                    <p class="eyebrow">Infra · Scale · Learning</p>
+                    <h3>Ray Data &amp; distributed GPU training</h3>
+                    <p>The layer that scales the systems out: distributed data processing with Ray Data and multi-GPU training with Ray Train. I'm learning it hands-on, with notes to come.</p>
+                </article>
+                <article>
+                    <p class="eyebrow">Solutions · Side project</p>
                     <h3>RAG for fitness exercises</h3>
-                    <p>A retrieval system over 873 exercises: hybrid BM25 + dense retrieval fused with RRF, contrastive fine-tuning of the embedder (Recall@10 0.36 → 0.81), MLflow tracking, Milvus Lite and a local LLM for grounded answers, all measured with a 69-query labelled eval set.</p>
-                    <p class="tags">RAG · Hybrid search · Embeddings · MLflow · Ollama</p>
-                    <p class="card-links"><a class="read-more" href="projects/fitness-rag.html">Case study →</a> <a class="read-more" href="https://github.com/ixsanpe/fitness-ai-assistant">Code ↗</a></p>
+                    <p>Ask in natural language and get exercises grounded in a real exercise dataset. It uses hybrid BM25 + dense retrieval with RRF, contrastive fine-tuning of the embedder (Recall@10 0.36 → 0.81) and a local LLM for the answers, all measured with a labelled eval harness.</p>
+                    <p class="tags">RAG · Hybrid search · Embeddings · Ollama</p>
+                    <p class="card-links"><a class="read-more" href="projects/fitness-rag.html">Case study <span aria-hidden="true">→</span></a> <a class="read-more" href="https://github.com/ixsanpe/fitness-ai-assistant">Code ↗</a></p>
                 </article>
                 <article>
-                    <p class="eyebrow">Side project · 2026 · in progress</p>
+                    <p class="eyebrow">Solutions · Ongoing build</p>
                     <h3>A world model for my robot vacuum</h3>
                     <p>A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen DINOv2 encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot.</p>
                     <p class="tags">World models · PyTorch · DINOv2 · Robotics</p>
-                    <p class="card-links"><a class="read-more" href="projects/robot-world-model.html">Case study →</a> <a class="read-more" href="https://github.com/ixsanpe/systems-lab/tree/main/04-world-models">Code ↗</a></p>
+                    <p class="card-links"><a class="read-more" href="projects/robot-world-model.html">Case study <span aria-hidden="true">→</span></a> <a class="read-more" href="https://github.com/ixsanpe/systems-lab/tree/main/04-world-models">Code ↗</a></p>
                 </article>
                 <article>
-                    <p class="eyebrow">Talks</p>
+                    <p class="eyebrow">Me · Guide others</p>
                     <h3>Talks</h3>
-                    <ul>
-                        <li><a href="talks/uzh-career-night-2024.html">Career Tips for Fresh Graduates</a> · UZH Career Night, Nov 2024</li>
-                        <li><a href="https://www.youtube.com/watch?v=Q9edBOO_sYo">Commencement Speech, Class of 2025</a> · UPV Valencia, May 2025 (in Spanish)</li>
-                    </ul>
+                    <div class="item"><strong>Career Tips for Fresh Graduates</strong><p>UZH Career Night · Nov 2024</p><p><a class="read-more" href="talks/uzh-career-night-2024.html">Slides &amp; notes <span aria-hidden="true">→</span></a></p></div>
+                    <div class="item"><strong>Commencement Speech, Class of 2025</strong><p>UPV Valencia · May 2025 (in Spanish)</p><p><a class="read-more" href="https://www.youtube.com/watch?v=Q9edBOO_sYo" target="_blank" rel="noopener">Watch the video ↗</a></p></div>
                 </article>
                 <article>
-                    <p class="eyebrow">In progress</p>
-                    <h3>Ongoing projects</h3>
-                    <ul>
-                        <li><strong>Unstructured data processing:</strong> turning raw, unstructured text into clean, structured data for retrieval and models (parsing, chunking, data quality).</li>
-                        <li><strong>Ray Data &amp; distributed GPU training:</strong> distributed data processing with Ray Data and multi-GPU training with Ray Train, learned hands-on.</li>
-                        <li><strong>Second brain:</strong> using AI to capture, organise and find my notes and knowledge.</li>
-                        <li><strong>Coding harness:</strong> my AI development setup: the agents, tools and workflows I use to write, test and ship code with AI.</li>
-                    </ul>
+                    <p class="eyebrow">Me · Learning · Ongoing build</p>
+                    <h3>Second brain</h3>
+                    <p>A second brain: using AI to capture, organise and find my notes and knowledge.</p>
+                </article>
+                <article>
+                    <p class="eyebrow">Me · Learning · Ongoing build</p>
+                    <h3>Coding harness</h3>
+                    <p>My AI development setup: the agents, tools and workflows I use to write, test and ship code with AI.</p>
                 </article>
             </div>
         </section>

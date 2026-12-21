@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Generated from content/projects/robot-world-model.md by tools/build.py. Edit that file, not this one. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -140,23 +141,74 @@
                 font-size: 1rem;
             }
         }
-        .setup { margin: 1.5rem 0 2.5rem; }
-        .setup svg { width: 100%; height: auto; display: block; font-family: var(--font-body); }
-        .setup-narrow { display: none !important; max-width: 380px; margin: 0 auto; }
-        @media (max-width: 600px) { .setup-wide { display: none !important; } .setup-narrow { display: block !important; } }
-        .setup .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
-        .setup .step { fill: var(--bg-sunken); stroke: var(--border); stroke-width: 1.5; }
-        .setup .step.accent { stroke: var(--accent); stroke-width: 2; }
-        .setup .ic { fill: none; stroke: var(--text); stroke-width: 2; }
-        .setup .dot { fill: var(--accent); }
-        .setup .ln { fill: none; stroke: var(--text-muted); stroke-width: 1.8; }
-        .setup .ah { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .setup text:not([text-anchor]) { text-anchor: middle; }
-        .setup .h { font-size: 17px; font-weight: 600; fill: var(--text); }
-        .setup .m { font-size: 15px; font-weight: 500; fill: var(--text); }
-        .setup .s { font-size: 14px; fill: var(--text-muted); }
-        .setup .l { font-size: 13px; fill: var(--text-muted); }
-        .setup .n { font-size: 13px; fill: var(--text-subtle); font-style: italic; }
+
+        .figure { margin: 2rem 0; }
+        .figure img { width: 100%; border-radius: 8px; display: block; }
+        .figure figcaption { font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; text-align: center; font-style: italic; }
+
+        .link-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .project-content .link-buttons a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: var(--bg-white);
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+        }
+
+        .project-content .link-buttons a:hover {
+            text-decoration: none;
+            background: var(--secondary-color);
+            color: var(--bg-white);
+        }
+
+        [data-theme="dark"] .project-content .link-buttons a:hover {
+            background: var(--link-hover);
+        }
+
+        /* shared by every project page: a centred caption under a figure, and a "Learned" takeaway box */
+        .caption {
+            font-size: 0.85rem;
+            color: var(--text-subtle);
+            margin-top: 0.75rem;
+            text-align: center;
+        }
+
+        .learned {
+            display: flex;
+            gap: 0.85rem;
+            align-items: baseline;
+            margin: 1.5rem 0 0;
+            padding: 0.85rem 1.15rem;
+            background: var(--shape-sage-soft);
+            border-radius: var(--radius-md);
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        .learned::before {
+            content: "Learned";
+            flex-shrink: 0;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .learned { flex-direction: column; gap: 0.25rem; }
+        }
     </style>
 </head>
 <body class="subpage">
@@ -184,8 +236,8 @@
     </nav>
 
     <div class="container">
-        <div class="project-header">
-            <div class="post-date">Personal project • 2026 • in progress</div>
+        <header class="project-header">
+            <div class="post-date">Personal project · 2026 · in progress</div>
             <h1>A world model for my robot vacuum</h1>
             <div class="tech-tags">
                 <span class="tech-tag">PyTorch</span>
@@ -193,21 +245,37 @@
                 <span class="tech-tag">World models</span>
                 <span class="tech-tag">Robotics</span>
             </div>
-        </div>
+        </header>
 
         <div class="project-content">
-            <p>
-                I wanted to learn how world models work by building one on real hardware: my robot vacuum.
-                A world model predicts what the robot will see next, given what it sees now and the action it takes.
-                With that, the robot can try actions in its head before doing them.
-            </p>
+            <p>I wanted to learn how world models work by building one on real hardware: my robot vacuum. A world model predicts what the robot will see next, given what it sees now and the action it takes. With that, the robot can try actions in its head before doing them.</p>
 
-            <div style="margin: 2rem 0;">
-                <img src="../assets/robot-world-model-trajectory.jpg" alt="Left: the path the robot drove during a two-minute recording, with three numbered points. Right: the robot's camera view at each of those points: a desk by a window, the same desk up close, and a white wardrobe." style="width: 100%; border-radius: 8px;">
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; text-align: center; font-style: italic;">One of the recorded drives: the path and three frames from the robot's camera.</p>
-            </div>
+            <figure class="figure">
+                <img src="../assets/robot-world-model-trajectory.jpg" alt="Left: the path the robot drove during a two-minute recording, with three numbered points. Right: the robot's camera view at each of those points: a desk by a window, the same desk up close, and a white wardrobe.">
+                <figcaption>One of the recorded drives: the path and three frames from the robot's camera.</figcaption>
+            </figure>
 
-            <h2>The setup</h2>
+            <h2 id="the-setup">The setup</h2>
+
+            <style>
+                .setup { margin: 1.5rem 0 2.5rem; }
+                .setup svg { width: 100%; height: auto; display: block; font-family: var(--font-body); }
+                .setup-narrow { display: none !important; max-width: 380px; margin: 0 auto; }
+                @media (max-width: 600px) { .setup-wide { display: none !important; } .setup-narrow { display: block !important; } }
+                .setup .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+                .setup .step { fill: var(--bg-sunken); stroke: var(--border); stroke-width: 1.5; }
+                .setup .step.accent { stroke: var(--accent); stroke-width: 2; }
+                .setup .ic { fill: none; stroke: var(--text); stroke-width: 2; }
+                .setup .dot { fill: var(--accent); }
+                .setup .ln { fill: none; stroke: var(--text-muted); stroke-width: 1.8; }
+                .setup .ah { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+                .setup text:not([text-anchor]) { text-anchor: middle; }
+                .setup .h { font-size: 17px; font-weight: 600; fill: var(--text); }
+                .setup .m { font-size: 15px; font-weight: 500; fill: var(--text); }
+                .setup .s { font-size: 14px; fill: var(--text-muted); }
+                .setup .l { font-size: 13px; fill: var(--text-muted); }
+                .setup .n { font-size: 13px; fill: var(--text-subtle); font-style: italic; }
+            </style>
             <figure class="setup">
                 <svg class="setup-wide" viewBox="0 0 820 300" role="img" aria-labelledby="setup-title">
                     <title id="setup-title">The robot sends camera frames through the ECOVACS cloud to my laptop. On the laptop, a DINOv2 encoder, the world model and a planner choose the next action, which goes back through the cloud to the robot's wheels every half second.</title>
@@ -263,87 +331,234 @@
                 </svg>
             </figure>
 
-            <h2>How it works</h2>
+            <h2 id="how-it-works">How it works</h2>
+
             <ul>
                 <li><strong>Control and camera.</strong> The vacuum has no public API for driving, so I found the move command in the app's traffic and sent it with the open-source <a href="https://github.com/DeebotUniverse/client.py" target="_blank" rel="noopener">deebot-client</a>. I also read the camera's video stream (WebRTC) in Python.</li>
-                <li><strong>Data.</strong> I drove it around with random commands and recorded a one-hour cleaning run: a camera frame, the action and the robot's position, twice per second, about 1.1 hours in total.</li>
+                <li><strong>Data.</strong> I recorded drives with random commands, plus a one-hour cleaning run: a camera frame, the action and the robot's position, twice per second. About 1.1 hours in total.</li>
                 <li><strong>Model.</strong> A frozen DINOv2 encoder turns each frame into features. A small transformer learns to predict the next frame's features from the last few frames and the action.</li>
                 <li><strong>Planning.</strong> To reach a goal image, the robot imagines every short sequence of actions with the model, takes the first step of the best one, and plans again half a second later.</li>
             </ul>
 
-            <h2>Where it stands</h2>
+            <h2 id="why-this-recipe">Why this recipe</h2>
+
+            <p>I come from VAEs, so I read a world model as a sequential VAE with actions: encode each frame into a latent, then predict the next latent from the action. I followed <a href="https://arxiv.org/abs/2411.04983" target="_blank" rel="noopener">DINO-WM</a>, which keeps it simple: a frozen DINOv2 encoder, so an hour of video is enough; no decoder, since planning only compares features; and a deterministic predictor, which is fast but blurs the future when it's uncertain.</p>
+
+            <style>
+                .wm { margin: 1.5rem 0 1rem; }
+                .wm svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; font-family: var(--font-body); }
+                .wm .obs { fill: var(--bg-sunken); stroke: var(--border); stroke-width: 1.5; }
+                .wm .obs.future { fill: none; stroke: var(--text-subtle); stroke-dasharray: 5 4; }
+                .wm .z { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.8; }
+                .wm .z.pred { stroke: var(--accent); stroke-width: 2.4; }
+                .wm .act { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+                .wm .ln { fill: none; stroke: var(--text-muted); stroke-width: 1.8; }
+                .wm .ln.enc { stroke-dasharray: 4 4; }
+                .wm .ln.f { stroke: var(--accent); }
+                .wm .ln.cost { stroke: var(--accent); stroke-dasharray: 2 5; stroke-linecap: round; }
+                .wm .ah { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+                .wm .ah.f { stroke: var(--accent); }
+                .wm text { text-anchor: middle; }
+                .wm .v { font-size: 19px; font-style: italic; fill: var(--text); }
+                .wm .v tspan { font-size: 13px; }
+                .wm .l { font-size: 14px; fill: var(--text-muted); }
+                .wm .l.f { fill: var(--accent); font-weight: 500; }
+                .wm .c { font-size: 14px; fill: var(--text-subtle); }
+                .wm-eqs { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; max-width: 620px; margin: 0.5rem auto 1.5rem; font-size: 0.95rem; color: var(--text-muted); }
+                .wm-eqs dt { color: var(--text); font-weight: 500; }
+                .wm-eqs dd { margin: 0; }
+                .wm-eqs .eq { font-family: ui-serif, Georgia, serif; font-style: italic; color: var(--text); white-space: nowrap; }
+                @media (max-width: 600px) { .wm-eqs { grid-template-columns: 1fr; } .wm-eqs dd { margin-bottom: 0.6rem; } }
+            </style>
+            <figure class="wm">
+                <svg viewBox="0 0 560 330" role="img" aria-labelledby="wm-title">
+                    <title id="wm-title">The model as a graphical model. Camera frames o at times t minus 1 and t go through the frozen DINOv2 encoder to latents z. The predictor f takes those latents and the action a at time t and predicts the next latent, z hat at t plus 1. In training, the target is the encoding of the real next frame. In planning, the predicted latent is compared with the latent of the goal frame.</title>
+                    <defs>
+                        <marker id="wm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="ah"/></marker>
+                        <marker id="wm-af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="ah f"/></marker>
+                    </defs>
+
+                    <!-- action -->
+                    <rect class="act" x="236" y="36" width="58" height="38" rx="9"/>
+                    <text class="v" x="265" y="62">a<tspan dy="5">t</tspan></text>
+
+                    <!-- latents -->
+                    <circle class="z" cx="80" cy="165" r="28"/><text class="v" x="80" y="171">z<tspan dy="5">t−1</tspan></text>
+                    <circle class="z" cx="200" cy="165" r="28"/><text class="v" x="200" y="171">z<tspan dy="5">t</tspan></text>
+                    <circle class="z pred" cx="330" cy="165" r="28"/><text class="v" x="330" y="171">ẑ<tspan dy="5">t+1</tspan></text>
+                    <circle class="z" cx="480" cy="165" r="28"/><text class="v" x="480" y="171">z<tspan dy="5">goal</tspan></text>
+
+                    <!-- frames -->
+                    <rect class="obs" x="47" y="252" width="66" height="44" rx="8"/><text class="v" x="80" y="280">o<tspan dy="5">t−1</tspan></text>
+                    <rect class="obs" x="167" y="252" width="66" height="44" rx="8"/><text class="v" x="200" y="280">o<tspan dy="5">t</tspan></text>
+                    <rect class="obs future" x="297" y="252" width="66" height="44" rx="8"/><text class="v" x="330" y="280">o<tspan dy="5">t+1</tspan></text>
+                    <rect class="obs" x="447" y="252" width="66" height="44" rx="8"/><text class="v" x="480" y="280">o<tspan dy="5">goal</tspan></text>
+
+                    <!-- encoder (frozen) -->
+                    <path class="ln enc" d="M80 250V197" marker-end="url(#wm-a)"/>
+                    <path class="ln enc" d="M200 250V197" marker-end="url(#wm-a)"/>
+                    <path class="ln enc" d="M480 250V197" marker-end="url(#wm-a)"/>
+                    <path class="ln enc" d="M330 250V197" marker-end="url(#wm-a)"/>
+                    <text class="l" x="140" y="228">DINOv2</text>
+                    <text class="c" x="392" y="228">target</text>
+
+                    <!-- predictor -->
+                    <path class="ln f" d="M102 148Q210 92 306 150" marker-end="url(#wm-af)"/>
+                    <path class="ln f" d="M228 165H298" marker-end="url(#wm-af)"/>
+                    <path class="ln f" d="M280 74L313 139" marker-end="url(#wm-af)"/>
+                    <text class="l f" x="262" y="203">predictor f</text>
+
+                    <!-- planning cost -->
+                    <path class="ln cost" d="M362 165H448"/>
+                    <text class="l" x="405" y="130">cost</text>
+
+                    <text class="c" x="80" y="320">past</text>
+                    <text class="c" x="200" y="320">now</text>
+                    <text class="c" x="330" y="320">next</text>
+                    <text class="c" x="480" y="320">goal</text>
+                </svg>
+            </figure>
+            <dl class="wm-eqs">
+                <dt>Encode</dt>
+                <dd><span class="eq">z<sub>t</sub> = DINOv2(o<sub>t</sub>)</span>, frozen, so only the predictor learns.</dd>
+                <dt>Predict</dt>
+                <dd><span class="eq">ẑ<sub>t+1</sub> = f(z<sub>t−2:t</sub>, a<sub>t</sub>)</span>, a small transformer that sees the last three frames.</dd>
+                <dt>Train</dt>
+                <dd><span class="eq">min ‖ẑ<sub>t+1</sub> − z<sub>t+1</sub>‖²</span>, which is a Gaussian likelihood with fixed variance, so <span class="eq">f</span> learns the mean of the possible futures.</dd>
+                <dt>Plan</dt>
+                <dd><span class="eq">min<sub>a</sub> ‖ẑ<sub>t+2</sub> − z<sub>goal</sub>‖²</span> over all 16 two-step action sequences, then do the first action and plan again.</dd>
+            </dl>
+
+            <h2 id="on-the-robot">On the robot</h2>
+
+            <p>For the live test, the robot takes a goal photo, gets turned away, and has to find that view again using only its camera and the model. This is the run that worked: turned 80° away, it turned back, went past the goal, came back and stopped 6° from it by itself.</p>
+
+            <figure class="figure">
+                <img src="../assets/robot-world-model-live.jpg" alt="Three camera views from the live run: the goal view of a living room, the view after the robot was turned 80 degrees away facing a window, and the view where the planner stopped, nearly the same as the goal. Below, a chart of the robot's heading relative to the goal over 6.5 seconds: it turns left past the goal to about 70 degrees, then turns right and settles near zero, with the chosen actions shown as coloured bars.">
+                <figcaption>A live run on the robot. The heading comes from the robot's own position and is only used for this chart; the model never sees it.</figcaption>
+            </figure>
+
+            <p>So far it works in 1 of 10 tries. Usually the robot doesn't move at all, because my recordings barely show it starting from standstill. Next, I'm recording drives that start and stop.</p>
+
+            <h2 id="sources">Sources</h2>
+
             <ul>
-                <li><strong>Prediction.</strong> The model predicts better than the simplest guess, "nothing changes", at every horizon up to 4 seconds (9–16% less error up to 2 seconds), and its predictions depend on the action: from them, the action the robot really took can be picked out 79–82% of the time.</li>
-                <li><strong>Planning on recordings.</strong> With the real frame 1 second later as the goal, the actions the robot really took usually rank first of the 16 possible plans. When the robot really turned, the planner turns the same way 81–88% of the time.</li>
+                <li><a href="https://www.youtube.com/watch?v=cTTmUZlOF2s" target="_blank" rel="noopener">World Models</a>: lecture 8 of Robot Learning at ETH Zürich, by Oier Mees</li>
+                <li><a href="https://arxiv.org/abs/2502.05244" target="_blank" rel="noopener">Probabilistic AI</a>: ETH course notes by Andreas Krause and Jonas Hübotter</li>
+                <li><a href="https://arxiv.org/abs/2411.04983" target="_blank" rel="noopener">DINO-WM</a>: the paper I based my model on</li>
+                <li><a href="https://github.com/DeebotUniverse/client.py" target="_blank" rel="noopener">deebot-client</a>: to drive the vacuum from Python</li>
             </ul>
 
-            <div style="margin: 2rem 0;">
-                <img src="../assets/robot-world-model-results.png" alt="Four charts on held-out recordings. A: the model's prediction error is below the copy-last-frame baseline at every horizon up to 4 seconds. B: the gain is largest for turns. C: a matrix showing the model picks out the true action 79 percent of the time. D: a sweep over the video delay that confirmed 0.42 seconds." style="width: 100%; border-radius: 8px;">
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; text-align: center; font-style: italic;">Model results on held-out recordings (the last 20% in time).</p>
+            <div class="link-buttons">
+                <a href="https://github.com/ixsanpe/systems-lab/tree/main/04-world-models" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    Code on GitHub</a>
             </div>
-
-            <h2>On the robot</h2>
-            <p>
-                For the live test, the robot takes a goal photo, gets turned away, and has to find that view again using only its camera and the model.
-                This is the run that worked: turned 80° away, it turned back, went past the goal, came back and stopped 6° from it by itself.
-            </p>
-
-            <div style="margin: 2rem 0;">
-                <img src="../assets/robot-world-model-live.jpg" alt="Three camera views from the live run: the goal view of a living room, the view after the robot was turned 80 degrees away facing a window, and the view where the planner stopped, nearly the same as the goal. Below, a chart of the robot's heading relative to the goal over 6.5 seconds: it turns left past the goal to about 70 degrees, then turns right and settles near zero, with the chosen actions shown as coloured bars." style="width: 100%; border-radius: 8px;">
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; text-align: center; font-style: italic;">A live run on the robot. The heading comes from the robot's own position and is only used for this chart; the model never sees it.</p>
-            </div>
-
-            <p>
-                So far it works in 1 of 10 tries. In most of the others the robot didn't move: the goal only looks close once it is within about 20°,
-                and my recordings barely show the robot starting from standstill. Recording drives that start and stop is the next step.
-            </p>
-
-            <p style="text-align: center; margin: 2rem 0;">
-                <a href="https://github.com/ixsanpe/systems-lab/tree/main/04-world-models" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
-                    Code on GitHub
-                </a>
-            </p>
         </div>
     </div>
 
+    <aside class="page-route" id="pageRoute" aria-label="Sections on this page">
+        <div class="page-route-head"><span class="eyebrow">Sections</span><span class="pr-pct">0%</span></div>
+        <div class="pr-stops">
+            <span class="pr-track" aria-hidden="true"><span class="pr-walked"></span></span>
+            <ol>
+                <li><a href="#the-setup"><span class="pr-dot"></span><span>The setup</span></a></li>
+                <li><a href="#how-it-works"><span class="pr-dot"></span><span>How it works</span></a></li>
+                <li><a href="#why-this-recipe"><span class="pr-dot"></span><span>Why this recipe</span></a></li>
+                <li><a href="#on-the-robot"><span class="pr-dot"></span><span>On the robot</span></a></li>
+                <li><a href="#sources"><span class="pr-dot"></span><span>Sources</span></a></li>
+            </ol>
+        </div>
+    </aside>
+    <button class="page-route-toggle" id="pageRouteToggle" type="button" aria-label="Show sections" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+    </button>
     <footer>
         <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
         <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
     </footer>
 
     <script>
-        // Set current year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // Dark mode toggle functionality
+        // Dark mode toggle
         const darkModeToggle = document.getElementById('darkModeToggle');
         const sunIcon = document.querySelector('.sun-icon');
         const moonIcon = document.querySelector('.moon-icon');
         const html = document.documentElement;
 
-        // Check for saved theme preference or default to light mode
-        const currentTheme = localStorage.getItem('theme') || 'dark';
+        let currentTheme = 'dark';
+        try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
         html.setAttribute('data-theme', currentTheme);
         updateIcons(currentTheme);
 
         darkModeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateIcons(newTheme);
+            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            updateIcons(next);
         });
 
         function updateIcons(theme) {
-            if (theme === 'dark') {
-                sunIcon.style.display = 'none';
-                moonIcon.style.display = 'block';
-            } else {
-                sunIcon.style.display = 'block';
-                moonIcon.style.display = 'none';
-            }
+            sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
+            moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
+
+        // Floating "Sections" guide (only on pages with 3+ sections)
+        (function () {
+            const box = document.getElementById('pageRoute');
+            if (!box) return;
+            const list = box.querySelector('.pr-stops');
+            const items = [...list.querySelectorAll('li')];
+            const heads = items.map(li => document.getElementById(li.querySelector('a').hash.slice(1)));
+            const track = list.querySelector('.pr-track'), walked = list.querySelector('.pr-walked');
+            const pct = box.querySelector('.pr-pct');
+            const toggle = document.getElementById('pageRouteToggle');
+
+            // layout positions (offsetTop), so a scaled-down closed card still measures right
+            function dotCenters() {
+                return items.map(li => { const d = li.querySelector('.pr-dot'); return d.offsetTop + d.offsetHeight / 2; });
+            }
+
+            function update() {
+                const c = dotCenters();
+                track.style.top = c[0] + 'px';
+                track.style.height = (c[c.length - 1] - c[0]) + 'px';
+                const y = window.scrollY + window.innerHeight * 0.35;
+                const tops = heads.map(h => h.getBoundingClientRect().top + window.scrollY);
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                let i = -1;
+                while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+                const atEnd = window.scrollY >= max - 4;
+                if (atEnd) i = tops.length - 1;
+                let pos = 0;
+                if (i >= 0) {
+                    const f = i < tops.length - 1 && !atEnd ? Math.max(0, Math.min(1, (y - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
+                    pos = c[i] + ((c[i + 1] ?? c[i]) - c[i]) * f - c[0];
+                }
+                walked.style.height = pos + 'px';
+                items.forEach((li, k) => { li.classList.toggle('current', k === i); li.classList.toggle('done', k < i); });
+                pct.textContent = Math.round(Math.min(1, window.scrollY / Math.max(1, max)) * 100) + '%';
+            }
+
+            let tick = false;
+            window.addEventListener('scroll', () => {
+                if (!tick) { requestAnimationFrame(() => { update(); tick = false; }); tick = true; }
+            }, { passive: true });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
+
+            // the map button opens and closes it; picking a section or clicking elsewhere closes it
+            function setOpen(o) {
+                box.classList.toggle('open', o);
+                toggle.setAttribute('aria-expanded', o);
+                toggle.setAttribute('aria-label', o ? 'Hide sections' : 'Show sections');
+            }
+            toggle.addEventListener('click', () => setOpen(!box.classList.contains('open')));
+            items.forEach(li => li.querySelector('a').addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+            document.addEventListener('click', e => { if (box.classList.contains('open') && !box.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+        })();
 
     </script>
 </body>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Generated from content/projects/lance-parquet.md by tools/build.py. Edit that file, not this one. -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lance vs. Parquet: fetching random video clips - Ixeia Sánchez Périz</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ffffff'/><path d='M20 85 L30 70 Q35 65 40 68 L45 72 Q50 75 55 70 L60 62 Q65 55 70 60 L78 68 Q82 72 85 68 L85 85 Z' fill='%2395c9c9' stroke='%232d3748' stroke-width='2'/><path d='M25 75 L32 65 Q37 58 42 62 L50 70 Q55 74 60 68 L68 58 Q72 53 77 58 L82 65 L82 85 L25 85 Z' fill='%23b8a8d8' opacity='0.7' stroke='%232d3748' stroke-width='2'/><path d='M35 50 L45 30 L50 35 L55 28 L65 45 L70 38 L80 55' fill='none' stroke='%237b9ab8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/><ellipse cx='18' cy='25' rx='8' ry='5' fill='%23e8a89a' opacity='0.8'/><ellipse cx='25' cy='18' rx='7' ry='4' fill='%23e8a89a' opacity='0.6'/></svg>">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .project-header {
+            margin-bottom: 3rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .project-content {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .project-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-content h2 {
+            font-size: 1.75rem;
+            margin: 2.5rem 0 1rem;
+            color: var(--text-dark);
+        }
+
+        .project-content h3 {
+            font-size: 1.35rem;
+            margin: 2rem 0 1rem;
+            color: var(--text-dark);
+        }
+
+        .project-content ul {
+            margin: 1.5rem 0 1.5rem 2rem;
+            list-style: none;
+        }
+
+        .project-content ul li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .project-content ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .project-content strong {
+            color: var(--text-dark);
+        }
+
+        .highlight-box {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+        }
+
+        .highlight-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .project-content a {
+            color: var(--link);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .project-content a:hover {
+            text-decoration: underline;
+            color: var(--link-hover);
+        }
+
+        [data-theme="dark"] .project-content a {
+            color: var(--link);
+        }
+
+        [data-theme="dark"] .project-content a:hover {
+            color: var(--link-hover);
+        }
+
+
+        @media (max-width: 768px) {
+            nav {
+                position: sticky;
+            }
+
+            .container {
+                padding-top: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .project-content {
+                font-size: 1rem;
+            }
+        }
+
+        .figure { margin: 2rem 0; }
+        .figure img { width: 100%; border-radius: 8px; display: block; }
+        .figure figcaption { font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; text-align: center; font-style: italic; }
+
+        .link-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .project-content .link-buttons a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: var(--bg-white);
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+        }
+
+        .project-content .link-buttons a:hover {
+            text-decoration: none;
+            background: var(--secondary-color);
+            color: var(--bg-white);
+        }
+
+        [data-theme="dark"] .project-content .link-buttons a:hover {
+            background: var(--link-hover);
+        }
+
+        /* shared by every project page: a centred caption under a figure, and a "Learned" takeaway box */
+        .caption {
+            font-size: 0.85rem;
+            color: var(--text-subtle);
+            margin-top: 0.75rem;
+            text-align: center;
+        }
+
+        .learned {
+            display: flex;
+            gap: 0.85rem;
+            align-items: baseline;
+            margin: 1.5rem 0 0;
+            padding: 0.85rem 1.15rem;
+            background: var(--shape-sage-soft);
+            border-radius: var(--radius-md);
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        .learned::before {
+            content: "Learned";
+            flex-shrink: 0;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .learned { flex-direction: column; gap: 0.25rem; }
+        }
+    </style>
+</head>
+<body class="subpage">
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Ixeia Sánchez Périz</a>
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <a href="../index.html#portfolio" class="back-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Back to Home
+                </a>
+                <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" fill="none"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="project-header">
+            <div class="post-date">Personal project · 2026</div>
+            <h1>Lance vs. Parquet for <span class="accent">random video clips</span></h1>
+            <p class="lede">Training on video means grabbing clips in random order, not reading files front to back. I wanted to see what that does to file formats, so I benchmarked Lance and Parquet on 30 GB of video, on local disk and on S3-style storage, read directly and through Ray Data.</p>
+            <div class="tech-tags">
+                <span class="tech-tag">Lance</span>
+                <span class="tech-tag">Parquet</span>
+                <span class="tech-tag">Ray Data</span>
+                <span class="tech-tag">S3</span>
+                <span class="tech-tag">Benchmarking</span>
+            </div>
+        </header>
+
+        <div class="project-content">
+            <h2 id="how-the-formats-store-data">How the formats store data</h2>
+
+            <p>A table can be stored row by row or column by column. Rows together are good for fetching one record. Columns together are good for scanning one column over many rows, and they compress better. Parquet sits in between, a layout called PAX: it cuts the table into row groups and stores each group column by column. Lance also stores columns apart, but it knows where each row's value starts, so it can read one row on its own.</p>
+
+            <style>
+                .fmt { margin: 1.5rem 0 0.5rem; overflow-x: auto; }
+                .fmt svg { width: 100%; min-width: 560px; height: auto; display: block; font-family: var(--font-body); }
+                .fmt .cell { stroke: var(--border); stroke-width: 1; }
+                .fmt .k0 { fill: var(--text-muted); fill-opacity: 0.06; }
+                .fmt .k1 { fill: var(--text-muted); fill-opacity: 0.26; }
+                .fmt .k2 { fill: var(--text-muted); fill-opacity: 0.55; }
+                .fmt .hit { fill: var(--accent); fill-opacity: 0.85; stroke: var(--accent); }
+                .fmt .waste { fill: var(--accent); fill-opacity: 0.3; stroke: var(--accent); stroke-dasharray: 3 3; }
+                .fmt .grp { fill: none; stroke: var(--text-subtle); stroke-dasharray: 5 4; }
+                .fmt text { fill: var(--text); }
+                .fmt .n { font-size: 13px; text-anchor: middle; }
+                .fmt .n.hl { fill: var(--bg, #fff); font-weight: 600; }
+                .fmt .nm { font-size: 15px; font-weight: 600; }
+                .fmt .sb, .fmt .gl, .fmt .lg text { font-size: 12.5px; fill: var(--text-muted); }
+                .fmt .gl { text-anchor: middle; }
+            </style>
+            <figure class="fmt">
+                <svg viewBox="0 0 650 345" role="img" aria-labelledby="fmt-title">
+                    <title id="fmt-title">The same table of 4 rows and 3 columns (id, caption, video) stored four ways. A row store keeps each row together. A column store keeps each column together. Parquet splits the rows into row groups and stores each group column by column, so getting row 3's video also reads row 4's video. Lance stores columns apart but can read row 3's video alone.</title>
+                    <g class="lg"><rect class="cell k0" x="175" y="8" width="14" height="14" rx="3"/><text x="195" y="20">id</text><rect class="cell k1" x="225" y="8" width="14" height="14" rx="3"/><text x="245" y="20">caption</text><rect class="cell k2" x="315" y="8" width="14" height="14" rx="3"/><text x="335" y="20">video</text><rect class="cell k2 hit" x="390" y="8" width="14" height="14" rx="3"/><text x="410" y="20">row 3's video</text><rect class="cell k2 waste" x="510" y="8" width="14" height="14" rx="3"/><text x="530" y="20">read anyway</text></g>
+                    <text class="nm" x="0" y="75">Row store</text><text class="sb" x="0" y="93">one row after another</text><text class="nm" x="0" y="155">Column store</text><text class="sb" x="0" y="173">one column after another</text><text class="nm" x="0" y="235">Parquet (PAX)</text><text class="sb" x="0" y="253">columns inside row groups</text><text class="nm" x="0" y="315">Lance</text><text class="sb" x="0" y="333">columns, with row lookup</text><rect class="cell k0" x="175" y="62" width="32" height="30" rx="4"/><text class="n" x="191.0" y="82">1</text><rect class="cell k1" x="210" y="62" width="32" height="30" rx="4"/><text class="n" x="226.0" y="82">1</text><rect class="cell k2" x="245" y="62" width="32" height="30" rx="4"/><text class="n" x="261.0" y="82">1</text><rect class="cell k0" x="284" y="62" width="32" height="30" rx="4"/><text class="n" x="300.0" y="82">2</text><rect class="cell k1" x="319" y="62" width="32" height="30" rx="4"/><text class="n" x="335.0" y="82">2</text><rect class="cell k2" x="354" y="62" width="32" height="30" rx="4"/><text class="n" x="370.0" y="82">2</text><rect class="cell k0" x="393" y="62" width="32" height="30" rx="4"/><text class="n" x="409.0" y="82">3</text><rect class="cell k1" x="428" y="62" width="32" height="30" rx="4"/><text class="n" x="444.0" y="82">3</text><rect class="cell k2 hit" x="463" y="62" width="32" height="30" rx="4"/><text class="n hl" x="479.0" y="82">3</text><rect class="cell k0" x="502" y="62" width="32" height="30" rx="4"/><text class="n" x="518.0" y="82">4</text><rect class="cell k1" x="537" y="62" width="32" height="30" rx="4"/><text class="n" x="553.0" y="82">4</text><rect class="cell k2" x="572" y="62" width="32" height="30" rx="4"/><text class="n" x="588.0" y="82">4</text><rect class="cell k0" x="175" y="142" width="32" height="30" rx="4"/><text class="n" x="191.0" y="162">1</text><rect class="cell k0" x="210" y="142" width="32" height="30" rx="4"/><text class="n" x="226.0" y="162">2</text><rect class="cell k0" x="245" y="142" width="32" height="30" rx="4"/><text class="n" x="261.0" y="162">3</text><rect class="cell k0" x="280" y="142" width="32" height="30" rx="4"/><text class="n" x="296.0" y="162">4</text><rect class="cell k1" x="325" y="142" width="32" height="30" rx="4"/><text class="n" x="341.0" y="162">1</text><rect class="cell k1" x="360" y="142" width="32" height="30" rx="4"/><text class="n" x="376.0" y="162">2</text><rect class="cell k1" x="395" y="142" width="32" height="30" rx="4"/><text class="n" x="411.0" y="162">3</text><rect class="cell k1" x="430" y="142" width="32" height="30" rx="4"/><text class="n" x="446.0" y="162">4</text><rect class="cell k2" x="475" y="142" width="32" height="30" rx="4"/><text class="n" x="491.0" y="162">1</text><rect class="cell k2" x="510" y="142" width="32" height="30" rx="4"/><text class="n" x="526.0" y="162">2</text><rect class="cell k2" x="545" y="142" width="32" height="30" rx="4"/><text class="n" x="561.0" y="162">3</text><rect class="cell k2" x="580" y="142" width="32" height="30" rx="4"/><text class="n" x="596.0" y="162">4</text><rect class="cell k0" x="175" y="222" width="32" height="30" rx="4"/><text class="n" x="191.0" y="242">1</text><rect class="cell k0" x="210" y="222" width="32" height="30" rx="4"/><text class="n" x="226.0" y="242">2</text><rect class="cell k1" x="250" y="222" width="32" height="30" rx="4"/><text class="n" x="266.0" y="242">1</text><rect class="cell k1" x="285" y="222" width="32" height="30" rx="4"/><text class="n" x="301.0" y="242">2</text><rect class="cell k2" x="325" y="222" width="32" height="30" rx="4"/><text class="n" x="341.0" y="242">1</text><rect class="cell k2" x="360" y="222" width="32" height="30" rx="4"/><text class="n" x="376.0" y="242">2</text><rect class="grp" x="169" y="216" width="229" height="42" rx="7"/><text class="gl" x="285.0" y="274">row group 1</text><rect class="cell k0" x="418" y="222" width="32" height="30" rx="4"/><text class="n" x="434.0" y="242">3</text><rect class="cell k0" x="453" y="222" width="32" height="30" rx="4"/><text class="n" x="469.0" y="242">4</text><rect class="cell k1" x="493" y="222" width="32" height="30" rx="4"/><text class="n" x="509.0" y="242">3</text><rect class="cell k1" x="528" y="222" width="32" height="30" rx="4"/><text class="n" x="544.0" y="242">4</text><rect class="cell k2 hit" x="568" y="222" width="32" height="30" rx="4"/><text class="n hl" x="584.0" y="242">3</text><rect class="cell k2 waste" x="603" y="222" width="32" height="30" rx="4"/><text class="n" x="619.0" y="242">4</text><rect class="grp" x="412" y="216" width="229" height="42" rx="7"/><text class="gl" x="528.0" y="274">row group 2</text><rect class="cell k0" x="175" y="302" width="32" height="30" rx="4"/><text class="n" x="191.0" y="322">1</text><rect class="cell k0" x="210" y="302" width="32" height="30" rx="4"/><text class="n" x="226.0" y="322">2</text><rect class="cell k0" x="245" y="302" width="32" height="30" rx="4"/><text class="n" x="261.0" y="322">3</text><rect class="cell k0" x="280" y="302" width="32" height="30" rx="4"/><text class="n" x="296.0" y="322">4</text><rect class="cell k1" x="325" y="302" width="32" height="30" rx="4"/><text class="n" x="341.0" y="322">1</text><rect class="cell k1" x="360" y="302" width="32" height="30" rx="4"/><text class="n" x="376.0" y="322">2</text><rect class="cell k1" x="395" y="302" width="32" height="30" rx="4"/><text class="n" x="411.0" y="322">3</text><rect class="cell k1" x="430" y="302" width="32" height="30" rx="4"/><text class="n" x="446.0" y="322">4</text><rect class="cell k2" x="475" y="302" width="32" height="30" rx="4"/><text class="n" x="491.0" y="322">1</text><rect class="cell k2" x="510" y="302" width="32" height="30" rx="4"/><text class="n" x="526.0" y="322">2</text><rect class="cell k2 hit" x="545" y="302" width="32" height="30" rx="4"/><text class="n hl" x="561.0" y="322">3</text><rect class="cell k2" x="580" y="302" width="32" height="30" rx="4"/><text class="n" x="596.0" y="322">4</text>
+                </svg>
+            </figure>
+
+            <p class="caption">A toy table with 4 rows. To get the video of row 3, Parquet reads the video column of the whole row group. Lance reads only row 3.</p>
+
+            <h2 id="the-setup">The setup</h2>
+
+            <p>A training loop asks for clips in random order. If Parquet keeps 64 clips of about 1 MB in a row group, it reads around 64 MB to return 1 MB. I wanted to measure how much that costs.</p>
+
+            <style>
+                .setup { margin: 1.5rem 0 0.5rem; overflow-x: auto; }
+                .setup svg { width: 100%; min-width: 560px; height: auto; display: block; font-family: var(--font-body); }
+                .setup .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+                .setup .ln { fill: none; stroke: var(--text-muted); stroke-width: 1.8; }
+                .setup .ah { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+                .setup .clip { fill: var(--text-muted); fill-opacity: 0.3; }
+                .setup .hit { fill: var(--accent); fill-opacity: 0.9; }
+                .setup .waste { fill: var(--accent); fill-opacity: 0.35; }
+                .setup .grp { fill: none; stroke: var(--text-subtle); stroke-dasharray: 4 3; }
+                .setup text { fill: var(--text); font-size: 14px; text-anchor: middle; }
+                .setup .t { font-weight: 600; }
+                .setup .m { fill: var(--text-muted); font-size: 12.5px; }
+                .setup .l { text-anchor: start; }
+            </style>
+            <figure class="setup">
+                <svg viewBox="0 0 690 250" role="img" aria-labelledby="setup-title">
+                    <title id="setup-title">The benchmark. 1,024 clips are requested in random order, the same order for every format. A reader, either a plain Python loop or Ray Data with 8 workers, fetches them from local disk or from an S3 stand-in that adds 25 milliseconds per request. The same clips are stored three ways: Lance, Parquet with 1 clip per row group, and Parquet with 64 clips per row group, where fetching one clip reads the whole group.</title>
+                    <defs><marker id="st-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" class="ah"/></marker></defs>
+                    <rect class="box" x="5" y="80" width="135" height="90" rx="12"/>
+                    <text class="t" x="72" y="112">1,024 clips</text><text class="m" x="72" y="132">random order,</text><text class="m" x="72" y="149">same for each format</text>
+                    <path class="ln" d="M143 125H168" marker-end="url(#st-a)"/>
+                    <rect class="box" x="172" y="80" width="150" height="90" rx="12"/>
+                    <text class="t" x="247" y="112">Reader</text><text class="m" x="247" y="132">plain Python loop</text><text class="m" x="247" y="149">or Ray Data, 8 workers</text>
+                    <path class="ln" d="M325 125H350" marker-end="url(#st-a)"/>
+                    <rect class="box" x="354" y="10" width="331" height="230" rx="12"/>
+                    <text class="t" x="519" y="38">Local disk or S3 (+25 ms)</text>
+                    <text class="l" x="370" y="84">Lance</text><text class="m l" x="370" y="101">by row number</text><rect class="clip" x="515.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="530.0" y="72" width="13" height="20" rx="2"/><rect class="clip hit" x="545.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="560.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="575.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="590.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="605.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="620.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="635.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="650.0" y="72" width="13" height="20" rx="2"/>
+                    <text class="l" x="370" y="148">Parquet</text><text class="m l" x="370" y="165">1 clip per group</text><rect class="clip" x="515.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="513.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="530.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="528.5" y="133" width="16" height="26" rx="3"/><rect class="clip hit" x="545.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="543.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="560.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="558.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="575.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="573.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="590.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="588.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="605.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="603.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="620.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="618.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="635.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="633.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="650.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="648.5" y="133" width="16" height="26" rx="3"/>
+                    <text class="l" x="370" y="212">Parquet</text><text class="m l" x="370" y="229">64 clips per group</text><rect class="clip waste" x="515.0" y="200" width="13" height="20" rx="2"/><rect class="clip waste" x="530.0" y="200" width="13" height="20" rx="2"/><rect class="clip hit" x="545.0" y="200" width="13" height="20" rx="2"/><rect class="clip waste" x="560.0" y="200" width="13" height="20" rx="2"/><rect class="clip waste" x="575.0" y="200" width="13" height="20" rx="2"/><rect class="grp" x="511.0" y="196" width="81" height="28" rx="5"/><rect class="clip" x="600.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="615.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="630.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="645.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="660.0" y="200" width="13" height="20" rx="2"/><rect class="grp" x="596.0" y="196" width="81" height="28" rx="5"/>
+                </svg>
+            </figure>
+
+            <ul>
+                <li><strong>Data.</strong> 33,117 clips from OpenVid: 31.8 GB, about 1 MB per clip.</li>
+                <li><strong>Three layouts of the same clips.</strong> Lance, Parquet with 1 clip per row group, and Parquet with 64. Random rows are byte-identical in all three.</li>
+                <li><strong>Two places.</strong> Local disk, with the OS cache cleared before every run, and an S3 stand-in: a SeaweedFS container behind a proxy that adds 25 ms ± 10 ms to every request.</li>
+                <li><strong>Two readers.</strong> A plain Python loop, and Ray Data with 8 workers, both with the same reader code.</li>
+                <li><strong>Runs.</strong> 1,024 random clips per run, 2 repetitions, 72 runs in total.</li>
+            </ul>
+
+            <h2 id="results">Results</h2>
+
+            <style>
+                .bench { width: 100%; border-collapse: collapse; margin: 1.25rem 0 0.5rem; font-size: 0.92rem; }
+                .bench th, .bench td { padding: 0.55rem 0.75rem; text-align: right; border-bottom: 1px solid var(--border); }
+                .bench th:first-child, .bench td:first-child { text-align: left; }
+                .bench thead th { color: var(--text-muted); font-weight: 500; font-size: 0.82rem; }
+                .bench td { font-variant-numeric: tabular-nums; }
+                .bench td.best { color: var(--accent); font-weight: 600; }
+                .bench-wrap { overflow-x: auto; }
+            </style>
+            <div class="bench-wrap">
+            <table class="bench">
+                <thead>
+                    <tr><th>Median time to fetch</th><th>Lance</th><th>Parquet, 1 clip per group</th><th>Parquet, 64 clips per group</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 clip, local disk</td><td>0.42 ms</td><td class="best">0.31 ms</td><td>10.9 ms</td></tr>
+                    <tr><td>1 clip, S3 + 25 ms</td><td class="best">51 ms</td><td>56 ms</td><td>221 ms</td></tr>
+                    <tr><td>16 clips, S3 + 25 ms</td><td class="best">68 ms</td><td>858 ms</td><td>3.7 s</td></tr>
+                </tbody>
+            </table>
+            </div>
+
+            <p class="caption">Median time per fetch, plain Python loop. The fastest in each row is highlighted.</p>
+
+            <p>With 64 clips per row group, Parquet is slow: to get one clip it reads the whole group. With 1 clip per row group, Parquet is as fast as Lance. So the row group is the problem, not Parquet.</p>
+
+            <p>Why not always use 1 clip per row group then? Because Parquet is built for scans, and tiny row groups make scans slow and the files bigger. Lance is fast at fetching one row without that trade-off.</p>
+
+            <p>With 16 clips at once on S3, the gap grows. Lance asks for all 16 at the same time, so it takes about one round trip (68 ms). Parquet asks for them one after another (858 ms).</p>
+
+            <p class="learned">On local disk, latency is tiny, so throughput is what counts: reading a whole 64-clip row group made Parquet 26× slower. On S3 it's the other way around: every request waits about 25 ms, so latency dominates. Big row groups only made Parquet about 4× slower there, but fetching 16 clips one after another made it 12× slower than Lance, which sends them all at once. Locally, read fewer bytes. Remotely, make fewer requests, and make them in parallel.</p>
+
+            <h2 id="next-step-ray-data-on-a-cluster">Next step: Ray Data on a cluster</h2>
+
+            <p>Ray Data is built to spread reading and preprocessing over many workers and machines, and to stream the result into training. On one machine it didn't make reads faster. Locally, a plain loop delivered more Lance clips per second (3,167) than Ray with 8 workers (1,285). It only helped on S3, where the workers wait on the network in parallel: from 19 to 124 clips per second. So the real test for Ray is a cluster.</p>
+
+            <h2 id="what-i-d-improve">What I'd improve</h2>
+
+            <ul>
+                <li><strong>Real S3.</strong> The S3 here is a local container with added latency, so there are no real bandwidth limits or cold caches.</li>
+                <li><strong>A Lance dataset in many fragments.</strong> Mine was a single fragment, which limits how many readers <code>read_lance</code> can start.</li>
+                <li><strong>More machines and more repetitions.</strong> Everything ran on one machine, 2 times per setting.</li>
+                <li><strong>A real training loop,</strong> to see whether loading is the bottleneck at all.</li>
+            </ul>
+
+            <p>Parquet is still better at what it was built for: in an earlier test it was about 4× faster than Lance on a full column scan.</p>
+
+            <h2 id="sources">Sources</h2>
+
+            <ul>
+                <li>Data Management Systems, ETH Zürich, by Gustavo Alonso: row, column and PAX layouts</li>
+                <li><a href="https://doi.org/10.1007/s00778-002-0074-9" target="_blank" rel="noopener">The PAX paper</a> by Ailamaki, DeWitt and Hill</li>
+                <li>Big Data, ETH Zürich, by Ghislain Fourny: why big-data storage is built for scans, not random access</li>
+                <li><a href="https://parquet.apache.org/docs/file-format/" target="_blank" rel="noopener">Parquet file format</a></li>
+                <li><a href="https://github.com/lancedb/lance" target="_blank" rel="noopener">Lance</a></li>
+                <li><a href="https://docs.ray.io/en/latest/data/data.html" target="_blank" rel="noopener">Ray Data</a> and <a href="https://docs.ray.io/en/latest/data/api/doc/ray.data.read_lance.html" target="_blank" rel="noopener">read_lance</a></li>
+                <li><a href="https://huggingface.co/datasets/nkp37/OpenVid-1M" target="_blank" rel="noopener">OpenVid-1M</a>: the clips I used</li>
+            </ul>
+        </div>
+    </div>
+
+    <aside class="page-route" id="pageRoute" aria-label="Sections on this page">
+        <div class="page-route-head"><span class="eyebrow">Sections</span><span class="pr-pct">0%</span></div>
+        <div class="pr-stops">
+            <span class="pr-track" aria-hidden="true"><span class="pr-walked"></span></span>
+            <ol>
+                <li><a href="#how-the-formats-store-data"><span class="pr-dot"></span><span>How the formats store data</span></a></li>
+                <li><a href="#the-setup"><span class="pr-dot"></span><span>The setup</span></a></li>
+                <li><a href="#results"><span class="pr-dot"></span><span>Results</span></a></li>
+                <li><a href="#next-step-ray-data-on-a-cluster"><span class="pr-dot"></span><span>Next step: Ray Data on a cluster</span></a></li>
+                <li><a href="#what-i-d-improve"><span class="pr-dot"></span><span>What I'd improve</span></a></li>
+                <li><a href="#sources"><span class="pr-dot"></span><span>Sources</span></a></li>
+            </ol>
+        </div>
+    </aside>
+    <button class="page-route-toggle" id="pageRouteToggle" type="button" aria-label="Show sections" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+    </button>
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
+        <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const sunIcon = document.querySelector('.sun-icon');
+        const moonIcon = document.querySelector('.moon-icon');
+        const html = document.documentElement;
+
+        let currentTheme = 'dark';
+        try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+        html.setAttribute('data-theme', currentTheme);
+        updateIcons(currentTheme);
+
+        darkModeToggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            updateIcons(next);
+        });
+
+        function updateIcons(theme) {
+            sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
+            moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
+        }
+
+        // Floating "Sections" guide (only on pages with 3+ sections)
+        (function () {
+            const box = document.getElementById('pageRoute');
+            if (!box) return;
+            const list = box.querySelector('.pr-stops');
+            const items = [...list.querySelectorAll('li')];
+            const heads = items.map(li => document.getElementById(li.querySelector('a').hash.slice(1)));
+            const track = list.querySelector('.pr-track'), walked = list.querySelector('.pr-walked');
+            const pct = box.querySelector('.pr-pct');
+            const toggle = document.getElementById('pageRouteToggle');
+
+            // layout positions (offsetTop), so a scaled-down closed card still measures right
+            function dotCenters() {
+                return items.map(li => { const d = li.querySelector('.pr-dot'); return d.offsetTop + d.offsetHeight / 2; });
+            }
+
+            function update() {
+                const c = dotCenters();
+                track.style.top = c[0] + 'px';
+                track.style.height = (c[c.length - 1] - c[0]) + 'px';
+                const y = window.scrollY + window.innerHeight * 0.35;
+                const tops = heads.map(h => h.getBoundingClientRect().top + window.scrollY);
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                let i = -1;
+                while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+                const atEnd = window.scrollY >= max - 4;
+                if (atEnd) i = tops.length - 1;
+                let pos = 0;
+                if (i >= 0) {
+                    const f = i < tops.length - 1 && !atEnd ? Math.max(0, Math.min(1, (y - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
+                    pos = c[i] + ((c[i + 1] ?? c[i]) - c[i]) * f - c[0];
+                }
+                walked.style.height = pos + 'px';
+                items.forEach((li, k) => { li.classList.toggle('current', k === i); li.classList.toggle('done', k < i); });
+                pct.textContent = Math.round(Math.min(1, window.scrollY / Math.max(1, max)) * 100) + '%';
+            }
+
+            let tick = false;
+            window.addEventListener('scroll', () => {
+                if (!tick) { requestAnimationFrame(() => { update(); tick = false; }); tick = true; }
+            }, { passive: true });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
+
+            // the map button opens and closes it; picking a section or clicking elsewhere closes it
+            function setOpen(o) {
+                box.classList.toggle('open', o);
+                toggle.setAttribute('aria-expanded', o);
+                toggle.setAttribute('aria-label', o ? 'Hide sections' : 'Show sections');
+            }
+            toggle.addEventListener('click', () => setOpen(!box.classList.contains('open')));
+            items.forEach(li => li.querySelector('a').addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+            document.addEventListener('click', e => { if (box.classList.contains('open') && !box.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+        })();
+
+    </script>
+</body>
+</html>

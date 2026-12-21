@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Generated from content/projects/fitness-rag.md by tools/build.py. Edit that file, not this one. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fitness RAG: Lessons from an End-to-End Build - Ixeia Sánchez Périz</title>
+    <title>Fitness RAG: a search engine for gym exercises - Ixeia Sánchez Périz</title>
     <meta name="description" content="Case study by Ixeia Sánchez Périz: an end-to-end RAG system over 873 gym exercises. Hybrid BM25 + dense retrieval with RRF (+15% Recall@10), contrastive fine-tuning (Recall@10 0.36 → 0.81), MLflow, Milvus Lite and a local LLM, measured with a 69-query eval set.">
     <link rel="canonical" href="https://ixsanpe.github.io/projects/fitness-rag.html">
     <meta property="og:type" content="article">
@@ -279,7 +280,7 @@
 
         .project-content .tips li.on { border-color: var(--accent); }
         .project-content .tips li.on::before { background: var(--accent); color: var(--bg); }
-        .tips b { display: block; color: var(--text); font-weight: 500; margin-bottom: 0.15rem; }
+        .tips b, .tips strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 0.15rem; }
 
         .tree {
             margin: 1.5rem 0;
@@ -609,6 +610,8 @@
         @media (prefers-reduced-motion: reduce) {
             .pin circle, .cta a { transition: none; }
         }
+
+        .sample-section { margin-top: 3.5rem; }
     </style>
 </head>
 <body class="subpage">
@@ -638,10 +641,8 @@
     <div class="container">
         <header class="project-header">
             <div class="post-date">Personal project · 2025–2026</div>
-            <h1>Fitness RAG: what building a small retrieval system <span class="accent">taught me</span></h1>
-            <p class="lede">
-                A RAG system over 873 gym exercises: ask for "a good bodyweight leg exercise" and get an answer that only uses exercises that exist. I kept it small on purpose, to learn how the parts of an ML system fit together.
-            </p>
+            <h1>Fitness RAG: a small search engine for <span class="accent">gym exercises</span></h1>
+            <p class="lede">I'm always looking for new gym exercises, so I built a small search engine over 873 of them. Ask for "a good bodyweight leg exercise" and it answers using only exercises that are really in the dataset. I kept it small so I could build every part of an ML system myself, end to end.</p>
             <div class="tech-tags">
                 <span class="tech-tag">Sentence-Transformers</span>
                 <span class="tech-tag">CLIP</span>
@@ -650,7 +651,6 @@
                 <span class="tech-tag">MLflow</span>
                 <span class="tech-tag">Ollama</span>
             </div>
-
             <div class="glance">
                 <div><b>873</b><span>exercises, with images and metadata</span></div>
                 <div><b>69</b><span>labelled eval queries</span></div>
@@ -660,9 +660,10 @@
 
             <div class="journal">
                 <h4>From my project journal</h4>
+
                 <ul>
                     <li>Don't overthink it. Start simpler.</li>
-                    <li>Be product-oriented, not tool-oriented.</li>
+                    <li>Be feature-oriented, not tool-oriented.</li>
                     <li>Classic ML and GenAI need different toolchains. Learn one at a time.</li>
                     <li>Build it end to end first, then measure it.</li>
                 </ul>
@@ -670,10 +671,11 @@
         </header>
 
         <div class="project-content">
-
-            <section class="section sample-section" style="margin-top: 3.5rem;">
+            <section class="section sample-section">
                 <div class="section-eyebrow">The data</div>
-                <h2>One exercise, as the model sees it</h2>
+
+                <h2 id="what-one-data-sample-looks-like">What one data sample looks like</h2>
+
                 <p>Each of the 873 exercises has two photos and a small record. The feature pipeline flattens the record into one string, and that string is what gets embedded.</p>
 
                 <details class="sample-toggle">
@@ -700,15 +702,16 @@
                     </div>
                     <p class="caption">From the public-domain <a href="https://github.com/wrkout/exercises.json" target="_blank" rel="noopener">exercises.json</a> dataset.</p>
                 </details>
+
                 <p class="learned">The metadata (muscles, equipment, level) is what made a labelled eval set possible without hand-labelling anything.</p>
             </section>
 
             <section class="section">
                 <div class="section-eyebrow">01 · The system</div>
-                <h2>Feature, Training, Inference</h2>
-                <p>
-                    Three pipelines that only talk through what they store (the <a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines" target="_blank" rel="noopener">FTI pattern</a>). Hover or tap the numbers for tips.
-                </p>
+
+                <h2 id="feature-training-inference">Feature, Training, Inference</h2>
+
+                <p>Three pipelines that only talk through what they store (the <a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines" target="_blank" rel="noopener">FTI pattern</a>). Hover or tap the numbers for the choices that mattered most.</p>
 
                 <figure class="figure">
                     <div class="figure-scroll">
@@ -816,120 +819,44 @@
 
                         <!-- pins -->
                         <g class="pin" data-tip="1" tabindex="0" role="button" aria-label="Tip 1"><circle cx="836" cy="490" r="12"/><text x="836" y="490">1</text></g>
-                        <g class="pin" data-tip="2" tabindex="0" role="button" aria-label="Tip 2"><circle cx="268" cy="127" r="12"/><text x="268" y="127">2</text></g>
-                        <g class="pin" data-tip="3" tabindex="0" role="button" aria-label="Tip 3"><circle cx="268" cy="197" r="12"/><text x="268" y="197">3</text></g>
-                        <g class="pin" data-tip="4" tabindex="0" role="button" aria-label="Tip 4"><circle cx="553" cy="127" r="12"/><text x="553" y="127">4</text></g>
-                        <g class="pin" data-tip="5" tabindex="0" role="button" aria-label="Tip 5"><circle cx="553" cy="387" r="12"/><text x="553" y="387">5</text></g>
-                        <g class="pin" data-tip="6" tabindex="0" role="button" aria-label="Tip 6"><circle cx="838" cy="127" r="12"/><text x="838" y="127">6</text></g>
-                        <g class="pin" data-tip="7" tabindex="0" role="button" aria-label="Tip 7"><circle cx="838" cy="197" r="12"/><text x="838" y="197">7</text></g>
-                        <g class="pin" data-tip="8" tabindex="0" role="button" aria-label="Tip 8"><circle cx="838" cy="267" r="12"/><text x="838" y="267">8</text></g>
+                        <g class="pin" data-tip="2" tabindex="0" role="button" aria-label="Tip 2"><circle cx="553" cy="127" r="12"/><text x="553" y="127">2</text></g>
+                        <g class="pin" data-tip="3" tabindex="0" role="button" aria-label="Tip 3"><circle cx="838" cy="197" r="12"/><text x="838" y="197">3</text></g>
+                        <g class="pin" data-tip="4" tabindex="0" role="button" aria-label="Tip 4"><circle cx="838" cy="267" r="12"/><text x="838" y="267">4</text></g>
                     </svg>
                     </div>
                 </figure>
 
                 <ol class="tips" id="tips">
-                    <li data-n="1"><b>Configs live outside <code>src/</code></b>One YAML per run, checked by Pydantic, so every run can be repeated.</li>
-                    <li data-n="2"><b>JSONL for the dataset</b>One exercise per line: easy to stream, split and process in parallel.</li>
-                    <li data-n="3"><b>Text + image in one vector</b>CLIP embeds the description and the images, then averages them 50/50.</li>
-                    <li data-n="4"><b>Eval set before tuning</b>69 queries from metadata, kept separate from the training pairs.</li>
-                    <li data-n="5"><b>Track runs, don't print them</b>Params and metrics go to MLflow, in a local SQLite file.</li>
-                    <li data-n="6"><b>Same model on both sides</b>Query and corpus must use the same model version. New model = re-index.</li>
-                    <li data-n="7"><b>One backend interface</b>NumPy, Milvus Lite and BM25 all implement <code>search(vector, top_k)</code>.</li>
-                    <li data-n="8"><b>Fail loudly</b>No Ollama, no answer: a clear error instead of a silent search-only fallback.</li>
+                    <li data-n="1"><strong>Configs outside <code>src/</code></strong> Each run has its own YAML file, checked by Pydantic, so I can rerun any experiment exactly.</li>
+                    <li data-n="2"><strong>The eval set came first</strong> I built 69 queries from the metadata before any tuning, and kept them apart from the training pairs.</li>
+                    <li data-n="3"><strong>One interface for every backend</strong> NumPy, Milvus Lite and BM25 all have the same <code>search(vector, top_k)</code> method.</li>
+                    <li data-n="4"><strong>A clear error when the LLM is missing</strong> If Ollama isn't running, it stops with an error instead of quietly returning only search results.</li>
                 </ol>
 
                 <p class="learned">Splitting the code this way made each part swappable: a new embedder, backend or LLM is one config change.</p>
             </section>
 
             <section class="section">
-                <div class="section-eyebrow">02 · Training vs. inference</div>
-                <h2>Same model, two different jobs</h2>
-                <div class="table-wrap">
-                <table class="compare">
-                    <thead>
-                        <tr><th></th><th>Training</th><th>Inference</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><th>Runs</th><td>Offline, when the model changes</td><td>On every query</td></tr>
-                        <tr><th>Cares about</th><td>Throughput, reproducibility</td><td>Latency, consistent answers</td></tr>
-                        <tr><th>Fails by</th><td>Overfitting to the eval set</td><td>Using a different model than the index</td></tr>
-                    </tbody>
-                </table>
-                </div>
-                <p class="learned">The only thing they share is a model version, and that's exactly what has to match.</p>
-            </section>
+                <div class="section-eyebrow">02 · Embeddings</div>
 
-            <section class="section">
-                <div class="section-eyebrow">03 · Embeddings</div>
-                <h2>Text vs. images</h2>
-                <p>
-                    The dataset has images, so I started with CLIP. But CLIP is trained to match an image with its caption, not text with text.
-                </p>
+                <h2 id="text-vs-images">Text vs. images</h2>
 
-                <figure class="figure">
-                    <div class="figure-scroll">
-                    <svg viewBox="0 0 860 270" role="img" aria-labelledby="embTitle embDesc">
-                        <title id="embTitle">Text embedding space vs. CLIP embedding space</title>
-                        <desc id="embDesc">Left: a text embedder places exercise descriptions with similar meaning close together. Right: CLIP is trained to place an image close to its own caption, not captions close to each other.</desc>
-                        <rect class="d-lane" x="0" y="0" width="415" height="270" rx="22"/>
-                        <rect class="d-lane" x="445" y="0" width="415" height="270" rx="22"/>
-
-                        <text class="d-eyebrow" x="24" y="30">TEXT EMBEDDER · all-MiniLM-L6-v2</text>
-                        <text class="d-title" x="24" y="52">text ↔ text</text>
-
-                        <!-- cluster A -->
-                        <circle cx="110" cy="128" r="54" class="d-faint"/>
-                        <circle class="d-dot" cx="88" cy="110" r="5"/><text class="d-sub" x="97" y="114">push-up</text>
-                        <circle class="d-dot" cx="80" cy="140" r="5"/><text class="d-sub" x="89" y="144">press-up</text>
-                        <circle class="d-dot" cx="118" cy="160" r="5"/><text class="d-sub" x="127" y="164">incline push-up</text>
-                        <!-- query -->
-                        <circle class="d-dot alt" cx="140" cy="96" r="6"/>
-                        <text class="d-sub" x="150" y="92" style="fill: var(--text)">query: "chest, no equipment"</text>
-                        <!-- cluster B -->
-                        <circle cx="305" cy="195" r="48" class="d-faint"/>
-                        <circle class="d-dot" cx="285" cy="185" r="5"/><text class="d-sub" x="294" y="189">hamstring curl</text>
-                        <circle class="d-dot" cx="300" cy="215" r="5"/><text class="d-sub" x="309" y="219">Romanian deadlift</text>
-                        <text class="d-small" x="24" y="252">Similar meaning → close together. Good for text queries.</text>
-
-                        <text class="d-eyebrow" x="469" y="30">CLIP · clip-vit-base-patch32</text>
-                        <text class="d-title" x="469" y="52">text ↔ image</text>
-
-                        <!-- pairs -->
-                        <g>
-                            <rect class="d-node" x="490" y="80" width="40" height="40" rx="8"/>
-                            <path class="d-arrow" d="M498 112 L508 96 L515 104 L522 92" style="stroke-width:1.2"/>
-                            <path class="d-faint" d="M532 100 L585 100"/>
-                            <text class="d-sub" x="592" y="104">"a person doing a push-up"</text>
-                        </g>
-                        <g>
-                            <rect class="d-node" x="490" y="140" width="40" height="40" rx="8"/>
-                            <path class="d-arrow" d="M498 172 L506 154 L514 166 L522 150" style="stroke-width:1.2"/>
-                            <path class="d-faint" d="M532 160 L585 160"/>
-                            <text class="d-sub" x="592" y="164">"a person doing a deadlift"</text>
-                        </g>
-                        <circle class="d-dot alt" cx="500" cy="212" r="6"/>
-                        <text class="d-sub" x="512" y="216" style="fill: var(--text)">text query: no image to anchor it</text>
-                        <text class="d-small" x="469" y="252">Image close to its own caption. Text-to-text is a side effect.</text>
-                    </svg>
-                    </div>
-                </figure>
+                <p>Every exercise has photos, so I started with CLIP, hoping the images would help. But people search by typing, and CLIP is trained to match an image with its caption, not text with text. So I ran the same text queries through CLIP and through a plain text embedder:</p>
 
                 <div class="bars" aria-label="Recall at 10 by embedder">
                     <div class="bar-row hi"><span>Sentence embedder</span><div class="bar-track"><div class="bar-fill" style="width: 35.6%"></div></div><span class="bar-value">0.356</span></div>
                     <div class="bar-row neg"><span>CLIP (text side)</span><div class="bar-track"><div class="bar-fill" style="width: 3.3%"></div></div><span class="bar-value">0.033</span></div>
                 </div>
-                <p class="caption">Recall@10 on text queries: about 10× apart.</p>
 
-                <p class="learned">Pick the embedder for the query, not the data. My users type text, so a text model wins.</p>
-                <p class="learned">Normalize the vectors and cosine, dot product and Euclidean distance give the same ranking.</p>
+                <p class="caption">Recall@10 on text queries: the text embedder finds the right exercises about 10× as often.</p>
             </section>
 
             <section class="section">
-                <div class="section-eyebrow">04 · Retrieval</div>
-                <h2>Keyword search still matters</h2>
-                <p>
-                    Dense search barely beat BM25: short queries like "hamstrings" or "kettlebell" are keyword search's home turf. Combining both with <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">Reciprocal Rank Fusion</a> beat either one.
-                </p>
+                <div class="section-eyebrow">03 · Retrieval</div>
+
+                <h2 id="combining-keyword-and-vector-search">Combining keyword and vector search</h2>
+
+                <p>Keyword search (BM25) is good at short queries like "hamstrings"; vector search is better at meaning. To get both, I merged their results with <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">Reciprocal Rank Fusion</a> (RRF). It only looks at each exercise's rank in each list, so it doesn't matter that the two scores are on different scales.</p>
 
                 <div class="rrf" aria-label="Reciprocal rank fusion example">
                     <div class="col">
@@ -946,85 +873,43 @@
                         <ol><li>Walking lunge <small>0.0325</small></li><li>Bodyweight squat <small>0.0323</small></li><li>Glute bridge <small>0.0161</small></li><li>Step-up <small>0.0159</small></li></ol>
                     </div>
                 </div>
-                
+
                 <p class="formula"><code>score(doc) = Σ 1 / (60 + rank)</code> · illustrative example</p>
 
-                <div class="table-wrap">
-                <table class="compare">
-                    <thead>
-                        <tr><th>System</th><th class="num">Recall@10</th><th class="num">nDCG@10</th><th class="num">MRR</th><th class="num">MAP@10</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>BM25</td><td class="num">0.348</td><td class="num">0.614</td><td class="num">0.528</td><td class="num">0.274</td></tr>
-                        <tr><td>Dense (Sentence-Transformers)</td><td class="num">0.356</td><td class="num">0.665</td><td class="num">0.620</td><td class="num">0.317</td></tr>
-                        <tr><td>Dense (CLIP text)</td><td class="num">0.033</td><td class="num">0.080</td><td class="num">0.051</td><td class="num">0.016</td></tr>
-                        <tr class="best"><td>Hybrid RRF (BM25 + Sentence)</td><td class="num">0.408</td><td class="num">0.707</td><td class="num">0.670</td><td class="num">0.354</td></tr>
-                        <tr><td>Hybrid RRF (BM25 + CLIP)</td><td class="num">0.241</td><td class="num">0.547</td><td class="num">0.508</td><td class="num">0.153</td></tr>
-                    </tbody>
-                </table>
-                </div>
-
-                <p class="learned">Fuse ranks, not scores (BM25 and cosine use different scales), and fuse from a top-20 pool before cutting to 10.</p>
+                <p>Hybrid search raised Recall@10 from 0.36 (vector only) to 0.41.</p>
 
                 <h3>Fine-tuning</h3>
+
+                <p>I fine-tuned the text embedder (<code>all-MiniLM-L6-v2</code>) on query–exercise pairs generated from the metadata, with a contrastive loss (<code>MultipleNegativesRankingLoss</code>): in each batch, every other exercise counts as a wrong answer, so no negatives had to be labelled by hand.</p>
+
                 <div class="bars" aria-label="Recall at 10 before and after fine-tuning">
                     <div class="bar-row"><span>Off-the-shelf</span><div class="bar-track"><div class="bar-fill" style="width: 35.6%"></div></div><span class="bar-value">0.356</span></div>
                     <div class="bar-row hi"><span>Fine-tuned</span><div class="bar-track"><div class="bar-fill" style="width: 81.3%"></div></div><span class="bar-value">0.813</span></div>
                 </div>
-                <p class="learned">A big jump on a templated eval set mostly means the model learned this dataset's phrasing. Real queries need real users.</p>
+
+                <p class="learned">A big jump on a templated eval set mostly means the model learned this dataset's phrasing. To know how it does on real queries, I'd need real users.</p>
             </section>
 
             <section class="section">
-                <div class="section-eyebrow">05 · Experiment tracking</div>
-                <h2>Tracking experiments with MLflow</h2>
+                <div class="section-eyebrow">04 · Experiment tracking</div>
+
+                <h2 id="tracking-experiments-with-mlflow">Tracking experiments with MLflow</h2>
+
                 <ul>
                     <li>Setup goes in <code>log_param</code>, results in <code>log_metric</code>, so runs line up in one sortable table.</li>
-                    <li>Log retrieval metrics, not just loss. Loss going down says nothing about search quality.</li>
+                    <li>Log retrieval metrics too: loss going down says nothing about search quality.</li>
                     <li>Each run is one <code>with mlflow.start_run():</code> block, and a local SQLite file is enough to start.</li>
                 </ul>
-                <p class="learned">A tracking server only matters once other people need to see the runs.</p>
+
+                <p class="learned">I never needed a tracking server. That only matters once other people need to see the runs.</p>
             </section>
 
             <section class="section">
-                <div class="section-eyebrow">06 · The vector database</div>
-                <h2>Milvus Lite, and an index sweep that found nothing</h2>
-                <p>
-                    Milvus Lite is the full Milvus engine in one local file, with the same API as a cluster. I also prototyped Lance, a versioned file format with no server at all.
-                </p>
+                <div class="section-eyebrow">05 · At scale</div>
 
-                <figure class="figure">
-                    <div class="figure-scroll">
-                    <svg viewBox="0 0 820 150" role="img" aria-labelledby="sweepTitle sweepDesc">
-                        <title id="sweepTitle">Index sweep: p95 latency per index configuration</title>
-                        <desc id="sweepDesc">Seven index configurations all had p95 latency between 0.33 and 0.44 milliseconds, and all returned the same top 10 as exact search.</desc>
-                        <line x1="60" y1="75" x2="760" y2="75" style="stroke: var(--border); stroke-width: 1.5"/>
-                        <g class="d-small" text-anchor="middle">
-                            <line x1="60" y1="70" x2="60" y2="80" style="stroke: var(--text-subtle)"/><text x="60" y="140">0.30 ms</text>
-                            <line x1="293" y1="70" x2="293" y2="80" style="stroke: var(--text-subtle)"/><text x="293" y="140">0.35 ms</text>
-                            <line x1="527" y1="70" x2="527" y2="80" style="stroke: var(--text-subtle)"/><text x="527" y="140">0.40 ms</text>
-                            <line x1="760" y1="70" x2="760" y2="80" style="stroke: var(--text-subtle)"/><text x="760" y="140">0.45 ms</text>
-                        </g>
-                        <g text-anchor="middle">
-                            <circle class="d-dot alt" cx="181" cy="75" r="6"/><text class="d-sub" x="181" y="50">HNSW starved</text>
-                            <circle class="d-dot alt" cx="326" cy="75" r="6"/><text class="d-sub" x="326" y="108">HNSW M=32</text>
-                            <circle class="d-dot alt" cx="387" cy="75" r="6"/><text class="d-sub" x="387" y="50">IVF nlist=16</text>
-                            <circle class="d-dot alt" cx="443" cy="75" r="6"/><text class="d-sub" x="443" y="108">IVF starved</text>
-                            <circle class="d-dot" cx="508" cy="75" r="7"/><text class="d-sub" x="508" y="50" style="fill: var(--text)">FLAT (exact)</text>
-                            <circle class="d-dot alt" cx="681" cy="75" r="6"/><text class="d-sub" x="681" y="108">IVF nlist=64</text>
-                            <circle class="d-dot alt" cx="695" cy="75" r="6"/><text class="d-sub" x="695" y="50">HNSW M=16</text>
-                        </g>
-                        <text class="d-eyebrow" x="60" y="18">P95 LATENCY · RECALL VS. FLAT = 1.000 FOR ALL SEVEN</text>
-                    </svg>
-                    </div>
-                </figure>
+                <h2 id="what-would-break-with-a-million-exercises">What would break with a million exercises</h2>
 
-                <p class="learned">With 873 vectors, exact search is already instant. Measure before reaching for HNSW.</p>
-            </section>
-
-            <section class="section">
-                <div class="section-eyebrow">07 · At scale</div>
-                <h2>What would break with a million exercises</h2>
-                <p>Nothing here is hard at 873 rows, so I sketched the scaled version using the <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a>.</p>
+                <p>Today the index is Milvus Lite: the full Milvus engine in one local file (I also tried Lance, a file format with no server at all). At 873 exercises every index type I tested, from exact search to HNSW, answered in under half a millisecond with the same top 10. So I sketched what a million would need, using the <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a>.</p>
 
                 <figure class="figure">
                     <div class="figure-scroll">
@@ -1078,35 +963,34 @@
 
                         <!-- pins -->
                         <g class="pin" data-issue="1" tabindex="0" role="button" aria-label="Issue 1"><circle cx="650" cy="116" r="11"/><text x="650" y="116">1</text></g>
-                        <g class="pin" data-issue="2" tabindex="0" role="button" aria-label="Issue 2"><circle cx="830" cy="116" r="11"/><text x="830" y="116">2</text></g>
-                        <g class="pin" data-issue="3" tabindex="0" role="button" aria-label="Issue 3"><circle cx="650" cy="238" r="11"/><text x="650" y="238">3</text></g>
-                        <g class="pin" data-issue="4" tabindex="0" role="button" aria-label="Issue 4"><circle cx="830" cy="66" r="11"/><text x="830" y="66">4</text></g>
-                        <g class="pin" data-issue="5" tabindex="0" role="button" aria-label="Issue 5"><circle cx="218" cy="176" r="11"/><text x="218" y="176">5</text></g>
-                        <g class="pin" data-issue="6" tabindex="0" role="button" aria-label="Issue 6"><circle cx="830" cy="188" r="11"/><text x="830" y="188">6</text></g>
+                        <g class="pin" data-issue="2" tabindex="0" role="button" aria-label="Issue 2"><circle cx="650" cy="238" r="11"/><text x="650" y="238">2</text></g>
+                        <g class="pin" data-issue="3" tabindex="0" role="button" aria-label="Issue 3"><circle cx="218" cy="176" r="11"/><text x="218" y="176">3</text></g>
+                        <g class="pin" data-issue="4" tabindex="0" role="button" aria-label="Issue 4"><circle cx="830" cy="188" r="11"/><text x="830" y="188">4</text></g>
                     </svg>
                     </div>
                 </figure>
 
                 <ol class="tips" id="issues">
-                    <li data-n="1"><b>Exact search stops being free</b>Millions of vectors need an ANN index, and recall becomes a real trade-off.</li>
-                    <li data-n="2"><b>Shards fan out</b>Every query hits every shard; the slowest one sets the latency.</li>
-                    <li data-n="3"><b>New model, re-embed everything</b>A batch job over the whole corpus, then a switch-over without downtime.</li>
-                    <li data-n="4"><b>Cache repeat queries</b>Key on <code>hash(query + model + top_k)</code>; clear it when the index changes.</li>
-                    <li data-n="5"><b>One file, one point of failure</b>At scale: replicas, backups, and metadata in a replicated database.</li>
-                    <li data-n="6"><b>The LLM is the slow part</b>Many users means GPU serving and batching; search is the cheap step.</li>
+                    <li data-n="1"><strong>Exact search gets slow</strong> With millions of vectors you need an approximate (ANN) index, and you give up some recall for speed.</li>
+                    <li data-n="2"><strong>A new model means re-embedding everything</strong> That's a batch job over the whole corpus, then a switch to the new index without downtime.</li>
+                    <li data-n="3"><strong>One file is one point of failure</strong> At scale you need replicas, backups, and the metadata in a replicated database.</li>
+                    <li data-n="4"><strong>The LLM becomes the slow part</strong> Many users means GPU serving and batching. Search is cheap in comparison.</li>
                 </ol>
             </section>
 
             <section class="section">
-                <div class="section-eyebrow">08 · Next</div>
-                <h2>Where it goes from here</h2>
+                <div class="section-eyebrow">06 · Next</div>
+
+                <h2 id="where-it-goes-from-here">Where it goes from here</h2>
+
                 <ul>
                     <li>A cross-encoder reranker over the hybrid top-k.</li>
-                    <li>Search as a tool the LLM calls, the first step to agentic retrieval.</li>
+                    <li>Let the LLM call search as a tool, so it can decide when and what to search.</li>
                     <li>Real benchmarks: <a href="https://github.com/beir-cellar/beir" target="_blank" rel="noopener">BEIR</a> and <a href="https://hotpotqa.github.io/" target="_blank" rel="noopener">HotpotQA</a>.</li>
                 </ul>
 
                 <h3>Resources</h3>
+
                 <ul class="resources">
                     <li><a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines" target="_blank" rel="noopener">FTI pipelines</a> (Hopsworks)</li>
                     <li><a href="https://medium.com/decodingai/an-end-to-end-framework-for-production-ready-llm-systems-by-building-your-llm-twin-2cc6bb01141f" target="_blank" rel="noopener">LLM Twin framework</a> (Decoding AI)</li>
@@ -1134,9 +1018,27 @@
         </div>
     </div>
 
+    <aside class="page-route" id="pageRoute" aria-label="Sections on this page">
+        <div class="page-route-head"><span class="eyebrow">Sections</span><span class="pr-pct">0%</span></div>
+        <div class="pr-stops">
+            <span class="pr-track" aria-hidden="true"><span class="pr-walked"></span></span>
+            <ol>
+                <li><a href="#what-one-data-sample-looks-like"><span class="pr-dot"></span><span>What one data sample looks like</span></a></li>
+                <li><a href="#feature-training-inference"><span class="pr-dot"></span><span>Feature, Training, Inference</span></a></li>
+                <li><a href="#text-vs-images"><span class="pr-dot"></span><span>Text vs. images</span></a></li>
+                <li><a href="#combining-keyword-and-vector-search"><span class="pr-dot"></span><span>Combining keyword and vector search</span></a></li>
+                <li><a href="#tracking-experiments-with-mlflow"><span class="pr-dot"></span><span>Tracking experiments with MLflow</span></a></li>
+                <li><a href="#what-would-break-with-a-million-exercises"><span class="pr-dot"></span><span>What would break with a million exercises</span></a></li>
+                <li><a href="#where-it-goes-from-here"><span class="pr-dot"></span><span>Where it goes from here</span></a></li>
+            </ol>
+        </div>
+    </aside>
+    <button class="page-route-toggle" id="pageRouteToggle" type="button" aria-label="Show sections" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+    </button>
     <footer>
-        <p>&copy; <span id="currentYear">2026</span> Ixeia Sánchez Périz. All rights reserved.</p>
-        <p><a href="../index.html">← Back to Portfolio</a></p>
+        <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
+        <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
     </footer>
 
     <script>
@@ -1164,6 +1066,64 @@
             sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
             moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
+
+        // Floating "Sections" guide (only on pages with 3+ sections)
+        (function () {
+            const box = document.getElementById('pageRoute');
+            if (!box) return;
+            const list = box.querySelector('.pr-stops');
+            const items = [...list.querySelectorAll('li')];
+            const heads = items.map(li => document.getElementById(li.querySelector('a').hash.slice(1)));
+            const track = list.querySelector('.pr-track'), walked = list.querySelector('.pr-walked');
+            const pct = box.querySelector('.pr-pct');
+            const toggle = document.getElementById('pageRouteToggle');
+
+            // layout positions (offsetTop), so a scaled-down closed card still measures right
+            function dotCenters() {
+                return items.map(li => { const d = li.querySelector('.pr-dot'); return d.offsetTop + d.offsetHeight / 2; });
+            }
+
+            function update() {
+                const c = dotCenters();
+                track.style.top = c[0] + 'px';
+                track.style.height = (c[c.length - 1] - c[0]) + 'px';
+                const y = window.scrollY + window.innerHeight * 0.35;
+                const tops = heads.map(h => h.getBoundingClientRect().top + window.scrollY);
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                let i = -1;
+                while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+                const atEnd = window.scrollY >= max - 4;
+                if (atEnd) i = tops.length - 1;
+                let pos = 0;
+                if (i >= 0) {
+                    const f = i < tops.length - 1 && !atEnd ? Math.max(0, Math.min(1, (y - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
+                    pos = c[i] + ((c[i + 1] ?? c[i]) - c[i]) * f - c[0];
+                }
+                walked.style.height = pos + 'px';
+                items.forEach((li, k) => { li.classList.toggle('current', k === i); li.classList.toggle('done', k < i); });
+                pct.textContent = Math.round(Math.min(1, window.scrollY / Math.max(1, max)) * 100) + '%';
+            }
+
+            let tick = false;
+            window.addEventListener('scroll', () => {
+                if (!tick) { requestAnimationFrame(() => { update(); tick = false; }); tick = true; }
+            }, { passive: true });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
+
+            // the map button opens and closes it; picking a section or clicking elsewhere closes it
+            function setOpen(o) {
+                box.classList.toggle('open', o);
+                toggle.setAttribute('aria-expanded', o);
+                toggle.setAttribute('aria-label', o ? 'Hide sections' : 'Show sections');
+            }
+            toggle.addEventListener('click', () => setOpen(!box.classList.contains('open')));
+            items.forEach(li => li.querySelector('a').addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+            document.addEventListener('click', e => { if (box.classList.contains('open') && !box.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+        })();
+
 
         // Diagram pins <-> tip cards
         function linkPins(attr, listId) {

@@ -364,3 +364,104 @@ footer a:hover {
         scroll-behavior: auto !important;
     }
 }
+
+/* Floating "Sections" guide on project pages, like the home page's Route card, opened from a map button.
+   Built by tools/build.py from the ## headings; the script in templates/page.html tracks the scroll. */
+.page-route {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 950;
+    width: 240px;
+    padding: 0.85rem 1rem 0.75rem;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 40px -20px rgba(31, 45, 36, 0.35);
+    transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+}
+
+.page-route-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.45rem; }
+.page-route-head .eyebrow { margin: 0; }
+.page-route .pr-pct { font-size: 0.72rem; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+
+.page-route .pr-stops { position: relative; }
+.page-route .pr-stops ol { list-style: none; margin: 0; padding: 0; }
+.page-route .pr-stops li { margin: 0; padding: 0; }
+
+.page-route .pr-stops a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.22rem 0;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    transition: color 0.3s;
+}
+
+.page-route .pr-stops a:hover, .page-route .pr-stops a:focus-visible { color: var(--accent); }
+.page-route li.current a { color: var(--text); }
+
+.page-route .pr-dot {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 0.27rem;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--text-subtle);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+
+.page-route li.done .pr-dot { background: var(--shape-sand); border-color: var(--line); }
+.page-route li.current .pr-dot { background: var(--line); border-color: var(--line); transform: scale(1.3); }
+
+/* the trail: dashed for the whole page, solid for the part already read */
+.page-route .pr-track {
+    position: absolute;
+    left: 3.75px;
+    width: 0;
+    border-left: 1.5px dashed color-mix(in srgb, var(--line) 35%, transparent);
+}
+
+.page-route .pr-walked { position: absolute; left: -1.75px; top: 0; width: 2px; height: 0; background: var(--line); }
+
+/* closed until the map button opens it, on every screen size */
+.page-route { transform-origin: bottom right; }
+.page-route:not(.open) { transform: scale(0.2); opacity: 0; pointer-events: none; }
+
+.page-route-toggle {
+    display: flex;
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 960;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 10px 30px -12px rgba(31, 45, 36, 0.4);
+    cursor: pointer;
+    transition: opacity 0.3s, border-color 0.3s;
+}
+
+.page-route-toggle:hover { border-color: var(--accent); }
+.page-route.open + .page-route-toggle { opacity: 0; pointer-events: none; }
+
+@media (max-width: 860px) {
+    .page-route { right: 0.75rem; bottom: 0.75rem; width: 230px; }
+    .page-route-toggle { right: 0.9rem; bottom: 0.9rem; }
+}
+
+/* keep a jumped-to heading clear of the fixed nav */
+.subpage h2[id] { scroll-margin-top: 6rem; }

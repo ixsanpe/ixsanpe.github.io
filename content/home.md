@@ -28,7 +28,7 @@ When: Jun 2024 – Present
 Where: SWISS International Air Lines · Zürich
 
 - AI agents & ML systems adopted across business units
-- TB-scale data pipelines with PySpark
+- TB-scale data pipelines with Spark
 - System design & adoption
 
 ## Researcher, LLM Systems at Scale
@@ -58,7 +58,10 @@ Where: Corify Care · Medtech start-up · Valencia
 
 # Skills
 
-Python, PySpark, Databricks, BigQuery, GCP, PyTorch, DeepSpeed, Ray, Kubernetes, Docker, LLM agents, RAG, Evals, MLOps
+- LLM systems: LLM agents, RAG, Evals
+- ML & training: PyTorch, Ray
+- Data: Python, PySpark, Databricks, BigQuery, Lance, Real-time streaming
+- Infra & orchestration: GCP, Kubernetes, Docker, Orchestration, MLOps
 
 # Portfolio
 

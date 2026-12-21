@@ -394,7 +394,27 @@ def render_home(static_list):
             die(f"{where}: Education items look like '- **Degree** School · dates'")
         education.append(f"<li><strong>{inline(m.group(1))}</strong><span>{inline(m.group(2))}</span></li>")
 
-    skills = [s.strip() for s in need(top, "Skills", where).replace("\n", " ").split(",") if s.strip()]
+    def tags(text):
+        names = [s.strip() for s in text.replace("\n", " ").split(",") if s.strip()]
+        return "".join(f'<span class="tech-tag">{html.escape(s)}</span>' for s in names)
+
+    skills_text = need(top, "Skills", where)
+    groups = list_items(skills_text)
+    if groups:  # "- Topic: a, b, c" lines
+        skill_parts = []
+        for item in groups:
+            topic, sep, names = item.partition(":")
+            if not sep:
+                die(f"{where}: Skills items look like '- Topic: skill, skill'")
+            skill_parts.append(
+                '<div class="skill-group">\n'
+                f'    <p class="skill-topic">{inline(topic.strip())}</p>\n'
+                f'    <div class="tech-tags">{tags(names)}</div>\n'
+                "</div>"
+            )
+        skills = "\n".join(skill_parts)
+    else:  # a single comma-separated line
+        skills = f'<div class="tech-tags">{tags(skills_text)}</div>'
 
     recognition = []
     for item in list_items(need(top, "Recognition", where)):
@@ -412,7 +432,7 @@ def render_home(static_list):
         "focus": indent("\n".join(f"<li>{inline(i)}</li>" for i in list_items(focus_text)), 20),
         "timeline": indent("\n".join(jobs), 20),
         "education": indent("\n".join(education), 20),
-        "skills": "".join(f'<span class="tech-tag">{html.escape(s)}</span>' for s in skills),
+        "skills": indent(skills, 16),
         "portfolio_sub": inline(need(top, "Portfolio", where)),
         "portfolio_static": static_list,
         "recognition": indent("\n".join(recognition), 20),

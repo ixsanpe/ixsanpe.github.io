@@ -666,6 +666,8 @@
 
         .cv .tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
         .cv .tech-tag { padding: 0.15rem 0.7rem; font-size: 0.75rem; }
+        .skill-group + .skill-group { margin-top: 0.9rem; }
+        .skill-topic { margin-bottom: 0.4rem; font-size: 0.8rem; color: var(--text-subtle); }
 
         @media (max-width: 860px) {
             .cv { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; margin-left: 3.25rem; }
@@ -947,9 +949,7 @@
 {{education}}
                 </ul>
                 <h4>Skills</h4>
-                <div class="tech-tags">
-                    {{skills}}
-                </div>
+{{skills}}
             </aside>
         </section>
 

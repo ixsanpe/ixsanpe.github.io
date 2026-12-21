@@ -56,6 +56,8 @@ I wanted to learn how world models work...
 @include robot-world-model/setup.html
 ```
 
+Every `##` heading gets an anchor (`#how-it-works`), and a page with three or more of them gets a map button in the bottom-right corner that opens a "Sections" guide (like the Route card on the home page): it marks the section you're reading and jumps to any section on click. Add `toc: no` to the front matter to leave the index out.
+
 What you can use in the body:
 
 | Write | You get |
@@ -67,6 +69,7 @@ What you can use in the body:
 | a paragraph starting with `<` | kept as raw HTML |
 | `{.learned} Some text` | a paragraph with that CSS class (`{div.note} …` for a div) |
 | `{.resources}` alone on the line above a list | puts the class on that list |
+| `{.tips#tips}` above a `1.` list | class and id on the list; each numbered item gets `data-n`, which the diagram pins on the Fitness page use to light up the matching card |
 | `::: section` … `:::` | wraps what's between in `<section class="section">` (`::: note` gives a div) |
 | `+++` | everything above it goes in the page header, under the title |
 

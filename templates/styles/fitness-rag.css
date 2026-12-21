@@ -249,7 +249,7 @@ h1 .accent { color: var(--accent); }
 
 .project-content .tips li.on { border-color: var(--accent); }
 .project-content .tips li.on::before { background: var(--accent); color: var(--bg); }
-.tips b { display: block; color: var(--text); font-weight: 500; margin-bottom: 0.15rem; }
+.tips b, .tips strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 0.15rem; }
 
 .tree {
     margin: 1.5rem 0;

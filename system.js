@@ -11,28 +11,28 @@
     const PARTS = {
         overview: {
             eyebrow: 'Overview',
-            title: 'How my work fits together',
-            body: `<p>I enjoy working across the whole AI stack, from data to infrastructure to the products people use. So instead of a list, I show my projects as one AI system. Every node is a project I've worked on. Click one to read more.</p>
-    <p>Underneath is me: the talks I've given, and what I'm learning through my ongoing projects.</p>`
+            title: 'What I\'ve built so far',
+            body: `<p>I kept building pieces of AI systems in different places (a training runtime at ETH, a RAG app at home, a world model for my robot vacuum), so I drew them as one system. Click for more info!</p>
+    <p>The bottom row is me: talks, and the tools I'm learning right now.</p>`
         },
         data: {
             eyebrow: 'Data',
             title: 'Unstructured data processing',
-            body: `<p>Where every AI system starts: turning raw, unstructured text into clean, structured data that retrieval and models can use. Parsing, chunking and data quality come before any embedding.</p>`
+            body: `<p>Data is where all the information is. Models need to understand it, and that's why I believe in turning it into clean, structured data. I learnt about parsing, chunking, deduplication and data quality, and how they affect ablations and embeddings.</p>`
         },
-        rag: {
-            eyebrow: 'Systems',
-            title: 'RAG + MLOps',
+        formats: {
+            eyebrow: 'Data',
+            title: 'Data formats: Lance vs. Parquet',
             status: 'Side project',
-            body: `<p>The engine of the fitness project: hybrid retrieval (BM25 + dense), a fine-tuned embedder and a local LLM for the answers, plus the MLOps around it: a labelled eval harness to measure every change.</p>`,
-            tags: ['RAG', 'Hybrid search', 'Embeddings', 'Evals', 'MLOps'],
-            links: [['projects/fitness-rag.html', 'Case study <span aria-hidden="true">→</span>']]
+            body: `<p>Formats like Parquet were built for dashboards and analytics in the enterprise, which read big chunks of data in order. Training models is different: the training loop asks for samples in random order. I wanted to understand what that changes, so I ran an experiment with Lance and Parquet on 30 GB of video, fetching clips at random. With 64 clips per row group, Parquet was 26× slower than Lance on local disk.</p>`,
+            tags: ['Lance', 'Parquet', 'Ray Data', 'S3'],
+            links: [['projects/lance-parquet.html', 'Case study <span aria-hidden="true">→</span>']]
         },
         sailor: {
             eyebrow: 'Systems · Research project',
             title: 'Sailor: LLM training at scale',
             status: 'SOSP \'25',
-            body: `<p>Research at ETH Zürich on making large-scale model training easier in the cloud. Sailor picks the right resources for a training job and keeps it running when machines come and go, so long trainings don't have to start over.</p>`,
+            body: `<p>Research at ETH Zürich on making large-scale model training more cost-effective in the cloud. Sailor picks the right resources for a training job and keeps it running when cheap spot machines get taken away, so long trainings don't have to start over.</p>`,
             tags: ['PyTorch', 'Distributed training', 'Cloud'],
             links: [['projects/sailor-llm.html', 'Case study <span aria-hidden="true">→</span>'], ['https://github.com/eth-easl/sailor', 'Code ↗', true]]
         },
@@ -47,8 +47,8 @@
             eyebrow: 'Solutions',
             title: 'RAG for fitness exercises',
             status: 'Side project',
-            body: `<p>Ask in natural language and get exercises grounded in a real exercise dataset. It uses hybrid BM25 + dense retrieval with RRF, contrastive fine-tuning of the embedder (Recall@10 0.36 → 0.81) and a local LLM for the answers, all measured with a labelled eval harness.</p>`,
-            tags: ['RAG', 'Hybrid search', 'Embeddings', 'Ollama'],
+            body: `<p>I always want to find new gym exercises and see how they relate. I found a dataset of exercises with text and images and built hybrid search over it (BM25 + dense, fused with RRF), plus the MLOps around it. It was a good excuse to work with local LLMs, an eval harness and embedder fine-tuning, which took Recall@10 from 0.36 to 0.81.</p>`,
+            tags: ['RAG', 'Hybrid search', 'Embeddings', 'Evals', 'MLOps', 'Ollama'],
             links: [['projects/fitness-rag.html', 'Case study <span aria-hidden="true">→</span>'], ['https://github.com/ixsanpe/fitness-ai-assistant', 'Code ↗', true]]
         },
         robot: {
@@ -56,7 +56,7 @@
             title: 'A world model for my robot vacuum',
             status: 'Ongoing build',
             live: true,
-            body: `<p>A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen DINOv2 encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot.</p>`,
+            body: `<p>My way to learn about world models. A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot (on-going).</p>`,
             tags: ['World models', 'PyTorch', 'DINOv2', 'Robotics'],
             links: [['projects/robot-world-model.html', 'Case study <span aria-hidden="true">→</span>'], ['https://github.com/ixsanpe/systems-lab/tree/main/04-world-models', 'Code ↗', true]]
         },
@@ -78,7 +78,7 @@
             title: 'Second brain',
             status: 'Ongoing build',
             live: true,
-            body: `<p>A second brain: using AI to capture, organise and find my notes and knowledge.</p>`
+            body: `<p>A second brain: using AI to capture, organise and find my notes and knowledge. Tools I use: Notion, Todoist, Obsidian.</p>`
         },
         harness: {
             eyebrow: 'Me · Learning',
@@ -89,7 +89,7 @@
         }
     };
     // order of the index under the graph
-    const PARTS_ORDER = ['overview', 'data', 'rag', 'sailor', 'ray', 'fitness', 'robot', 'talks', 'brain', 'harness'];
+    const PARTS_ORDER = ['overview', 'data', 'formats', 'sailor', 'ray', 'fitness', 'robot', 'talks', 'brain', 'harness'];
     // ---- end of generated block ----
 
     // ---------------------------------------------------------------- graph
@@ -98,7 +98,7 @@
     const GROUPS = { data: ['Data'], sys: ['Systems'], infra: ['Infra'], sol: ['Solutions'], me: ['Me'], learn: ['Learning · ongoing projects', 'learning'] };
     const NODES = {
         data:    { label: 'Unstructured data', sub: 'text',            group: 'data',  icon: 'text' },
-        rag:     { label: 'RAG + MLOps',       sub: 'retrieval + evals',    group: 'sys',   icon: 'search' },
+        formats: { label: 'Data formats',      sub: 'Lance vs. Parquet', group: 'data', icon: 'columns' },
         sailor:  { label: 'Sailor project',    sub: 'LLM training',    group: 'sys',   icon: 'nn' },
         ray:     { label: 'Ray',               sub: 'scale-out',       group: 'infra', icon: 'ray', ongoing: true },
         fitness: { label: 'Fitness RAG',       sub: 'personal',        group: 'sol',   icon: 'dumbbell' },
@@ -108,9 +108,9 @@
         harness: { label: 'Coding harness',    sub: 'AI dev setup',    group: 'learn', icon: 'terminal', ongoing: true },
         robot:   { label: 'World model',       sub: 'robot vacuum',    group: 'sol',   icon: 'robot', ongoing: true }
     };
-    // [from, to, style]; `to` may be '@group' to point at a group's edge
+    // [from, to, style]; either end may be '@group' (or '@group-out') to start or end at a group's edge
     const EDGES = [
-        ['data', '@sys'], ['rag', 'ray', 'dashed'], ['sailor', 'ray'], ['rag', 'fitness'],
+        ['data', '@sys'], ['@sys-out', '@sol'], ['sailor', 'ray'], ['formats', '@infra-in'],
         ['me', '@infra', 'builds'], ['me', 'talks'], ['me', '@learn']
     ];
     const LAYOUTS = {
@@ -118,17 +118,17 @@
             vb: [760, 613],
             groups: { data: [20, 30, 150, 348], sys: [200, 30, 340, 185], infra: [200, 228, 340, 150], sol: [570, 30, 170, 348],
                       me: [20, 413, 720, 180], learn: [370, 425, 355, 158] },
-            pos: { data: [95, 210], sailor: [285, 112], rag: [455, 112], ray: [370, 300], fitness: [655, 128],
+            pos: { data: [95, 125], formats: [95, 285], sailor: [370, 112], ray: [370, 300], fitness: [655, 128],
                    talks: [110, 506], me: [250, 502], brain: [470, 508], harness: [628, 508], robot: [655, 282],
-                   '@sys': [200, 122], '@infra': [250, 380], '@learn': [370, 502] }
+                   '@sys': [200, 122], '@sys-out': [540, 200], '@sol': [570, 200], '@infra-in': [329, 300], '@infra': [250, 380], '@learn': [370, 502] }
         },
         narrow: {
             vb: [400, 1365],
             groups: { data: [16, 20, 368, 170], sys: [16, 220, 368, 190], infra: [16, 425, 368, 190], sol: [16, 645, 368, 160],
                       me: [16, 835, 368, 505], learn: [32, 1145, 336, 180] },
-            pos: { data: [200, 95], sailor: [110, 305], rag: [290, 305], ray: [110, 510], fitness: [285, 720],
+            pos: { data: [105, 95], formats: [295, 95], sailor: [200, 305], ray: [110, 510], fitness: [285, 720],
                    me: [200, 915], talks: [90, 1065], brain: [115, 1237], harness: [285, 1237], robot: [110, 720],
-                   '@sys': [200, 218], '@infra': [200, 617], '@learn': [285, 1145] }
+                   '@sys': [200, 218], '@sys-out': [340, 410], '@sol': [340, 645], '@infra-in': [295, 425], '@infra': [200, 617], '@learn': [285, 1145] }
         }
     };
     const ICONS = {
@@ -147,6 +147,7 @@
         mic: '<rect x="-4" y="-16" width="8" height="16" rx="4"/><path d="M-9 -4Q-9 6 0 6Q9 6 9 -4"/><path d="M0 6V13M-6 13H6"/><path d="M13 -12Q16 -8 13 -4"/>',
         book: '<path d="M0 -8Q-8 -13 -17 -10V10Q-8 7 0 12Q8 7 17 10V-10Q8 -13 0 -8V12"/><path d="M5 -14L7 -18M10 -12L14 -15"/>',
         robot: '<circle r="16"/><path d="M-11 -7A13 13 0 0 1 11 -7"/><circle cx="0" cy="-9" r="2.2" class="ink-fill"/><path d="M-7 6H7M-4 10H4"/>',
+        columns: '<rect x="-15" y="-14" width="30" height="28" rx="3"/><path d="M-5 -14V14M5 -14V14M-15 -6H15"/>',
         chat: '<path d="M-16 -12H16V7H-3L-9 13V7H-16Z"/><circle cx="-7" cy="-2" r="1.6" class="ink-fill"/><circle cx="0" cy="-2" r="1.6" class="ink-fill"/><circle cx="7" cy="-2" r="1.6" class="ink-fill"/>'
     };
 
@@ -162,17 +163,18 @@
         return e;
     };
 
-    function edgePath(a, b, ra, rb) {
+    // fromGroup: the edge starts at a group's border, not at a node
+    function edgePath(a, b, ra, rb, fromGroup) {
         const [x1, y1] = a, [x2, y2] = b;
         const dx = x2 - x1, dy = y2 - y1;
         if (Math.abs(dx) >= Math.abs(dy)) {
             const s = Math.sign(dx);
-            const sx = x1 + s * (ra + 4), ex = x2 - s * (rb + 10), m = (ex - sx) / 2;
+            const sx = x1 + s * (fromGroup ? 4 : ra + 4), ex = x2 - s * (rb + 10), m = (ex - sx) / 2;
             return `M${sx} ${y1} C${sx + m} ${y1} ${ex - m} ${y2} ${ex} ${y2}`;
         }
         const s = Math.sign(dy);
         // leaving a node downwards: start below its label, not through it
-        const sy = y1 + (s > 0 ? ra + 46 : -(ra + 4)), ey = y2 - s * (rb + 10), m = (ey - sy) / 2;
+        const sy = fromGroup ? y1 + s * 4 : y1 + (s > 0 ? ra + 46 : -(ra + 4)), ey = y2 - s * (rb + 10), m = (ey - sy) / 2;
         return `M${x1} ${sy} C${x1} ${sy + m} ${x2} ${ey - m} ${x2} ${ey}`;
     }
 
@@ -209,8 +211,8 @@
         const edgeLayer = el('g', { class: 'edges' }, svg);
         EDGES.forEach(([a, b, style]) => {
             const pa = L.pos[a], pb = L.pos[b];
-            const ra = NODES[a].r || 34, rb = NODES[b] ? (NODES[b].r || 34) : -8;
-            const d = edgePath(pa, pb, ra, rb);
+            const ra = NODES[a] ? (NODES[a].r || 34) : 0, rb = NODES[b] ? (NODES[b].r || 34) : -8;
+            const d = edgePath(pa, pb, ra, rb, !NODES[a]);
             const g = el('g', { class: 'edge' + (style ? ' ' + style : ''), 'data-a': a, 'data-b': b }, edgeLayer);
             const p = el('path', { d, class: 'edge-line', 'marker-end': 'url(#g-arrow)' }, g);
             if (style === 'builds') {
@@ -273,8 +275,12 @@
         svg.classList.toggle('focus', !!id);
         const linked = new Set(id ? [id] : []);
         edgeEls.forEach(({ g, a, b }) => {
-            const grp = b[0] === '@' ? b.slice(1) : null;
-            const on = id && (a === id || b === id || (grp && ((NODES[id] && NODES[id].group === grp) || GROUPS[grp][1] === id)));
+            const inGroup = end => {
+                if (end[0] !== '@') return false;
+                const grp = end.slice(1).replace(/-(out|in)$/, '');
+                return (NODES[id] && NODES[id].group === grp) || GROUPS[grp][1] === id;
+            };
+            const on = id && (a === id || b === id || inGroup(a) || inGroup(b));
             g.classList.toggle('lit', !!on);
             if (on) { linked.add(a); linked.add(b); }
         });

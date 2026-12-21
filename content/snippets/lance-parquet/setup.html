@@ -1,0 +1,32 @@
+<style>
+    .setup { margin: 1.5rem 0 0.5rem; overflow-x: auto; }
+    .setup svg { width: 100%; min-width: 560px; height: auto; display: block; font-family: var(--font-body); }
+    .setup .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .setup .ln { fill: none; stroke: var(--text-muted); stroke-width: 1.8; }
+    .setup .ah { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .setup .clip { fill: var(--text-muted); fill-opacity: 0.3; }
+    .setup .hit { fill: var(--accent); fill-opacity: 0.9; }
+    .setup .waste { fill: var(--accent); fill-opacity: 0.35; }
+    .setup .grp { fill: none; stroke: var(--text-subtle); stroke-dasharray: 4 3; }
+    .setup text { fill: var(--text); font-size: 14px; text-anchor: middle; }
+    .setup .t { font-weight: 600; }
+    .setup .m { fill: var(--text-muted); font-size: 12.5px; }
+    .setup .l { text-anchor: start; }
+</style>
+<figure class="setup">
+    <svg viewBox="0 0 690 250" role="img" aria-labelledby="setup-title">
+        <title id="setup-title">The benchmark. 1,024 clips are requested in random order, the same order for every format. A reader, either a plain Python loop or Ray Data with 8 workers, fetches them from local disk or from an S3 stand-in that adds 25 milliseconds per request. The same clips are stored three ways: Lance, Parquet with 1 clip per row group, and Parquet with 64 clips per row group, where fetching one clip reads the whole group.</title>
+        <defs><marker id="st-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" class="ah"/></marker></defs>
+        <rect class="box" x="5" y="80" width="135" height="90" rx="12"/>
+        <text class="t" x="72" y="112">1,024 clips</text><text class="m" x="72" y="132">random order,</text><text class="m" x="72" y="149">same for each format</text>
+        <path class="ln" d="M143 125H168" marker-end="url(#st-a)"/>
+        <rect class="box" x="172" y="80" width="150" height="90" rx="12"/>
+        <text class="t" x="247" y="112">Reader</text><text class="m" x="247" y="132">plain Python loop</text><text class="m" x="247" y="149">or Ray Data, 8 workers</text>
+        <path class="ln" d="M325 125H350" marker-end="url(#st-a)"/>
+        <rect class="box" x="354" y="10" width="331" height="230" rx="12"/>
+        <text class="t" x="519" y="38">Local disk or S3 (+25 ms)</text>
+        <text class="l" x="370" y="84">Lance</text><text class="m l" x="370" y="101">by row number</text><rect class="clip" x="515.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="530.0" y="72" width="13" height="20" rx="2"/><rect class="clip hit" x="545.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="560.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="575.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="590.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="605.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="620.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="635.0" y="72" width="13" height="20" rx="2"/><rect class="clip" x="650.0" y="72" width="13" height="20" rx="2"/>
+        <text class="l" x="370" y="148">Parquet</text><text class="m l" x="370" y="165">1 clip per group</text><rect class="clip" x="515.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="513.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="530.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="528.5" y="133" width="16" height="26" rx="3"/><rect class="clip hit" x="545.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="543.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="560.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="558.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="575.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="573.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="590.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="588.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="605.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="603.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="620.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="618.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="635.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="633.5" y="133" width="16" height="26" rx="3"/><rect class="clip" x="650.0" y="136" width="13" height="20" rx="2"/><rect class="grp" x="648.5" y="133" width="16" height="26" rx="3"/>
+        <text class="l" x="370" y="212">Parquet</text><text class="m l" x="370" y="229">64 clips per group</text><rect class="clip waste" x="515.0" y="200" width="13" height="20" rx="2"/><rect class="clip waste" x="530.0" y="200" width="13" height="20" rx="2"/><rect class="clip hit" x="545.0" y="200" width="13" height="20" rx="2"/><rect class="clip waste" x="560.0" y="200" width="13" height="20" rx="2"/><rect class="clip waste" x="575.0" y="200" width="13" height="20" rx="2"/><rect class="grp" x="511.0" y="196" width="81" height="28" rx="5"/><rect class="clip" x="600.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="615.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="630.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="645.0" y="200" width="13" height="20" rx="2"/><rect class="clip" x="660.0" y="200" width="13" height="20" rx="2"/><rect class="grp" x="596.0" y="196" width="81" height="28" rx="5"/>
+    </svg>
+</figure>

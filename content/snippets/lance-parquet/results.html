@@ -1,0 +1,21 @@
+<style>
+    .bench { width: 100%; border-collapse: collapse; margin: 1.25rem 0 0.5rem; font-size: 0.92rem; }
+    .bench th, .bench td { padding: 0.55rem 0.75rem; text-align: right; border-bottom: 1px solid var(--border); }
+    .bench th:first-child, .bench td:first-child { text-align: left; }
+    .bench thead th { color: var(--text-muted); font-weight: 500; font-size: 0.82rem; }
+    .bench td { font-variant-numeric: tabular-nums; }
+    .bench td.best { color: var(--accent); font-weight: 600; }
+    .bench-wrap { overflow-x: auto; }
+</style>
+<div class="bench-wrap">
+<table class="bench">
+    <thead>
+        <tr><th>Median time to fetch</th><th>Lance</th><th>Parquet, 1 clip per group</th><th>Parquet, 64 clips per group</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>1 clip, local disk</td><td>0.42 ms</td><td class="best">0.31 ms</td><td>10.9 ms</td></tr>
+        <tr><td>1 clip, S3 + 25 ms</td><td class="best">51 ms</td><td>56 ms</td><td>221 ms</td></tr>
+        <tr><td>16 clips, S3 + 25 ms</td><td class="best">68 ms</td><td>858 ms</td><td>3.7 s</td></tr>
+    </tbody>
+</table>
+</div>

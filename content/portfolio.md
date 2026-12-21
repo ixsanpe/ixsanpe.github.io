@@ -16,26 +16,26 @@ only a link becomes a "read more" link. Parts appear in this order in the list.
 
 # overview
 Eyebrow: Overview
-Title: How my work fits together
+Title: What I've built so far
 
-I enjoy working across the whole AI stack, from data to infrastructure to the products people use. So instead of a list, I show my projects as one AI system. Every node is a project I've worked on. Click one to read more.
+I kept building pieces of AI systems in different places (a training runtime at ETH, a RAG app at home, a world model for my robot vacuum), so I drew them as one system. Click for more info!
 
-Underneath is me: the talks I've given, and what I'm learning through my ongoing projects.
+The bottom row is me: talks, and the tools I'm learning right now.
 
 # data
 Eyebrow: Data
 Title: Unstructured data processing
 
-Where every AI system starts: turning raw, unstructured text into clean, structured data that retrieval and models can use. Parsing, chunking and data quality come before any embedding.
+Data is where all the information is. Models need to understand it, and that's why I believe in turning it into clean, structured data. I learnt about parsing, chunking, deduplication and data quality, and how they affect ablations and embeddings.
 
-# rag
-Eyebrow: Systems
-Title: RAG + MLOps
+# formats
+Eyebrow: Data
+Title: Data formats: Lance vs. Parquet
 Status: Side project
-Tags: RAG, Hybrid search, Embeddings, Evals, MLOps
-Links: [Case study →](projects/fitness-rag.html)
+Tags: Lance, Parquet, Ray Data, S3
+Links: [Case study →](projects/lance-parquet.html)
 
-The engine of the fitness project: hybrid retrieval (BM25 + dense), a fine-tuned embedder and a local LLM for the answers, plus the MLOps around it: a labelled eval harness to measure every change.
+Formats like Parquet were built for dashboards and analytics in the enterprise, which read big chunks of data in order. Training models is different: the training loop asks for samples in random order. I wanted to understand what that changes, so I ran an experiment with Lance and Parquet on 30 GB of video, fetching clips at random. With 64 clips per row group, Parquet was 26× slower than Lance on local disk.
 
 # sailor
 Eyebrow: Systems · Research project
@@ -44,7 +44,7 @@ Status: SOSP '25
 Tags: PyTorch, Distributed training, Cloud
 Links: [Case study →](projects/sailor-llm.html), [Code ↗](https://github.com/eth-easl/sailor)
 
-Research at ETH Zürich on making large-scale model training easier in the cloud. Sailor picks the right resources for a training job and keeps it running when machines come and go, so long trainings don't have to start over.
+Research at ETH Zürich on making large-scale model training more cost-effective in the cloud. Sailor picks the right resources for a training job and keeps it running when cheap spot machines get taken away, so long trainings don't have to start over.
 
 # ray
 Eyebrow: Infra · Scale
@@ -58,10 +58,10 @@ The layer that scales the systems out: distributed data processing with Ray Data
 Eyebrow: Solutions
 Title: RAG for fitness exercises
 Status: Side project
-Tags: RAG, Hybrid search, Embeddings, Ollama
+Tags: RAG, Hybrid search, Embeddings, Evals, MLOps, Ollama
 Links: [Case study →](projects/fitness-rag.html), [Code ↗](https://github.com/ixsanpe/fitness-ai-assistant)
 
-Ask in natural language and get exercises grounded in a real exercise dataset. It uses hybrid BM25 + dense retrieval with RRF, contrastive fine-tuning of the embedder (Recall@10 0.36 → 0.81) and a local LLM for the answers, all measured with a labelled eval harness.
+I always want to find new gym exercises and see how they relate. I found a dataset of exercises with text and images and built hybrid search over it (BM25 + dense, fused with RRF), plus the MLOps around it. It was a good excuse to work with local LLMs, an eval harness and embedder fine-tuning, which took Recall@10 from 0.36 to 0.81.
 
 # robot
 Eyebrow: Solutions
@@ -71,7 +71,7 @@ Live: yes
 Tags: World models, PyTorch, DINOv2, Robotics
 Links: [Case study →](projects/robot-world-model.html), [Code ↗](https://github.com/ixsanpe/systems-lab/tree/main/04-world-models)
 
-A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen DINOv2 encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot.
+My way to learn about world models. A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot (on-going).
 
 # talks
 Eyebrow: Me · Guide others
@@ -102,7 +102,7 @@ Title: Second brain
 Status: Ongoing build
 Live: yes
 
-A second brain: using AI to capture, organise and find my notes and knowledge.
+A second brain: using AI to capture, organise and find my notes and knowledge. Tools I use: Notion, Todoist, Obsidian.
 
 # harness
 Eyebrow: Me · Learning

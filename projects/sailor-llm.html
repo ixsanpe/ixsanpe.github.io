@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sailor: automating LLM training in the Cloud - Ixeia Sánchez Périz</title>
+    <title>Sailor: automating LLM training in the cloud - Ixeia Sánchez Périz</title>
     <meta name="description" content="Sailor (ETH Zürich master's thesis, published at SOSP '25): an elastic, fault-tolerant runtime for LLM training on spot instances. In-memory checkpoints and in-place reconfiguration bring training back 52 s after a preemption, with 2.87× higher goodput than state-of-the-art fault tolerance.">
     <link rel="canonical" href="https://ixsanpe.github.io/projects/sailor-llm.html">
     <meta property="og:type" content="article">
@@ -267,7 +267,7 @@
     <div class="container">
         <header class="project-header">
             <div class="post-date">ETH Zürich · Master's thesis · 2024 · Published at SOSP '25</div>
-            <h1>Sailor: automating LLM training in the Cloud</h1>
+            <h1>Sailor: automating LLM training in the cloud</h1>
             <div class="tech-tags">
                 <span class="tech-tag">PyTorch</span>
                 <span class="tech-tag">DeepSpeed</span>
@@ -278,17 +278,15 @@
         </header>
 
         <div class="project-content">
-            <h2>The problem</h2>
+            <h2 id="the-problem">The problem</h2>
 
-            <p>Training large language models in the Cloud is expensive. The cheapest GPUs are spot (preemptible) instances, often 60–90% cheaper than on-demand ones, but the provider can reclaim them at any moment. Most training systems handle that badly: losing one node crashes the whole job, and recovery means restarting from a checkpoint in remote storage.</p>
+            <p>Training large language models in the cloud is expensive. The cheapest GPUs are spot (preemptible) instances, often 60–90% cheaper than on-demand ones, but the provider can take them back at any moment. Most training systems handle that badly: losing one node crashes the whole job, and recovery means restarting from a checkpoint in remote storage. So the discount only pays off if training survives losing machines.</p>
 
-            <h2>What Sailor does</h2>
+            <h2 id="what-i-built">What I built</h2>
 
-            <p>Sailor automates ML training in the Cloud. Its core is an <strong>elastic, fault-tolerant runtime</strong> that keeps training going as nodes come and go: a master controller keeps track of every cluster, and when the set of nodes changes it pushes a new topology to each one.</p>
+            <p>Sailor automates ML training in the cloud. For my master's thesis I designed and built its <strong>elastic, fault-tolerant runtime</strong>, which keeps training going as nodes come and go: a master controller keeps track of every cluster, and when the set of nodes changes it pushes a new topology to each one. Everything on this page, from in-memory checkpoints to recovering from a preemption, is that runtime.</p>
 
-            <h2>My role</h2>
-
-            <p>For my master's thesis I designed and built Sailor's elastic, fault-tolerant runtime: everything on this page, from in-memory checkpoints to recovering from a preemption. I also worked on Sailor's resource planner, which chooses a cost-effective cluster setup for a training job; this page focuses on the runtime.</p>
+            <p>I also worked on Sailor's resource planner, which picks a cost-effective cluster setup for a training job, but this page is about the runtime.</p>
 
             <figure class="figure">
                 <svg class="arch" viewBox="0 0 1200 740" role="img" aria-labelledby="arch-title" xmlns="http://www.w3.org/2000/svg">
@@ -398,9 +396,9 @@
                 <figcaption>One master controller coordinates training across GKE clusters in different regions</figcaption>
             </figure>
 
-            <h2>Recovering from a preemption</h2>
+            <h2 id="recovering-from-a-preemption">Recovering from a preemption</h2>
 
-            <p>Checkpoints live in CPU memory instead of on disk or remote storage, with a full copy on a reliable on-demand node. When a spot node is preempted, a controller reconfigures the surviving nodes in place instead of restarting the job. The video walks through one recovery.</p>
+            <p>Checkpoints live in CPU memory instead of on disk or remote storage, with a full copy on a reliable on-demand node. When a spot node is preempted, the controller reconfigures the surviving nodes in place instead of restarting the job. The video walks through one recovery.</p>
 
             <figure class="figure">
                 <video controls playsinline preload="metadata" poster="../assets/sailor-elastic-recovery-poster.jpg">
@@ -411,29 +409,23 @@
             </figure>
 
             <ol>
-                <li><strong>Catch the error.</strong> Instead of crashing, every surviving process catches the failure and pauses.</li>
-                <li><strong>Get the new config.</strong> The controller computes the new topology and tells every node its new rank and world size.</li>
-                <li><strong>Recover the checkpoint.</strong> Each node pulls its shard from the on-demand node's memory, not from remote storage.</li>
-                <li><strong>Clean up.</strong> Stale connections and error state from the old setup are cleared.</li>
-                <li><strong>Restart training.</strong> Training resumes on the remaining nodes from the recovered state.</li>
+                <li data-n="1"><strong>Catch the error.</strong> Instead of crashing, every surviving process catches the failure and pauses.</li>
+                <li data-n="2"><strong>Get the new config.</strong> The controller computes the new topology and tells every node its new rank and world size.</li>
+                <li data-n="3"><strong>Recover the checkpoint.</strong> Each node pulls its shard from the on-demand node's memory, not from remote storage.</li>
+                <li data-n="4"><strong>Clean up.</strong> Stale connections and error state from the old setup are cleared.</li>
+                <li data-n="5"><strong>Restart training.</strong> Training resumes on the remaining nodes from the recovered state.</li>
             </ol>
 
             <p>For a 1.5B-parameter model on 8 nodes in one GCP region, training is running again <strong>52 seconds</strong> after a preemption: 10 s to re-initialise the distributed group, 26 s to restart DeepSpeed and 16 s to recover the snapshot.</p>
 
-            <h2>Results</h2>
+            <h2 id="results">Results</h2>
 
             <ul>
                 <li><strong>2.87× higher goodput</strong> on preemptible VMs than state-of-the-art fault-tolerance methods</li>
                 <li><strong>Back to training in under a minute</strong> after a preemption (52 s for a 1.5B-parameter model)</li>
             </ul>
 
-            <div class="highlight-box">
-                <h3>Why it matters</h3>
-
-                <p>Spot instances are only a bargain if training survives losing them. Making recovery fast and automatic turns that discount into real savings, so the same budget trains larger models.</p>
-            </div>
-
-            <h2>Paper and code</h2>
+            <h2 id="paper-and-code">Paper and code</h2>
 
             <p>Sailor was published at SOSP '25. The work is continued by the Efficient Architectures and Systems Lab (EASL) at ETH Zürich, and the code is open source.</p>
 
@@ -445,6 +437,22 @@
         </div>
     </div>
 
+    <aside class="page-route" id="pageRoute" aria-label="Sections on this page">
+        <div class="page-route-head"><span class="eyebrow">Sections</span><span class="pr-pct">0%</span></div>
+        <div class="pr-stops">
+            <span class="pr-track" aria-hidden="true"><span class="pr-walked"></span></span>
+            <ol>
+                <li><a href="#the-problem"><span class="pr-dot"></span><span>The problem</span></a></li>
+                <li><a href="#what-i-built"><span class="pr-dot"></span><span>What I built</span></a></li>
+                <li><a href="#recovering-from-a-preemption"><span class="pr-dot"></span><span>Recovering from a preemption</span></a></li>
+                <li><a href="#results"><span class="pr-dot"></span><span>Results</span></a></li>
+                <li><a href="#paper-and-code"><span class="pr-dot"></span><span>Paper and code</span></a></li>
+            </ol>
+        </div>
+    </aside>
+    <button class="page-route-toggle" id="pageRouteToggle" type="button" aria-label="Show sections" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+    </button>
     <footer>
         <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
         <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
@@ -475,6 +483,63 @@
             sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
             moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
+
+        // Floating "Sections" guide (only on pages with 3+ sections)
+        (function () {
+            const box = document.getElementById('pageRoute');
+            if (!box) return;
+            const list = box.querySelector('.pr-stops');
+            const items = [...list.querySelectorAll('li')];
+            const heads = items.map(li => document.getElementById(li.querySelector('a').hash.slice(1)));
+            const track = list.querySelector('.pr-track'), walked = list.querySelector('.pr-walked');
+            const pct = box.querySelector('.pr-pct');
+            const toggle = document.getElementById('pageRouteToggle');
+
+            // layout positions (offsetTop), so a scaled-down closed card still measures right
+            function dotCenters() {
+                return items.map(li => { const d = li.querySelector('.pr-dot'); return d.offsetTop + d.offsetHeight / 2; });
+            }
+
+            function update() {
+                const c = dotCenters();
+                track.style.top = c[0] + 'px';
+                track.style.height = (c[c.length - 1] - c[0]) + 'px';
+                const y = window.scrollY + window.innerHeight * 0.35;
+                const tops = heads.map(h => h.getBoundingClientRect().top + window.scrollY);
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                let i = -1;
+                while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+                const atEnd = window.scrollY >= max - 4;
+                if (atEnd) i = tops.length - 1;
+                let pos = 0;
+                if (i >= 0) {
+                    const f = i < tops.length - 1 && !atEnd ? Math.max(0, Math.min(1, (y - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
+                    pos = c[i] + ((c[i + 1] ?? c[i]) - c[i]) * f - c[0];
+                }
+                walked.style.height = pos + 'px';
+                items.forEach((li, k) => { li.classList.toggle('current', k === i); li.classList.toggle('done', k < i); });
+                pct.textContent = Math.round(Math.min(1, window.scrollY / Math.max(1, max)) * 100) + '%';
+            }
+
+            let tick = false;
+            window.addEventListener('scroll', () => {
+                if (!tick) { requestAnimationFrame(() => { update(); tick = false; }); tick = true; }
+            }, { passive: true });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
+
+            // the map button opens and closes it; picking a section or clicking elsewhere closes it
+            function setOpen(o) {
+                box.classList.toggle('open', o);
+                toggle.setAttribute('aria-expanded', o);
+                toggle.setAttribute('aria-label', o ? 'Hide sections' : 'Show sections');
+            }
+            toggle.addEventListener('click', () => setOpen(!box.classList.contains('open')));
+            items.forEach(li => li.querySelector('a').addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+            document.addEventListener('click', e => { if (box.classList.contains('open') && !box.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+        })();
 
     </script>
 </body>

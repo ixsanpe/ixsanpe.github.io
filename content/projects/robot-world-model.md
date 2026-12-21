@@ -1,6 +1,6 @@
 ---
 title: A world model for my robot vacuum
-kicker: Personal project • 2026 • in progress
+kicker: Personal project · 2026 · in progress
 tags: PyTorch, DINOv2, World models, Robotics
 buttons: [Code on GitHub](https://github.com/ixsanpe/systems-lab/tree/main/04-world-models)
 ---
@@ -18,16 +18,15 @@ With that, the robot can try actions in its head before doing them.
 ## How it works
 
 - **Control and camera.** The vacuum has no public API for driving, so I found the move command in the app's traffic and sent it with the open-source [deebot-client](https://github.com/DeebotUniverse/client.py). I also read the camera's video stream (WebRTC) in Python.
-- **Data.** I drove it around with random commands and recorded a one-hour cleaning run: a camera frame, the action and the robot's position, twice per second, about 1.1 hours in total.
+- **Data.** I recorded drives with random commands, plus a one-hour cleaning run: a camera frame, the action and the robot's position, twice per second. About 1.1 hours in total.
 - **Model.** A frozen DINOv2 encoder turns each frame into features. A small transformer learns to predict the next frame's features from the last few frames and the action.
 - **Planning.** To reach a goal image, the robot imagines every short sequence of actions with the model, takes the first step of the best one, and plans again half a second later.
 
-## Where it stands
+## Why this recipe
 
-- **Prediction.** The model predicts better than the simplest guess, "nothing changes", at every horizon up to 4 seconds (9–16% less error up to 2 seconds), and its predictions depend on the action: from them, the action the robot really took can be picked out 79–82% of the time.
-- **Planning on recordings.** With the real frame 1 second later as the goal, the actions the robot really took usually rank first of the 16 possible plans. When the robot really turned, the planner turns the same way 81–88% of the time.
+I come from VAEs, so I read a world model as a sequential VAE with actions: encode each frame into a latent, then predict the next latent from the action. I followed [DINO-WM](https://arxiv.org/abs/2411.04983), which keeps it simple: a frozen DINOv2 encoder, so an hour of video is enough; no decoder, since planning only compares features; and a deterministic predictor, which is fast but blurs the future when it's uncertain.
 
-![Four charts on held-out recordings. A: the model's prediction error is below the copy-last-frame baseline at every horizon up to 4 seconds. B: the gain is largest for turns. C: a matrix showing the model picks out the true action 79 percent of the time. D: a sweep over the video delay that confirmed 0.42 seconds.](../assets/robot-world-model-results.png "Model results on held-out recordings (the last 20% in time).")
+@include robot-world-model/model.html
 
 ## On the robot
 
@@ -36,5 +35,11 @@ This is the run that worked: turned 80° away, it turned back, went past the goa
 
 ![Three camera views from the live run: the goal view of a living room, the view after the robot was turned 80 degrees away facing a window, and the view where the planner stopped, nearly the same as the goal. Below, a chart of the robot's heading relative to the goal over 6.5 seconds: it turns left past the goal to about 70 degrees, then turns right and settles near zero, with the chosen actions shown as coloured bars.](../assets/robot-world-model-live.jpg "A live run on the robot. The heading comes from the robot's own position and is only used for this chart; the model never sees it.")
 
-So far it works in 1 of 10 tries. In most of the others the robot didn't move: the goal only looks close once it is within about 20°,
-and my recordings barely show the robot starting from standstill. Recording drives that start and stop is the next step.
+So far it works in 1 of 10 tries. Usually the robot doesn't move at all, because my recordings barely show it starting from standstill. Next, I'm recording drives that start and stop.
+
+## Sources
+
+- [World Models](https://www.youtube.com/watch?v=cTTmUZlOF2s): lecture 8 of Robot Learning at ETH Zürich, by Oier Mees
+- [Probabilistic AI](https://arxiv.org/abs/2502.05244): ETH course notes by Andreas Krause and Jonas Hübotter
+- [DINO-WM](https://arxiv.org/abs/2411.04983): the paper I based my model on
+- [deebot-client](https://github.com/DeebotUniverse/client.py): to drive the vacuum from Python

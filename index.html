@@ -1040,26 +1040,26 @@
             <div class="sys-static">
                 <article>
                     <p class="eyebrow">Overview</p>
-                    <h3>How my work fits together</h3>
-                    <p>I enjoy working across the whole AI stack, from data to infrastructure to the products people use. So instead of a list, I show my projects as one AI system. Every node is a project I've worked on. Click one to read more.</p>
-                    <p>Underneath is me: the talks I've given, and what I'm learning through my ongoing projects.</p>
+                    <h3>What I've built so far</h3>
+                    <p>I kept building pieces of AI systems in different places (a training runtime at ETH, a RAG app at home, a world model for my robot vacuum), so I drew them as one system. Click for more info!</p>
+                    <p>The bottom row is me: talks, and the tools I'm learning right now.</p>
                 </article>
                 <article>
                     <p class="eyebrow">Data</p>
                     <h3>Unstructured data processing</h3>
-                    <p>Where every AI system starts: turning raw, unstructured text into clean, structured data that retrieval and models can use. Parsing, chunking and data quality come before any embedding.</p>
+                    <p>Data is where all the information is. Models need to understand it, and that's why I believe in turning it into clean, structured data. I learnt about parsing, chunking, deduplication and data quality, and how they affect ablations and embeddings.</p>
                 </article>
                 <article>
-                    <p class="eyebrow">Systems · Side project</p>
-                    <h3>RAG + MLOps</h3>
-                    <p>The engine of the fitness project: hybrid retrieval (BM25 + dense), a fine-tuned embedder and a local LLM for the answers, plus the MLOps around it: a labelled eval harness to measure every change.</p>
-                    <p class="tags">RAG · Hybrid search · Embeddings · Evals · MLOps</p>
-                    <p class="card-links"><a class="read-more" href="projects/fitness-rag.html">Case study <span aria-hidden="true">→</span></a></p>
+                    <p class="eyebrow">Data · Side project</p>
+                    <h3>Data formats: Lance vs. Parquet</h3>
+                    <p>Formats like Parquet were built for dashboards and analytics in the enterprise, which read big chunks of data in order. Training models is different: the training loop asks for samples in random order. I wanted to understand what that changes, so I ran an experiment with Lance and Parquet on 30 GB of video, fetching clips at random. With 64 clips per row group, Parquet was 26× slower than Lance on local disk.</p>
+                    <p class="tags">Lance · Parquet · Ray Data · S3</p>
+                    <p class="card-links"><a class="read-more" href="projects/lance-parquet.html">Case study <span aria-hidden="true">→</span></a></p>
                 </article>
                 <article>
                     <p class="eyebrow">Systems · Research project · SOSP '25</p>
                     <h3>Sailor: LLM training at scale</h3>
-                    <p>Research at ETH Zürich on making large-scale model training easier in the cloud. Sailor picks the right resources for a training job and keeps it running when machines come and go, so long trainings don't have to start over.</p>
+                    <p>Research at ETH Zürich on making large-scale model training more cost-effective in the cloud. Sailor picks the right resources for a training job and keeps it running when cheap spot machines get taken away, so long trainings don't have to start over.</p>
                     <p class="tags">PyTorch · Distributed training · Cloud</p>
                     <p class="card-links"><a class="read-more" href="projects/sailor-llm.html">Case study <span aria-hidden="true">→</span></a> <a class="read-more" href="https://github.com/eth-easl/sailor">Code ↗</a></p>
                 </article>
@@ -1071,14 +1071,14 @@
                 <article>
                     <p class="eyebrow">Solutions · Side project</p>
                     <h3>RAG for fitness exercises</h3>
-                    <p>Ask in natural language and get exercises grounded in a real exercise dataset. It uses hybrid BM25 + dense retrieval with RRF, contrastive fine-tuning of the embedder (Recall@10 0.36 → 0.81) and a local LLM for the answers, all measured with a labelled eval harness.</p>
-                    <p class="tags">RAG · Hybrid search · Embeddings · Ollama</p>
+                    <p>I always want to find new gym exercises and see how they relate. I found a dataset of exercises with text and images and built hybrid search over it (BM25 + dense, fused with RRF), plus the MLOps around it. It was a good excuse to work with local LLMs, an eval harness and embedder fine-tuning, which took Recall@10 from 0.36 to 0.81.</p>
+                    <p class="tags">RAG · Hybrid search · Embeddings · Evals · MLOps · Ollama</p>
                     <p class="card-links"><a class="read-more" href="projects/fitness-rag.html">Case study <span aria-hidden="true">→</span></a> <a class="read-more" href="https://github.com/ixsanpe/fitness-ai-assistant">Code ↗</a></p>
                 </article>
                 <article>
                     <p class="eyebrow">Solutions · Ongoing build</p>
                     <h3>A world model for my robot vacuum</h3>
-                    <p>A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen DINOv2 encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot.</p>
+                    <p>My way to learn about world models. A model that predicts what my robot vacuum's camera will see next, given the action it takes. A frozen encoder and a small transformer, trained on my own recordings. Now I'm testing planning with it on the real robot (on-going).</p>
                     <p class="tags">World models · PyTorch · DINOv2 · Robotics</p>
                     <p class="card-links"><a class="read-more" href="projects/robot-world-model.html">Case study <span aria-hidden="true">→</span></a> <a class="read-more" href="https://github.com/ixsanpe/systems-lab/tree/main/04-world-models">Code ↗</a></p>
                 </article>
@@ -1091,7 +1091,7 @@
                 <article>
                     <p class="eyebrow">Me · Learning · Ongoing build</p>
                     <h3>Second brain</h3>
-                    <p>A second brain: using AI to capture, organise and find my notes and knowledge.</p>
+                    <p>A second brain: using AI to capture, organise and find my notes and knowledge. Tools I use: Notion, Todoist, Obsidian.</p>
                 </article>
                 <article>
                     <p class="eyebrow">Me · Learning · Ongoing build</p>

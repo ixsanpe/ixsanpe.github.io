@@ -1,0 +1,84 @@
+<style>
+    .wm { margin: 1.5rem 0 1rem; }
+    .wm svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; font-family: var(--font-body); }
+    .wm .obs { fill: var(--bg-sunken); stroke: var(--border); stroke-width: 1.5; }
+    .wm .obs.future { fill: none; stroke: var(--text-subtle); stroke-dasharray: 5 4; }
+    .wm .z { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.8; }
+    .wm .z.pred { stroke: var(--accent); stroke-width: 2.4; }
+    .wm .act { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .wm .ln { fill: none; stroke: var(--text-muted); stroke-width: 1.8; }
+    .wm .ln.enc { stroke-dasharray: 4 4; }
+    .wm .ln.f { stroke: var(--accent); }
+    .wm .ln.cost { stroke: var(--accent); stroke-dasharray: 2 5; stroke-linecap: round; }
+    .wm .ah { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .wm .ah.f { stroke: var(--accent); }
+    .wm text { text-anchor: middle; }
+    .wm .v { font-size: 19px; font-style: italic; fill: var(--text); }
+    .wm .v tspan { font-size: 13px; }
+    .wm .l { font-size: 14px; fill: var(--text-muted); }
+    .wm .l.f { fill: var(--accent); font-weight: 500; }
+    .wm .c { font-size: 14px; fill: var(--text-subtle); }
+    .wm-eqs { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; max-width: 620px; margin: 0.5rem auto 1.5rem; font-size: 0.95rem; color: var(--text-muted); }
+    .wm-eqs dt { color: var(--text); font-weight: 500; }
+    .wm-eqs dd { margin: 0; }
+    .wm-eqs .eq { font-family: ui-serif, Georgia, serif; font-style: italic; color: var(--text); white-space: nowrap; }
+    @media (max-width: 600px) { .wm-eqs { grid-template-columns: 1fr; } .wm-eqs dd { margin-bottom: 0.6rem; } }
+</style>
+<figure class="wm">
+    <svg viewBox="0 0 560 330" role="img" aria-labelledby="wm-title">
+        <title id="wm-title">The model as a graphical model. Camera frames o at times t minus 1 and t go through the frozen DINOv2 encoder to latents z. The predictor f takes those latents and the action a at time t and predicts the next latent, z hat at t plus 1. In training, the target is the encoding of the real next frame. In planning, the predicted latent is compared with the latent of the goal frame.</title>
+        <defs>
+            <marker id="wm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="ah"/></marker>
+            <marker id="wm-af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="ah f"/></marker>
+        </defs>
+
+        <!-- action -->
+        <rect class="act" x="236" y="36" width="58" height="38" rx="9"/>
+        <text class="v" x="265" y="62">a<tspan dy="5">t</tspan></text>
+
+        <!-- latents -->
+        <circle class="z" cx="80" cy="165" r="28"/><text class="v" x="80" y="171">z<tspan dy="5">t−1</tspan></text>
+        <circle class="z" cx="200" cy="165" r="28"/><text class="v" x="200" y="171">z<tspan dy="5">t</tspan></text>
+        <circle class="z pred" cx="330" cy="165" r="28"/><text class="v" x="330" y="171">ẑ<tspan dy="5">t+1</tspan></text>
+        <circle class="z" cx="480" cy="165" r="28"/><text class="v" x="480" y="171">z<tspan dy="5">goal</tspan></text>
+
+        <!-- frames -->
+        <rect class="obs" x="47" y="252" width="66" height="44" rx="8"/><text class="v" x="80" y="280">o<tspan dy="5">t−1</tspan></text>
+        <rect class="obs" x="167" y="252" width="66" height="44" rx="8"/><text class="v" x="200" y="280">o<tspan dy="5">t</tspan></text>
+        <rect class="obs future" x="297" y="252" width="66" height="44" rx="8"/><text class="v" x="330" y="280">o<tspan dy="5">t+1</tspan></text>
+        <rect class="obs" x="447" y="252" width="66" height="44" rx="8"/><text class="v" x="480" y="280">o<tspan dy="5">goal</tspan></text>
+
+        <!-- encoder (frozen) -->
+        <path class="ln enc" d="M80 250V197" marker-end="url(#wm-a)"/>
+        <path class="ln enc" d="M200 250V197" marker-end="url(#wm-a)"/>
+        <path class="ln enc" d="M480 250V197" marker-end="url(#wm-a)"/>
+        <path class="ln enc" d="M330 250V197" marker-end="url(#wm-a)"/>
+        <text class="l" x="140" y="228">DINOv2</text>
+        <text class="c" x="392" y="228">target</text>
+
+        <!-- predictor -->
+        <path class="ln f" d="M102 148Q210 92 306 150" marker-end="url(#wm-af)"/>
+        <path class="ln f" d="M228 165H298" marker-end="url(#wm-af)"/>
+        <path class="ln f" d="M280 74L313 139" marker-end="url(#wm-af)"/>
+        <text class="l f" x="262" y="203">predictor f</text>
+
+        <!-- planning cost -->
+        <path class="ln cost" d="M362 165H448"/>
+        <text class="l" x="405" y="130">cost</text>
+
+        <text class="c" x="80" y="320">past</text>
+        <text class="c" x="200" y="320">now</text>
+        <text class="c" x="330" y="320">next</text>
+        <text class="c" x="480" y="320">goal</text>
+    </svg>
+</figure>
+<dl class="wm-eqs">
+    <dt>Encode</dt>
+    <dd><span class="eq">z<sub>t</sub> = DINOv2(o<sub>t</sub>)</span>, frozen, so only the predictor learns.</dd>
+    <dt>Predict</dt>
+    <dd><span class="eq">ẑ<sub>t+1</sub> = f(z<sub>t−2:t</sub>, a<sub>t</sub>)</span>, a small transformer that sees the last three frames.</dd>
+    <dt>Train</dt>
+    <dd><span class="eq">min ‖ẑ<sub>t+1</sub> − z<sub>t+1</sub>‖²</span>, which is a Gaussian likelihood with fixed variance, so <span class="eq">f</span> learns the mean of the possible futures.</dd>
+    <dt>Plan</dt>
+    <dd><span class="eq">min<sub>a</sub> ‖ẑ<sub>t+2</sub> − z<sub>goal</sub>‖²</span> over all 16 two-step action sequences, then do the first action and plan again.</dd>
+</dl>

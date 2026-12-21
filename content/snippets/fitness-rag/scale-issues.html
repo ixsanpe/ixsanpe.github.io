@@ -1,8 +1,0 @@
-<ol class="tips" id="issues">
-    <li data-n="1"><b>Exact search stops being free</b>Millions of vectors need an ANN index, and recall becomes a real trade-off.</li>
-    <li data-n="2"><b>Shards fan out</b>Every query hits every shard; the slowest one sets the latency.</li>
-    <li data-n="3"><b>New model, re-embed everything</b>A batch job over the whole corpus, then a switch-over without downtime.</li>
-    <li data-n="4"><b>Cache repeat queries</b>Key on <code>hash(query + model + top_k)</code>; clear it when the index changes.</li>
-    <li data-n="5"><b>One file, one point of failure</b>At scale: replicas, backups, and metadata in a replicated database.</li>
-    <li data-n="6"><b>The LLM is the slow part</b>Many users means GPU serving and batching; search is the cheap step.</li>
-</ol>

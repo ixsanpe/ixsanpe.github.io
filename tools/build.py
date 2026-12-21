@@ -113,8 +113,8 @@ def links_in(text):
 
 IMAGE = re.compile(r'^!\[(.*)\]\((\S+?)(?:\s+"(.*)")?\)$')
 BULLET = re.compile(r"^[-*]\s+(.*)")
-NUMBER = re.compile(r"^\d+\.\s+(.*)")
-ATTRS = re.compile(r"^\{([a-z0-9]*)((?:\.[\w-]+)+)\}\s*(.*)$")
+NUMBER = re.compile(r"^(\d+)\.\s+(.*)")
+ATTRS = re.compile(r"^\{([a-z0-9]*)((?:[.#][\w-]+)+)\}\s*(.*)$")
 CONTAINER = re.compile(r"^:::\s*(.*)$")
 
 
@@ -127,25 +127,37 @@ def figure(m):
     return out + "</figure>"
 
 
-def add_class(block_html, classes):
-    """Put classes on the first tag of an HTML block."""
+def add_class(block_html, classes, id_=""):
+    """Put classes (and an id) on the first tag of an HTML block."""
     m = re.match(r"<(\w+)", block_html)
     if not m:
+        return block_html
+    if id_:
+        block_html = block_html.replace(m.group(0), f'{m.group(0)} id="{id_}"', 1)
+    if not classes:
         return block_html
     if re.match(r"<\w+[^>]*\sclass=\"", block_html):
         return re.sub(r'class="', f'class="{classes} ', block_html, count=1)
     return block_html.replace(m.group(0), f'{m.group(0)} class="{classes}"', 1)
 
 
+def split_attrs(spec):
+    """'.a.b#x' -> ('a b', 'x')"""
+    classes = " ".join(re.findall(r"\.([\w-]+)", spec))
+    ids = re.findall(r"#([\w-]+)", spec)
+    return classes, ids[0] if ids else ""
+
+
 def render_block(block, where):
     lines = block.strip("\n").split("\n")
     first = lines[0].strip()
     if m := ATTRS.match(first):
-        tag, classes, rest = m.group(1) or "p", m.group(2)[1:].replace(".", " "), m.group(3)
+        tag, rest = m.group(1) or "p", m.group(3)
+        classes, id_ = split_attrs(m.group(2))
         if rest:
             text = " ".join([rest] + [line.strip() for line in lines[1:]])
-            return f'<{tag} class="{classes}">{inline(text)}</{tag}>'
-        return add_class(render_block("\n".join(lines[1:]), where), classes)
+            return add_class(f'<{tag} class="{classes}">{inline(text)}</{tag}>' if classes else f"<{tag}>{inline(text)}</{tag}>", "", id_)
+        return add_class(render_block("\n".join(lines[1:]), where), classes, id_)
     if first.startswith("@include "):
         name = first.split(None, 1)[1].strip()
         path = SNIPPETS / name
@@ -164,13 +176,14 @@ def render_block(block, where):
         return figure(m)
     if BULLET.match(first) or NUMBER.match(first):
         pattern, tag = (BULLET, "ul") if BULLET.match(first) else (NUMBER, "ol")
-        items = []
+        items = []  # (number or None, text)
         for line in lines:
             if m := pattern.match(line.strip()):
-                items.append(m.group(1))
+                items.append((m.group(1), m.group(2)) if tag == "ol" else (None, m.group(1)))
             else:  # continuation of the previous item
-                items[-1] += " " + line.strip()
-        body = "\n".join(f"    <li>{inline(i)}</li>" for i in items)
+                items[-1] = (items[-1][0], items[-1][1] + " " + line.strip())
+        # ordered items carry their number, so pins in a diagram can point at them
+        body = "\n".join(f'    <li data-n="{n}">{inline(t)}</li>' if n else f"    <li>{inline(t)}</li>" for n, t in items)
         return f"<{tag}>\n{body}\n</{tag}>"
     return "<p>" + inline(" ".join(line.strip() for line in lines)) + "</p>"
 
@@ -241,6 +254,47 @@ def fill(template, values, where):
 
 # ---------------------------------------------------------------- write-up pages
 
+def add_toc(content, where):
+    """Give every <h2> in the content an id; return (content, index nav or "")."""
+    used, entries = set(), []
+
+    def anchor(m):
+        attrs, label = m.group(1), m.group(2)
+        if "id=" in attrs:
+            return m.group(0)
+        plain = html.unescape(re.sub(r"<[^>]+>", "", label))
+        slug = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or "section"
+        base, n = slug, 2
+        while slug in used:
+            slug, n = f"{base}-{n}", n + 1
+        used.add(slug)
+        entries.append((slug, re.sub(r"<(?!/?(?:code|em|strong)\b)[^>]+>", "", label)))
+        return f'<h2{attrs} id="{slug}">{label}</h2>'
+
+    content = re.sub(r"<h2([^>]*)>(.*?)</h2>", anchor, content, flags=re.S)
+    if len(entries) < 3:  # a short page doesn't need an index
+        return content, ""
+    items = "\n".join(
+        f'            <li><a href="#{slug}"><span class="pr-dot"></span><span>{label}</span></a></li>' for slug, label in entries
+    )
+    nav = (
+        '<aside class="page-route" id="pageRoute" aria-label="Sections on this page">\n'
+        '    <div class="page-route-head"><span class="eyebrow">Sections</span><span class="pr-pct">0%</span></div>\n'
+        '    <div class="pr-stops">\n'
+        '        <span class="pr-track" aria-hidden="true"><span class="pr-walked"></span></span>\n'
+        "        <ol>\n"
+        f"{items}\n"
+        "        </ol>\n"
+        "    </div>\n"
+        "</aside>\n"
+        '<button class="page-route-toggle" id="pageRouteToggle" type="button" aria-label="Show sections" aria-expanded="false">\n'
+        '    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>\n'
+        "</button>"
+    )
+    return content, nav
+
+
 def render_page(path):
     meta, body = parse(path)
     where = rel(path)
@@ -283,6 +337,10 @@ def render_page(path):
             buttons.append(f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{icon}{inline(label)}</a>')
         content += '\n\n<div class="link-buttons">\n' + indent("\n".join(buttons), 4) + "\n</div>"
 
+    content, toc = add_toc(content, where)
+    if meta.get("toc", "yes").strip().lower() == "no":
+        toc = ""
+
     css = []
     for name in (meta.get("css") or "project.css").split(","):
         css_path = TEMPLATES / "styles" / name.strip()
@@ -304,6 +362,7 @@ def render_page(path):
         "layout": layout,
         "header": indent("\n".join(head), 12),
         "content": indent(content, 12),
+        "toc": indent(toc, 4) + "\n" if toc else "",
         "script": indent(script, 8) if script else "",
     }
     return fill((TEMPLATES / "page.html").read_text(encoding="utf-8"), values, where)

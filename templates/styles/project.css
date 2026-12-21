@@ -164,3 +164,38 @@ h1 {
 [data-theme="dark"] .project-content .link-buttons a:hover {
     background: var(--link-hover);
 }
+
+/* shared by every project page: a centred caption under a figure, and a "Learned" takeaway box */
+.caption {
+    font-size: 0.85rem;
+    color: var(--text-subtle);
+    margin-top: 0.75rem;
+    text-align: center;
+}
+
+.learned {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.15rem;
+    background: var(--shape-sage-soft);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.learned::before {
+    content: "Learned";
+    flex-shrink: 0;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .learned { flex-direction: column; gap: 0.25rem; }
+}

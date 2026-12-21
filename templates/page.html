@@ -45,7 +45,7 @@
         </div>
     </div>
 
-    <footer>
+{{toc}}    <footer>
         <p>&copy; <span id="currentYear"></span> Ixeia Sánchez Périz. All rights reserved.</p>
         <p><a href="../index.html#portfolio">← Back to Portfolio</a></p>
     </footer>
@@ -75,6 +75,63 @@
             sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
             moonIcon.style.display = theme === 'dark' ? 'block' : 'none';
         }
+
+        // Floating "Sections" guide (only on pages with 3+ sections)
+        (function () {
+            const box = document.getElementById('pageRoute');
+            if (!box) return;
+            const list = box.querySelector('.pr-stops');
+            const items = [...list.querySelectorAll('li')];
+            const heads = items.map(li => document.getElementById(li.querySelector('a').hash.slice(1)));
+            const track = list.querySelector('.pr-track'), walked = list.querySelector('.pr-walked');
+            const pct = box.querySelector('.pr-pct');
+            const toggle = document.getElementById('pageRouteToggle');
+
+            // layout positions (offsetTop), so a scaled-down closed card still measures right
+            function dotCenters() {
+                return items.map(li => { const d = li.querySelector('.pr-dot'); return d.offsetTop + d.offsetHeight / 2; });
+            }
+
+            function update() {
+                const c = dotCenters();
+                track.style.top = c[0] + 'px';
+                track.style.height = (c[c.length - 1] - c[0]) + 'px';
+                const y = window.scrollY + window.innerHeight * 0.35;
+                const tops = heads.map(h => h.getBoundingClientRect().top + window.scrollY);
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                let i = -1;
+                while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+                const atEnd = window.scrollY >= max - 4;
+                if (atEnd) i = tops.length - 1;
+                let pos = 0;
+                if (i >= 0) {
+                    const f = i < tops.length - 1 && !atEnd ? Math.max(0, Math.min(1, (y - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
+                    pos = c[i] + ((c[i + 1] ?? c[i]) - c[i]) * f - c[0];
+                }
+                walked.style.height = pos + 'px';
+                items.forEach((li, k) => { li.classList.toggle('current', k === i); li.classList.toggle('done', k < i); });
+                pct.textContent = Math.round(Math.min(1, window.scrollY / Math.max(1, max)) * 100) + '%';
+            }
+
+            let tick = false;
+            window.addEventListener('scroll', () => {
+                if (!tick) { requestAnimationFrame(() => { update(); tick = false; }); tick = true; }
+            }, { passive: true });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
+
+            // the map button opens and closes it; picking a section or clicking elsewhere closes it
+            function setOpen(o) {
+                box.classList.toggle('open', o);
+                toggle.setAttribute('aria-expanded', o);
+                toggle.setAttribute('aria-label', o ? 'Hide sections' : 'Show sections');
+            }
+            toggle.addEventListener('click', () => setOpen(!box.classList.contains('open')));
+            items.forEach(li => li.querySelector('a').addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+            document.addEventListener('click', e => { if (box.classList.contains('open') && !box.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+        })();
 {{script}}
     </script>
 </body>

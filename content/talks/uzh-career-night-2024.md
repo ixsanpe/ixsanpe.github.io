@@ -8,13 +8,13 @@ image_alt: UZH Career Night Talk
 css: talk.css
 ---
 
-On November 2024, I was invited to the [Long Night of Careers](https://uzhcareer.ch/en/lnoc/) at University of Zurich to share my experience as a fresh graduate on how to find a job and tips about navigating the transition from university to professional life.
+In November 2024, I was invited to the [Long Night of Careers](https://uzhcareer.ch/en/lnoc/) at the University of Zurich to talk about my experience as a fresh graduate: how I found a job, and what helped me move from university to work.
 
 ::: quote-block
 
-Just a few years back, in September 2021, I moved to Zurich to start my MSc in Data Science, and by April 2024, I graduated and soon after, in June, I started my full-time role as a Cloud Data Engineer at SWISS International Airlines in Zurich.
+In September 2021 I moved to Zurich to start my MSc in Data Science. I graduated in April 2024, and in June I started full-time as a Cloud Data Engineer at SWISS International Air Lines.
 
-From the outside, that might sound like a smooth, linear path, but as you might expect, it was far from it. When I was preparing for this talk, I thought: *If I were sitting in this room three years ago, what would I have wanted to hear?* And from that reflection, I came up with five tips to help you think about your next steps.
+From the outside, that looks like a straight line. It wasn't. While preparing this talk I asked myself: *If I were sitting in this room three years ago, what would I have wanted to hear?* These are the five things I came up with.
 
 ::: diagram-container
 
@@ -24,17 +24,17 @@ From the outside, that might sound like a smooth, linear path, but as you might 
 
 :::
 
-## Starting Your Career: Five Things I Wish I'd Known
+## Five things I wish I'd known
 
-- **Find What You're Interested In:** The first tip might sound simple but is so powerful: find out what you're genuinely interested in. This includes exploring both the field you're drawn to and the kind of work that excites you. Are you captivated by deep problem-solving, or do you thrive in hands-on roles where you design and create solutions? Do you like collaborating in team discussions, or prefer diving into solo research? Take courses that intrigue you, explore different areas, and stay curious. What captures your attention? What triggers your concentration?
-- **Plan Ahead and Build the Skills You'll Need:** It's useful to plan for the path you want to follow and gather the right tools along the way. If academia or research is your goal, prioritize publishing and connecting with people in your area of interest. For those eyeing industry roles, leverage resources like LinkedIn, ask for opinions from those in the field, or attend different events. If you feel you need to practice for tech interviews, save some time for that. Don't be afraid to take the extra time if it means gaining valuable experience: in my case, I took 5 semester instead of 4 semesters to finish my MSc because I wanted to do an internship.
-- **Understand the Job Market and its Trends:** In fields like data science and AI, everything is constantly evolving. Take Generative AI, for instance, just a couple of years ago, it wasn't in the spotlight the way it is now. New roles are emerging, like prompt engineering, alongside growing needs in data governance, storage, and fine-tuning. Keep an eye on trends and adapt your skills to meet future demands.
-- **Learn from Mistakes:** Mistakes will happen, but each one is a learning opportunity. After an interview, whether you get the job or not, ask for feedback. Reflect on what went well and what could have been improved. Feedback can sometimes be hard to hear (when you manage to receive it 😅), but it's incredibly valuable for growth. I take notes from previous interviews to check what I could do better, and I always ask for feedback if I get a rejection.
-- **Prioritize Yourself and Your Wellbeing:** Finally, remember to take care of yourself. This journey isn't just about achieving career goals; it's about your personal growth and wellbeing too. It's easy to get caught up in grades or external achievements, but try to set realistic goals and allow yourself to enjoy the process. There's no need to compare yourself to others. Instead, compare today's version of yourself to yesterday's. Aim for steady progress, and be proud of every small step.
+- **Find what you're interested in.** Both the field and the kind of work. Do you like going deep on one hard problem, or building things hands-on? Working in a team, or researching on your own? Take courses that sound interesting, try different areas, and notice what holds your attention.
+- **Plan ahead and build the skills you'll need.** If you want to go into research, publish and get to know people in your area. If you want to go into industry, use LinkedIn, ask people in the field, and go to events. If you need to practise for tech interviews, set time aside for it. And don't be afraid to take longer if it gets you real experience: I took 5 semesters instead of 4 to finish my MSc so I could do an internship.
+- **Watch the job market.** In data science and AI, things change fast. A couple of years ago, generative AI wasn't in the spotlight at all. Now there are new roles like prompt engineering, and more demand for data governance, storage and fine-tuning. Keep an eye on what's changing and adjust your skills.
+- **Learn from mistakes.** You'll make them. After every interview, whether you get the job or not, ask for feedback and think about what went well and what didn't. Feedback can be hard to hear (when you manage to get it 😅), but it's how you get better. I keep notes on my interviews to see what I could do better, and I always ask for feedback after a rejection.
+- **Take care of yourself.** It's easy to get caught up in grades and other people's achievements. Set realistic goals and try to enjoy the process. Don't compare yourself to others; compare yourself to who you were yesterday, and be proud of small steps.
 
 ::: closing-note
 
-**Overall, your attitude plays a huge role. This is a long distance race.** There is always a bit of "luck", but if you work hard in your career, I am sure you will be a bit luckier.
+**Your attitude matters a lot. This is a long-distance race.** There's always a bit of luck involved, but if you work hard, I'm sure you'll get a bit luckier.
 
 :::
 
